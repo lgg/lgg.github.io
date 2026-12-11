@@ -1,3 +1,3 @@
-# LGG Projects v0.2.13
+# LGG Projects v0.2.14
 
-Desktop refinements: separate Awesome Lists from community resources, order the five collections VPN, KeePass, Genealogy, AirPlay and iOS Sideloading, expand articles into a full two-by-two grid, and arrange all ten Flow Launcher plugins in the requested stable four-column order. Overview and mobile layouts remain unchanged.
+Unify project platform glyphs and concise bilingual card descriptions, bring Tunnel Deck into the common card design, center the Awesome and Other glass headings and resource cards, reduce article card height, and replace wheel locking with a smooth gesture-driven section transition. Full project descriptions are retained in detail views.

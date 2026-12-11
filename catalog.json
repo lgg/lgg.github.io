@@ -28,7 +28,9 @@
         "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Runner_Progress.png",
         "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Daemon.png",
         "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TrayIcon_Menu.png"
-      ]
+      ],
+      "shortDescription": "Manage self-hosted GitHub Actions runners.",
+      "shortDescriptionRu": "Управление раннерами GitHub Actions."
     },
     {
       "slug": "desk-impulse",
@@ -51,7 +53,9 @@
           "Extract the entire Windows x64 portable ZIP and run DeskImpulse.exe. No installation required.",
           "Распакуйте весь Windows x64 Portable ZIP и запустите DeskImpulse.exe. Установка не нужна."
         ]
-      }
+      },
+      "shortDescription": "Hotkeys, window layouts and text snippets.",
+      "shortDescriptionRu": "Горячие клавиши, окна и сниппеты."
     },
     {
       "slug": "desktopzones",
@@ -68,7 +72,9 @@
       ],
       "links": [],
       "descriptionRu": "Организация рабочего стола macOS.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Organize your Mac desktop into zones.",
+      "shortDescriptionRu": "Организация рабочего стола Mac по зонам."
     },
     {
       "slug": "opensill",
@@ -91,7 +97,9 @@
           "Windows 10 x64 portable preview. WebView2 Runtime required. Windows 11 validation and macOS/Linux are planned.",
           "Предварительная portable-сборка для Windows 10 x64. Требуется WebView2 Runtime. Windows 11, macOS и Linux пока в планах."
         ]
-      }
+      },
+      "shortDescription": "Smart desktop toolbar with widgets.",
+      "shortDescriptionRu": "Умная панель рабочего стола с виджетами."
     },
     {
       "slug": "start-tab-chromium",
@@ -110,7 +118,9 @@
       ],
       "links": [],
       "descriptionRu": "Настраиваемая новая вкладка Chromium.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Personal new-tab dashboard with widgets.",
+      "shortDescriptionRu": "Новая вкладка с настраиваемыми виджетами."
     },
     {
       "slug": "blacklist",
@@ -129,7 +139,9 @@
       ],
       "links": [],
       "descriptionRu": "Блокировка сайтов в Chromium.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Block distracting websites and stay focused.",
+      "shortDescriptionRu": "Блокировка отвлекающих сайтов."
     },
     {
       "slug": "leaf",
@@ -170,7 +182,9 @@
           "Select the published DMG or app archive, if available. Builds may be unsigned prereleases.",
           "Выберите опубликованный DMG или архив приложения, если доступен. Возможны неподписанные предварительные сборки."
         ]
-      }
+      },
+      "shortDescription": "Minimal Markdown editor with autosave.",
+      "shortDescriptionRu": "Редактор Markdown с автосохранением."
     },
     {
       "slug": "toolbox",
@@ -192,7 +206,9 @@
         }
       ],
       "descriptionRu": "Коллекция браузерных утилит.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Private, in-browser utility collection.",
+      "shortDescriptionRu": "Набор приватных браузерных утилит."
     },
     {
       "slug": "plain-text-to-bookmarks",
@@ -214,7 +230,9 @@
         }
       ],
       "descriptionRu": "Конвертация закладок в браузере.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Convert text and files into bookmarks.",
+      "shortDescriptionRu": "Конвертация текста и файлов в закладки."
     },
     {
       "slug": "awesome-keepass",
@@ -229,7 +247,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Клиенты, плагины и ресурсы KeePass.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "KeePass apps, plugins and libraries.",
+      "shortDescriptionRu": "Клиенты, плагины и библиотеки KeePass."
     },
     {
       "slug": "awesome-airplay",
@@ -244,7 +264,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Каталог инструментов AirPlay.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "AirPlay senders, receivers and tools.",
+      "shortDescriptionRu": "Клиенты и инструменты AirPlay."
     },
     {
       "slug": "awesome-ios-sideloading",
@@ -259,7 +281,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Каталог инструментов установки iOS-приложений.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "IPA installers and alternative app stores.",
+      "shortDescriptionRu": "Установка IPA и альтернативные магазины."
     },
     {
       "slug": "awesome-vpn",
@@ -274,7 +298,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "VPN-клиенты, серверы и инструменты.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "VPN clients, servers and tools.",
+      "shortDescriptionRu": "VPN-клиенты, серверы и утилиты."
     },
     {
       "slug": "awesome-genealogy",
@@ -289,7 +315,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Программы и ресурсы для генеалогии.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Family history and genealogy tools.",
+      "shortDescriptionRu": "Инструменты для изучения родословной."
     },
     {
       "slug": "android-power-user-toolkit",
@@ -309,7 +337,9 @@
         }
       ],
       "descriptionRu": "Каталог продвинутых Android-инструментов.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Advanced Android apps, tweaks and guides.",
+      "shortDescriptionRu": "Продвинутые Android-приложения и советы."
     },
     {
       "slug": "roli-revival",
@@ -329,7 +359,9 @@
         }
       ],
       "descriptionRu": "Сообщество по сохранению экосистемы ROLI.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Preserve ROLI NOISE and BLOCKS.",
+      "shortDescriptionRu": "Сохранение ROLI NOISE и BLOCKS."
     },
     {
       "slug": "music-desktop-widget",
@@ -346,7 +378,9 @@
       ],
       "links": [],
       "descriptionRu": "Настраиваемый музыкальный виджет.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Music artwork and playback on your desktop.",
+      "shortDescriptionRu": "Обложки и управление музыкой на рабочем столе."
     },
     {
       "slug": "v2rayn-widget",
@@ -363,7 +397,9 @@
       ],
       "links": [],
       "descriptionRu": "Панель состояния VPN-клиентов.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Monitor and control v2rayN and Happ.",
+      "shortDescriptionRu": "Управление VPN-клиентами v2rayN и Happ."
     },
     {
       "slug": "days-of-your-life",
@@ -385,7 +421,9 @@
         }
       ],
       "descriptionRu": "Календарь жизни и личная статистика.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Visualize your life in days.",
+      "shortDescriptionRu": "Наглядный календарь жизни."
     },
     {
       "slug": "shashki-game",
@@ -407,7 +445,9 @@
         }
       ],
       "descriptionRu": "Аркадная гоночная игра.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Arcade racing, drifting and car tuning.",
+      "shortDescriptionRu": "Гонки, дрифт и тюнинг автомобилей."
     },
     {
       "slug": "accelerometer-mobile-race-game",
@@ -429,7 +469,9 @@
         }
       ],
       "descriptionRu": "Мобильные контроллеры для браузерной гонки.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Race with phones as motion controllers.",
+      "shortDescriptionRu": "Гонки с телефонами в роли контроллеров."
     },
     {
       "slug": "flow-launcher-plugin-githubpluginmanager",
@@ -446,7 +488,9 @@
       ],
       "links": [],
       "descriptionRu": "Установка, обновление и резервные копии плагинов.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Install, update and back up plugins.",
+      "shortDescriptionRu": "Установка, обновление и бэкап плагинов."
     },
     {
       "slug": "flow-launcher-plugin-updainium",
@@ -463,7 +507,9 @@
       ],
       "links": [],
       "descriptionRu": "Управление приложениями Updainium из Flow Launcher.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Install and update desktop apps.",
+      "shortDescriptionRu": "Установка и обновление приложений."
     },
     {
       "slug": "flow-launcher-plugin-runner-reborn",
@@ -480,7 +526,9 @@
       ],
       "links": [],
       "descriptionRu": "Быстрые команды и запуск приложений.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Run commands and apps with shortcuts.",
+      "shortDescriptionRu": "Быстрый запуск команд и приложений."
     },
     {
       "slug": "flow-launcher-plugin-windowmanager",
@@ -502,7 +550,9 @@
         }
       ],
       "descriptionRu": "Групповые раскладки окон.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Arrange windows in saved layouts.",
+      "shortDescriptionRu": "Расположение окон по сохранённым схемам."
     },
     {
       "slug": "anyvideo-downloader-flow-plugin",
@@ -524,7 +574,9 @@
         }
       ],
       "descriptionRu": "Загрузка видео через yt-dlp.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Download videos with yt-dlp.",
+      "shortDescriptionRu": "Скачивание видео через yt-dlp."
     },
     {
       "slug": "flow-launcher-plugin-liquidglasspro",
@@ -546,7 +598,9 @@
         }
       ],
       "descriptionRu": "GPU-эффекты Liquid Glass.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "GPU-powered glass effects for Flow.",
+      "shortDescriptionRu": "GPU-эффекты Liquid Glass для Flow."
     },
     {
       "slug": "flow-launcher-plugin-clipboardplus",
@@ -568,7 +622,9 @@
         }
       ],
       "descriptionRu": "История буфера обмена.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Search and reuse clipboard history.",
+      "shortDescriptionRu": "Поиск и повторное использование буфера."
     },
     {
       "slug": "vim-cheat-sheet",
@@ -583,7 +639,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Двуязычный справочник Vim.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Bilingual Vim guide with examples.",
+      "shortDescriptionRu": "Справочник Vim с примерами на двух языках."
     },
     {
       "slug": "thunderobot-ml703-driver",
@@ -598,7 +656,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Драйвер и локализация мыши.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Mouse driver and bilingual setup guide.",
+      "shortDescriptionRu": "Драйвер мыши и инструкция на двух языках."
     },
     {
       "slug": "keepass-file-format-explained",
@@ -613,7 +673,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Описание формата файла KeePass.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "A guide to legacy KDB/KDBX file formats.",
+      "shortDescriptionRu": "Описание форматов файлов KDB/KDBX."
     },
     {
       "slug": "telegram-media-downloader",
@@ -628,7 +690,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Загрузка медиа Telegram.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Download Telegram chat media via Python.",
+      "shortDescriptionRu": "Загрузка медиа Telegram через Python."
     },
     {
       "slug": "updainium",
@@ -655,7 +719,9 @@
       "screenshots": [
         "https://raw.githubusercontent.com/lgg/Updainium/master/static/2.png",
         "https://raw.githubusercontent.com/lgg/Updainium/master/static/3.png"
-      ]
+      ],
+      "shortDescription": "Install and update apps from releases.",
+      "shortDescriptionRu": "Установка и обновление из релизов."
     },
     {
       "slug": "chronotif",
@@ -683,7 +749,9 @@
         "https://raw.githubusercontent.com/lgg/chronotif/main/website/public/screens/arrive-480.webp",
         "https://raw.githubusercontent.com/lgg/chronotif/main/website/public/screens/check-480.webp",
         "https://raw.githubusercontent.com/lgg/chronotif/main/website/public/screens/panel-earlier-480.webp"
-      ]
+      ],
+      "shortDescription": "View Android notifications chronologically.",
+      "shortDescriptionRu": "Уведомления Android по времени."
     },
     {
       "slug": "liquid-glass-music-player",
@@ -703,7 +771,9 @@
         }
       ],
       "descriptionRu": "Музыкальный плеер с Liquid Glass.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Local music player with glass effects.",
+      "shortDescriptionRu": "Музыкальный плеер с эффектами стекла."
     },
     {
       "slug": "airsend",
@@ -720,7 +790,9 @@
       ],
       "links": [],
       "descriptionRu": "Передача звука Windows на колонки AirPlay.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Stream Windows audio to AirPlay speakers.",
+      "shortDescriptionRu": "Звук Windows на колонках AirPlay."
     },
     {
       "slug": "centuryplay",
@@ -741,7 +813,9 @@
         "https://raw.githubusercontent.com/g8row/centuryplay/master/images/main.png",
         "https://raw.githubusercontent.com/g8row/centuryplay/master/images/streaming.png",
         "https://raw.githubusercontent.com/g8row/centuryplay/master/images/settings.png"
-      ]
+      ],
+      "shortDescription": "Stream Android audio to AirPlay.",
+      "shortDescriptionRu": "Звук Android на устройствах AirPlay."
     },
     {
       "slug": "flow-launcher",
@@ -758,7 +832,9 @@
       ],
       "links": [],
       "descriptionRu": "Расширяемый лаунчер для Windows.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Quickly find and launch Windows apps.",
+      "shortDescriptionRu": "Быстрый поиск и запуск приложений Windows."
     },
     {
       "slug": "flow-launcher-plugin-liquidglass",
@@ -775,7 +851,9 @@
       ],
       "links": [],
       "descriptionRu": "Эффекты Liquid Glass для Flow Launcher.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Customizable glass effects for Flow.",
+      "shortDescriptionRu": "Настраиваемое стекло для Flow Launcher."
     },
     {
       "slug": "altkeeper",
@@ -794,7 +872,9 @@
       ],
       "links": [],
       "descriptionRu": "Сервер и CLI для обновления подписи приложений AltStore.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Install and refresh iOS apps over Wi-Fi.",
+      "shortDescriptionRu": "Установка и переподпись iOS по Wi-Fi."
     },
     {
       "slug": "youtube-transcript-mobile",
@@ -827,7 +907,9 @@
           "Android 10+. Stable Android build.",
           "Android 10+. Стабильная Android-сборка."
         ]
-      }
+      },
+      "shortDescription": "Save YouTube captions as text.",
+      "shortDescriptionRu": "Сохранение субтитров YouTube в текст."
     },
     {
       "slug": "flow-launcher-plugin-youtubetranscript",
@@ -844,7 +926,9 @@
       "icon": "https://raw.githubusercontent.com/lgg/Flow.Launcher.Plugin.YouTubeTranscript/master/docs/assets/logo.svg",
       "links": [],
       "descriptionRu": "Получение субтитров YouTube в Flow Launcher.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Get YouTube captions from Flow.",
+      "shortDescriptionRu": "Субтитры YouTube прямо из Flow."
     },
     {
       "slug": "flow-launcher-plugin-windowfocus",
@@ -861,7 +945,9 @@
       "icon": "https://raw.githubusercontent.com/lgg/Flow.Launcher.Plugin.WindowFocus/master/src/WindowFocus/Images/icon.png",
       "links": [],
       "descriptionRu": "Управление фокусом и раскладками окон.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Switch focus and arrange windows.",
+      "shortDescriptionRu": "Переключение фокуса и раскладка окон."
     },
     {
       "slug": "flow-launcher-plugin-snippets",
@@ -878,7 +964,9 @@
       "icon": "",
       "links": [],
       "descriptionRu": "Быстрый доступ к текстовым сниппетам.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Reuse frequently typed text.",
+      "shortDescriptionRu": "Быстрая вставка заготовок текста."
     },
     {
       "slug": "antigravity-for-opencode",
@@ -898,7 +986,9 @@
         }
       ],
       "descriptionRu": "Интеграция Antigravity с OpenCode.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Delegate OpenCode tasks to Gemini.",
+      "shortDescriptionRu": "Делегирование задач OpenCode в Gemini."
     },
     {
       "slug": "github-projects-issue-sync",
@@ -913,7 +1003,9 @@
       "os": [],
       "links": [],
       "descriptionRu": "Синхронизация задач GitHub Projects.",
-      "screenshots": []
+      "screenshots": [],
+      "shortDescription": "Sync repository issues to GitHub Projects.",
+      "shortDescriptionRu": "Синхронизация задач в GitHub Projects."
     }
   ]
 }
