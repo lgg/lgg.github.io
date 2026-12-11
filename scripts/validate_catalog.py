@@ -26,6 +26,8 @@ for p in projects:
         elif a.hostname=="gist.github.com":
             assert len(parts)==2
             gists.add(parts[-1])
+        elif u in ["https://altstore.io/","https://ashellyou.com/","https://chidiwilliams.github.io/buzz/","https://cider.sh/","https://docs.browseros.com/","https://flameshot.org/","https://flowlauncher.com/","https://handy.computer/","https://happ.info/","https://keymapper.app/","https://localsend.org/","https://meetily.ai/","https://obtainium.imranr.dev/","https://openwhispr.com/","https://picklehik3.github.io/termux-launcher-site/","https://rainmeter.net/","https://rustdesk.com/","https://shizuku.rikka.app/","https://syncthing.net/","https://tabear.app/","https://thewh1teagle.github.io/vibe/","https://webtorrent.io/desktop","https://woxlauncher.com/","https://www.videolan.org/vlc/","https://ytmdesktop.github.io/"] and any(l["url"]==u and l["label"]=="Website" for l in p["links"]):
+            assert a.port is None and not a.username and not a.password and not a.query and not a.fragment
         elif a.hostname=="lgg.github.io":
             assert parts[0]
             repos.add("lgg/"+parts[0])

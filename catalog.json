@@ -791,7 +791,12 @@
       "os": [
         "Windows"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://flowlauncher.com/",
+          "label": "Website"
+        }
+      ],
       "descriptionRu": "Расширяемый лаунчер для Windows.",
       "screenshots": [],
       "shortDescription": "Quickly find and launch Windows apps.",
@@ -988,7 +993,12 @@
         "Android",
         "iOS"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://happ.info/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1131,7 +1141,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://woxlauncher.com/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1154,7 +1169,12 @@
         "Android",
         "iOS"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://rustdesk.com/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1166,15 +1186,20 @@
       "descriptionRu": "Открытие ссылок в нужном браузере и профиле.",
       "shortDescription": "Route links to the right browser and profile.",
       "shortDescriptionRu": "Выбор браузера для ссылок.",
-      "url": "https://tabear.app/",
-      "repo": null,
+      "url": "https://github.com/rgdevment/LinkUnbound",
+      "repo": "rgdevment/LinkUnbound",
       "icon": null,
       "type": "resource",
       "os": [
         "Windows",
         "macOS"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://tabear.app/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1195,7 +1220,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://flameshot.org/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1216,7 +1246,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://syncthing.net/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1257,7 +1292,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://docs.browseros.com/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1278,7 +1318,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://handy.computer/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1328,12 +1373,12 @@
       "name": "Cider",
       "group": "Forks & Recommendations",
       "sub": "Media",
-      "description": "Third-party Apple Music player.",
-      "descriptionRu": "Сторонний клиент Apple Music.",
+      "description": "Third-party Apple Music client; current versions are commercial. GitHub hosts the public project repository.",
+      "descriptionRu": "Сторонний клиент Apple Music; актуальные версии коммерческие. На GitHub — публичный репозиторий проекта.",
       "shortDescription": "Third-party Apple Music player.",
       "shortDescriptionRu": "Сторонний клиент Apple Music.",
-      "url": "https://cider.sh/",
-      "repo": null,
+      "url": "https://github.com/ciderapp/Cider-2",
+      "repo": "ciderapp/Cider-2",
       "icon": null,
       "type": "resource",
       "os": [
@@ -1342,7 +1387,16 @@
         "Linux",
         "Android"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://cider.sh/",
+          "label": "Website"
+        },
+        {
+          "url": "https://github.com/ciderapp/Cider",
+          "label": "Legacy v1 source"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1363,7 +1417,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://ytmdesktop.github.io/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1375,7 +1434,7 @@
       "descriptionRu": "Установка и обновление подписи iOS-приложений.",
       "shortDescription": "Install and refresh sideloaded iOS apps.",
       "shortDescriptionRu": "Установка IPA и переподпись.",
-      "url": "https://altstore.io/",
+      "url": "https://github.com/altstoreio/AltStore",
       "repo": "altstoreio/AltStore",
       "icon": null,
       "type": "resource",
@@ -1384,7 +1443,12 @@
         "macOS",
         "iOS"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://altstore.io/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1460,7 +1524,12 @@
       "os": [
         "Android"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://obtainium.imranr.dev/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1539,7 +1608,12 @@
         "Android",
         "iOS"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://localsend.org/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1560,7 +1634,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://openwhispr.com/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1581,7 +1660,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://meetily.ai/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1602,7 +1686,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://chidiwilliams.github.io/buzz/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1623,7 +1712,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://thewh1teagle.github.io/vibe/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1661,7 +1755,12 @@
       "os": [
         "Android"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://shizuku.rikka.app/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1680,26 +1779,12 @@
       "os": [
         "Android"
       ],
-      "links": [],
-      "screenshots": []
-    },
-    {
-      "slug": "appmanagerng",
-      "name": "AppManagerNG",
-      "group": "Forks & Recommendations",
-      "sub": "Android",
-      "description": "Advanced Android app and package management.",
-      "descriptionRu": "Расширенное управление приложениями Android.",
-      "shortDescription": "Advanced Android app and package management.",
-      "shortDescriptionRu": "Расширенное управление приложениями Android.",
-      "url": "https://github.com/SysAdminDoc/AppManagerNG",
-      "repo": "SysAdminDoc/AppManagerNG",
-      "icon": null,
-      "type": "resource",
-      "os": [
-        "Android"
+      "links": [
+        {
+          "url": "https://keymapper.app/",
+          "label": "Website"
+        }
       ],
-      "links": [],
       "screenshots": []
     },
     {
@@ -1713,25 +1798,6 @@
       "shortDescriptionRu": "Управление рабочими пространствами и экранами Android.",
       "url": "https://github.com/mekhontsev/magicdesk",
       "repo": "mekhontsev/magicdesk",
-      "icon": null,
-      "type": "resource",
-      "os": [
-        "Android"
-      ],
-      "links": [],
-      "screenshots": []
-    },
-    {
-      "slug": "exkeymo",
-      "name": "ExKeyMo",
-      "group": "Forks & Recommendations",
-      "sub": "Android",
-      "description": "Build custom physical keyboard layouts.",
-      "descriptionRu": "Создание раскладок внешней клавиатуры.",
-      "shortDescription": "Build custom physical keyboard layouts.",
-      "shortDescriptionRu": "Создание раскладок внешней клавиатуры.",
-      "url": "https://github.com/ris58h/exkeymo",
-      "repo": "ris58h/exkeymo",
       "icon": null,
       "type": "resource",
       "os": [
@@ -1775,7 +1841,12 @@
       "os": [
         "Android"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://picklehik3.github.io/termux-launcher-site/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1929,7 +2000,12 @@
       "os": [
         "Android"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://ashellyou.com/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -2062,7 +2138,12 @@
       "os": [
         "Windows"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://rainmeter.net/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -2162,7 +2243,12 @@
         "macOS",
         "Linux"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://webtorrent.io/desktop",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -2185,7 +2271,12 @@
         "Android",
         "iOS"
       ],
-      "links": [],
+      "links": [
+        {
+          "url": "https://www.videolan.org/vlc/",
+          "label": "Website"
+        }
+      ],
       "screenshots": []
     }
   ]

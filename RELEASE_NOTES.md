@@ -1,3 +1,3 @@
-# LGG Projects v0.2.24
+# LGG Projects v0.2.25
 
-Add 21 explicitly selected public recommendations: 12 Android tools, six efficiency tools, and three media applications. Preserve all existing cards and category ordering. Include English and Russian descriptions and platform indicators.
+Remove ExKeyMo and AppManagerNG from recommendations. Prefer public GitHub repositories as primary recommendation links, including Tabear, Cider and AltStore, and list verified project websites as secondary links.
