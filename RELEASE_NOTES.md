@@ -1,3 +1,3 @@
-# LGG Projects v0.2.44
+# LGG Projects v0.2.45
 
-Match the centered HomeRun and Tunnel Deck cards in Featured Apps to the Efficiency Tools card width at desktop sizes. Preserve the existing narrow desktop and mobile layouts and all other sections.
+Center the desktop icon-and-title groups in Featured Apps, Community & Curated Collections, Flow Launcher Plugins and My Recommendations. Center Featured Apps and Community subsection titles with symmetrical fading dividers. Preserve the remaining layouts and mobile styles.
