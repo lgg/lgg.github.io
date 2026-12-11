@@ -1,3 +1,3 @@
-# LGG Projects v0.2.28
+# LGG Projects v0.2.29
 
-Reorder Efficiency Tools on the Featured Apps screen only. Keep the existing Apps & Widgets and recommendations ordering unchanged.
+Remove the descriptive subtitles from the five catalog slides. Align each title with its icon without leaving an empty subtitle row. Preserve the home screen, cards and group headings.

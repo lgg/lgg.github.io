@@ -1010,3 +1010,9 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  #forks-recommendations .subgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  #forks-recommendations .subgroup-btn{white-space:normal;font-size:12px;padding-inline:5px}
 }
+
+/* Catalog slide headings without descriptions; the home screen is unchanged. */
+.catalog-slide .section-head{grid-template-rows:auto;row-gap:0}
+.catalog-slide .section-head .section-icon{grid-row:1;align-self:center}
+.catalog-slide .section-head h2{align-self:center}
+@media(max-width:700px){.catalog-slide .section-head{gap:9px}}
