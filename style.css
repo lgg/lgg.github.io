@@ -1054,3 +1054,16 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  :is(#dev-tools,#community-collections) .featured-label::before{background:linear-gradient(90deg,transparent,var(--catalog-hair) 18%,var(--catalog-edge))}
  :is(#dev-tools,#community-collections) .featured-label::after{background:linear-gradient(90deg,var(--catalog-edge),var(--catalog-hair) 82%,transparent)}
 }
+
+/* Final contact slide — shared liquid-glass hero actions, independent of catalog grids. */
+.contact-slide{text-align:center}
+.contact-content{width:min(760px,100%);display:flex;flex-direction:column;align-items:center;gap:18px}
+.contact-mark{width:88px;height:88px;display:grid;place-items:center;color:var(--fg);margin-bottom:4px}
+.contact-mark svg{width:76px;height:76px;filter:drop-shadow(0 10px 24px #a4b8ea24)}
+.contact-title{font-size:clamp(38px,5.6vw,80px);line-height:1.04;letter-spacing:-.06em;font-weight:650;margin:0 0 8px;text-wrap:balance}
+.contact-copy{font-size:clamp(16px,1.45vw,20px);line-height:1.55;color:var(--muted);max-width:620px;margin:0;text-wrap:balance}
+.contact-actions.hero-actions{width:min(510px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;justify-content:center;margin-top:12px}
+.contact-actions .primary,.contact-actions .follow{width:100%;justify-content:center;white-space:normal;text-align:center;line-height:1.2;min-width:0}
+.contact-actions svg{flex-shrink:0;width:22px;height:22px}
+@media(max-width:700px){.contact-content{gap:15px;width:min(460px,100%)}.contact-mark{width:68px;height:68px}.contact-mark svg{width:62px;height:62px}.contact-title{font-size:clamp(35px,8.5vw,52px)}.contact-copy{font-size:15px}.contact-actions.hero-actions{gap:8px;margin-top:10px}.contact-actions .primary,.contact-actions .follow{min-height:48px;padding:10px 8px;gap:6px;font-size:clamp(11px,3.3vw,13px)}.contact-actions svg{width:19px;height:19px}}
+@media(max-width:360px){.contact-actions.hero-actions{grid-template-columns:1fr;max-width:260px}}

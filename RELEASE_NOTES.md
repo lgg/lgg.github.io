@@ -1,3 +1,3 @@
-# LGG Projects v0.2.48
+# LGG Projects v0.2.49
 
-Reorder Desktop and Web cards in Apps & Widgets without affecting other catalog sections.
+Add a bilingual final contact slide with project feedback guidance, Telegram contact and GitHub follow actions using the existing liquid-glass style.
