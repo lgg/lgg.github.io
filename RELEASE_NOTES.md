@@ -1,3 +1,3 @@
-# LGG Projects v0.2.25
+# LGG Projects v0.2.26
 
-Remove ExKeyMo and AppManagerNG from recommendations. Prefer public GitHub repositories as primary recommendation links, including Tabear, Cider and AltStore, and list verified project websites as secondary links.
+Remove unnecessary category filters from the Flow Launcher Plugins screen. Keep all plugin cards visible in their existing order and preserve pagination on smaller displays.
