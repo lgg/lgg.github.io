@@ -1,3 +1,3 @@
-# LGG Projects v0.2.33
+# LGG Projects v0.2.34
 
-Move Shizuku, Install with Options and Canta from Android to the second row of Android Dev recommendations, in that order. Preserve all other categories and layouts.
+Reorder Android recommendations into the requested first two desktop rows, preserving the relative order of the four remaining cards and all other categories.
