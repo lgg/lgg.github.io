@@ -1,3 +1,3 @@
-# LGG Projects v0.2.37
+# LGG Projects v0.2.38
 
-Split Efficiency recommendations into Windows and macOS tabs. Show cross-platform tools in both tabs using the existing catalog records. Update macOS support metadata for Synctrain and spacedesk (beta driver). Keep the previous relative ordering and other screens unchanged; retain full desktop grids without pagination.
+Reorder Windows recommendations into the requested first two desktop rows, keeping the remaining cards in their original relative order. Preserve all other categories and layouts.
