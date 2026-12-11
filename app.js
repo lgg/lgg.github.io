@@ -118,7 +118,7 @@ function appsWidgetCard(p){return p.slug==="tunnel-deck"?tunnelDeckPreview():pro
 const recommendationOrder={
 "VPN":["happ","incy","onexray","v2rayn","wasl-bot","wings-v","shadowrocket","rknhardering"],
 "Windows":["updainium","desk-impulse","homerun","tabear","pastebar","spacedesk","rustdesk","sylphyhornex","sylphyhornplus","pecofence","flow-launcher","wox","flameshot","vuoom","localsend","browseros-neo","pdf4qt","syncthing","rainmeter","msstoredownloader"],
-"macOS":["updainium","wox","desktopzones","homerun","rustdesk","tabear","flameshot","syncthing","localsend","pastebar","browseros-neo","vuoom","spacedesk","synctrain"],
+"macOS":["updainium","desktopzones","flameshot","vuoom","browseros-neo","rustdesk","pastebar","tabear","wox","homerun","syncthing","localsend","spacedesk","synctrain"],
 "Voice":["handy","openwhispr","meetily","buzz","vibe"],
 "Media":["airsend","centuryplay","cider","music-desktop-widget","ytmdesktop","pear-desktop","webtorrent-desktop","vlc"],
 "iOS Sideloading":["livecontainer","altserver","sidestore","altkeeper","youtube-transcript-mobile","uyouenhanced","maxtube","maxmusic"],
@@ -151,7 +151,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.39").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);$("project-count").textContent=catalog.length;render();route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.40").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);$("project-count").textContent=catalog.length;render();route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
