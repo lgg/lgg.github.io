@@ -107,7 +107,7 @@ function initIdeaCycle(){
   pts.sort((a,b)=>Math.atan2(a[1]-90,a[0]-160)-Math.atan2(b[1]-90,b[0]-160)||Math.hypot(a[0]-160,a[1]-90)-Math.hypot(b[0]-160,b[1]-90));return pts;
  });
  const particles=Array.from({length:N},()=>({phase:random()*Math.PI*2,spread:random(),size:.55+random()*1.25,lag:random()*.15,tone:Math.floor(random()*4)}));
- const lines=[...art.querySelectorAll(".typing-line")],lengths=lines.map(p=>p.getTotalLength());
+ const lines=[...art.querySelectorAll(".terminal-code [data-code]")],cursor=art.querySelector(".terminal-cursor");
  let raf=0,visible=false,last=0,elapsed=0,previous=0,w=0,h=0,scale=1,ox=0,oy=0,light=false,dialogOpen=false;
  const dialog=$("detail");
  function resize(){const rect=wrap.getBoundingClientRect();if(!rect.width||!rect.height)return false;const dpr=Math.min(devicePixelRatio||1,1.75);const nw=Math.max(1,Math.round(rect.width*dpr)),nh=Math.max(1,Math.round(rect.height*dpr));if(nw!==w||nh!==h){w=nw;h=nh;canvas.width=w;canvas.height=h;scale=Math.min(w/320,h/180);ox=(w-320*scale)/2;oy=(h-180*scale)/2}return true}
@@ -125,20 +125,19 @@ function initIdeaCycle(){
    const oldAlpha=1-smooth(clamp(p/.30)),newAlpha=smooth(clamp((p-.70)/.30));
    stage(scenes[idx],oldAlpha,-p*3,1-.06*p);stage(scenes[next],newAlpha,3*(1-p),.94+.06*p);
    const a=targets[idx],b=targets[next];const bins=[[],[],[],[]];
-   for(let i=0;i<N;i++){const k=particles[i],q=smooth(clamp((p-k.lag)/(1-k.lag))),sx=lerp(a[i][0],b[i][0],q),sy=lerp(a[i][1],b[i][1],q);const ang=k.phase+e*2.7;const radius=(11+k.spread*29)*burst;const x=sx+Math.cos(ang)*radius,y=sy+Math.sin(ang)*radius*.62;bins[k.tone].push([x,y,k.size*(.6+.55*burst)])}
+   for(let i=0;i<N;i++){const k=particles[i],q=smooth(clamp((p-k.lag)/(1-k.lag))),sx=lerp(a[i][0],b[i][0],q),sy=lerp(a[i][1],b[i][1],q);const ang=k.phase+e*2.7;const radius=(11+k.spread*29)*burst;const x=Math.max(2,Math.min(318,sx+Math.cos(ang)*radius)),y=Math.max(2,Math.min(178,sy+Math.sin(ang)*radius*.62));bins[k.tone].push([x,y,k.size*(.6+.55*burst)])}
    const alpha=Math.min(1,p*8,(1-p)*8)*(.65+.35*burst);
    const palette=light?["#454c60","#697386","#9aa5b7","#293142"]:["#dce4f6","#aab9d5","#7585a5","#f0f3fc"];
    ctx.globalAlpha=alpha;for(let i=0;i<4;i++){ctx.fillStyle=palette[i];ctx.beginPath();for(const [x,y,r] of bins[i]){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2)}ctx.fill()}ctx.globalAlpha=1;
   }
   // Reveal the four terminal strokes progressively with a restrained blinking cursor.
   const typing=idx===2?local:idx===1&&local>=hold?0:hold;
-  for(let i=0;i<lines.length;i++){const v=clamp((typing-170-i*390)/420);lines[i].setAttribute("stroke-dashoffset",String(lengths[i]*(1-v)))}
-  const cursor=art.querySelector(".terminal-cursor");if(cursor)cursor.setAttribute("opacity",idx===2&&local>1750&&Math.floor(local/420)%2===0?".88":"0");
+  let activeLine=0;for(let i=0;i<lines.length;i++){const v=clamp((typing-160-i*430)/430),code=lines[i].dataset.code;const shown=code.slice(0,Math.floor(v*code.length));if(lines[i].textContent!==shown)lines[i].textContent=shown;if(typing>=160+i*430)activeLine=i}if(cursor){const line=lines[activeLine];cursor.setAttribute("x",String(115+line.textContent.length*5.7));cursor.setAttribute("y",String(74+activeLine*14));cursor.setAttribute("opacity",idx===2&&local<hold&&Math.floor(local/420)%2===0?".88":"0")}
   art.classList.add("ready");canvas.classList.add("ready");
  }
  function active(){return visible&&desktop.matches&&!document.hidden&&!dialogOpen&&!reduced.matches}
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;previous=0}
- function frame(now){raf=0;if(!active())return;if(previous)elapsed+=Math.min(100,now-previous);previous=now;if(now-last>=1000/30){paint(elapsed);last=now}raf=requestAnimationFrame(frame)}
+ function frame(now){raf=0;if(!active())return;if(previous)elapsed+=Math.max(0,now-previous);previous=now;if(now-last>=1000/30){paint(elapsed);last=now}raf=requestAnimationFrame(frame)}
  function refresh(){stop();if(!visible||!desktop.matches||document.hidden||dialogOpen)return;light=document.documentElement.dataset.theme==="light";if(resize())paint(reduced.matches?0:elapsed);if(active())raf=requestAnimationFrame(frame)}
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;refresh()},{threshold:.08});observer.observe(wrap);
  new ResizeObserver(()=>{if(visible){resize();paint(reduced.matches?0:elapsed)}}).observe(wrap);
