@@ -1,3 +1,3 @@
-# LGG Projects v0.2.32
+# LGG Projects v0.2.33
 
-Show complete recommendation categories without desktop pagination. Use four-column rows for Media and iOS Sideloading, and compact grids for Android and Efficiency. Add LiveContainer after SideStore and YouTube Transcript Mobile at the end of iOS Sideloading. Add Android Dev for Termux, Termux Launcher, scrcpy and aShell You. Preserve the existing mobile pagination and all other screens.
+Move Shizuku, Install with Options and Canta from Android to the second row of Android Dev recommendations, in that order. Preserve all other categories and layouts.
