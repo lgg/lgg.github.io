@@ -629,7 +629,7 @@
     {
       "slug": "vim-cheat-sheet",
       "name": "Vim Cheat Sheet",
-      "group": "Gists & Articles",
+      "group": "Community & Preservation",
       "sub": "",
       "description": "Bilingual Vim reference guide with practical examples and explanations for beginners.",
       "url": "https://github.com/lgg/vim-cheat-sheet",
@@ -646,7 +646,7 @@
     {
       "slug": "thunderobot-ml703-driver",
       "name": "Thunderobot ML703 Driver Guide",
-      "group": "Gists & Articles",
+      "group": "Community & Preservation",
       "sub": "",
       "description": "Driver installation guide and English/Russian UI localization for the Thunderobot ML703 mouse.",
       "url": "https://github.com/lgg/thunderobot-ML703-driver",
@@ -663,7 +663,7 @@
     {
       "slug": "keepass-file-format-explained",
       "name": "KeePass File Format Explained",
-      "group": "Gists & Articles",
+      "group": "Community & Preservation",
       "sub": "",
       "description": "Archived technical article explaining legacy KDB/KDBX file structures; original source credited in the Gist.",
       "url": "https://gist.github.com/lgg/e6ccc6e212d18dd2ecd8a8c116fb1e45",
@@ -678,27 +678,10 @@
       "shortDescriptionRu": "Описание форматов файлов KDB/KDBX."
     },
     {
-      "slug": "telegram-media-downloader",
-      "name": "Telegram Media Downloader",
-      "group": "Gists & Articles",
-      "sub": "",
-      "description": "Legacy Python/Telethon snippet for downloading media from Telegram chats and channels.",
-      "url": "https://gist.github.com/lgg/3f0dc041b931222eedfae28e5cdff0fd",
-      "repo": null,
-      "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/telegram-media.svg",
-      "type": "resource",
-      "os": [],
-      "links": [],
-      "descriptionRu": "Загрузка медиа Telegram.",
-      "screenshots": [],
-      "shortDescription": "Download Telegram chat media via Python.",
-      "shortDescriptionRu": "Загрузка медиа Telegram через Python."
-    },
-    {
       "slug": "updainium",
       "name": "Updainium",
-      "group": "Forks & Recommendations",
-      "sub": "Efficiency",
+      "group": "Apps & Widgets",
+      "sub": "Desktop Applications",
       "description": "Desktop app manager for installing and updating applications directly from their official releases.",
       "url": "https://github.com/lgg/Updainium",
       "repo": "lgg/Updainium",
@@ -754,33 +737,11 @@
       "shortDescriptionRu": "Уведомления Android по времени."
     },
     {
-      "slug": "liquid-glass-music-player",
-      "name": "Liquid Glass Music Player",
-      "group": "Forks & Recommendations",
-      "sub": "Media",
-      "description": "Web-based music player with album-art-driven glass effects and local media playback; fork fixes the missing dependency required for startup.",
-      "url": "https://github.com/lgg/liquid-glass-music-player/tree/patch-1",
-      "repo": "lgg/liquid-glass-music-player",
-      "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/glass-player.svg",
-      "type": "resource",
-      "os": [],
-      "links": [
-        {
-          "url": "https://github.com/chyinan/liquid-glass-music-player",
-          "label": "Upstream"
-        }
-      ],
-      "descriptionRu": "Музыкальный плеер с Liquid Glass.",
-      "screenshots": [],
-      "shortDescription": "Local music player with glass effects.",
-      "shortDescriptionRu": "Музыкальный плеер с эффектами стекла."
-    },
-    {
       "slug": "airsend",
       "name": "AirSend",
       "group": "Forks & Recommendations",
       "sub": "Media",
-      "description": "Windows audio streaming app for HomePod over AirPlay 2, with system audio capture and synchronized speaker playback.",
+      "description": "Stream Windows audio to AirPlay.",
       "url": "https://github.com/Pabldi08/AirSend",
       "repo": "Pabldi08/AirSend",
       "icon": "https://raw.githubusercontent.com/Pabldi08/AirSend/main/src-tauri/icons/icon.png",
@@ -789,17 +750,17 @@
         "Windows"
       ],
       "links": [],
-      "descriptionRu": "Передача звука Windows на колонки AirPlay.",
+      "descriptionRu": "Передача звука Windows на AirPlay.",
       "screenshots": [],
-      "shortDescription": "Stream Windows audio to AirPlay speakers.",
-      "shortDescriptionRu": "Звук Windows на колонках AirPlay."
+      "shortDescription": "Stream Windows audio to AirPlay.",
+      "shortDescriptionRu": "Передача звука Windows на AirPlay."
     },
     {
       "slug": "centuryplay",
       "name": "CenturyPlay",
       "group": "Forks & Recommendations",
       "sub": "Media",
-      "description": "Stream Android audio to AirPlay speakers.",
+      "description": "Stream Android audio to AirPlay.",
       "url": "https://github.com/g8row/centuryplay",
       "repo": "g8row/centuryplay",
       "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/centuryplay.svg",
@@ -808,14 +769,14 @@
         "Android"
       ],
       "links": [],
-      "descriptionRu": "Трансляция аудио Android на колонки AirPlay.",
+      "descriptionRu": "Передача звука Android на AirPlay.",
       "screenshots": [
         "https://raw.githubusercontent.com/g8row/centuryplay/master/images/main.png",
         "https://raw.githubusercontent.com/g8row/centuryplay/master/images/streaming.png",
         "https://raw.githubusercontent.com/g8row/centuryplay/master/images/settings.png"
       ],
       "shortDescription": "Stream Android audio to AirPlay.",
-      "shortDescriptionRu": "Звук Android на устройствах AirPlay."
+      "shortDescriptionRu": "Передача звука Android на AirPlay."
     },
     {
       "slug": "flow-launcher",
@@ -839,8 +800,8 @@
     {
       "slug": "flow-launcher-plugin-liquidglass",
       "name": "Flow Launcher Liquid Glass",
-      "group": "Forks & Recommendations",
-      "sub": "Efficiency",
+      "group": "Flow Launcher Plugins",
+      "sub": "",
       "description": "Flow Launcher plugin that adds a translucent liquid-glass effect with configurable refraction, blur, and highlights.",
       "url": "https://github.com/NblScript/Flow.Launcher.Plugin.LiquidGlass",
       "repo": "NblScript/Flow.Launcher.Plugin.LiquidGlass",
@@ -1006,6 +967,501 @@
       "screenshots": [],
       "shortDescription": "Sync repository issues to GitHub Projects.",
       "shortDescriptionRu": "Синхронизация задач в GitHub Projects."
+    },
+    {
+      "slug": "happ",
+      "name": "Happ",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "Xray proxy client for desktop and mobile.",
+      "descriptionRu": "Xray-клиент для компьютеров и телефонов.",
+      "shortDescription": "Xray proxy client for desktop and mobile.",
+      "shortDescriptionRu": "Xray-клиент для компьютеров и телефонов.",
+      "url": "https://github.com/Happ-proxy/happ-desktop",
+      "repo": "Happ-proxy/happ-desktop",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "incy",
+      "name": "INCY",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "Cross-platform Xray proxy client.",
+      "descriptionRu": "Кроссплатформенный Xray-клиент.",
+      "shortDescription": "Cross-platform Xray proxy client.",
+      "shortDescriptionRu": "Кроссплатформенный Xray-клиент.",
+      "url": "https://github.com/INCY-DEV/incy-platforms",
+      "repo": "INCY-DEV/incy-platforms",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "onexray",
+      "name": "OneXray",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "Xray client with subscriptions and routing.",
+      "descriptionRu": "Xray-клиент с подписками и маршрутизацией.",
+      "shortDescription": "Xray client with subscriptions and routing.",
+      "shortDescriptionRu": "Xray-клиент с подписками и маршрутизацией.",
+      "url": "https://github.com/YuanDevTeam/OneXray",
+      "repo": "YuanDevTeam/OneXray",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "v2rayn",
+      "name": "v2rayN",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "Desktop proxy client for Xray and sing-box.",
+      "descriptionRu": "Прокси-клиент для Xray и sing-box.",
+      "shortDescription": "Desktop proxy client for Xray and sing-box.",
+      "shortDescriptionRu": "Прокси-клиент для Xray и sing-box.",
+      "url": "https://github.com/2dust/v2rayN",
+      "repo": "2dust/v2rayN",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "wings-v",
+      "name": "WINGS V",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "Android proxy client with per-app routing.",
+      "descriptionRu": "Android-клиент с маршрутизацией по приложениям.",
+      "shortDescription": "Android proxy client with per-app routing.",
+      "shortDescriptionRu": "Android-клиент с маршрутизацией по приложениям.",
+      "url": "https://github.com/WINGS-N/WINGSV",
+      "repo": "WINGS-N/WINGSV",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "rknhardering",
+      "name": "RKNHardering",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "Network diagnostics and VPN detection checks.",
+      "descriptionRu": "Диагностика сети и проверка обнаружения VPN.",
+      "shortDescription": "Network diagnostics and VPN detection checks.",
+      "shortDescriptionRu": "Диагностика сети и проверка обнаружения VPN.",
+      "url": "https://github.com/xtclovver/RKNHardering",
+      "repo": "xtclovver/RKNHardering",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "wasl-bot",
+      "name": "WASL Bot",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "Open the WASL Telegram bot.",
+      "descriptionRu": "Открыть Telegram-бот WASL.",
+      "shortDescription": "Open the WASL Telegram bot.",
+      "shortDescriptionRu": "Открыть Telegram-бот WASL.",
+      "url": "https://t.me/wasl_bot",
+      "repo": null,
+      "icon": null,
+      "type": "resource",
+      "os": [],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "wox",
+      "name": "Wox",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Keyboard-first app and file launcher.",
+      "descriptionRu": "Быстрый запуск приложений и поиск файлов.",
+      "shortDescription": "Keyboard-first app and file launcher.",
+      "shortDescriptionRu": "Быстрый запуск приложений и поиск файлов.",
+      "url": "https://github.com/Wox-launcher/Wox",
+      "repo": "Wox-launcher/Wox",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "rustdesk",
+      "name": "RustDesk",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Remote desktop access and support.",
+      "descriptionRu": "Удалённый доступ к компьютерам.",
+      "shortDescription": "Remote desktop access and support.",
+      "shortDescriptionRu": "Удалённый доступ к компьютерам.",
+      "url": "https://github.com/rustdesk/rustdesk",
+      "repo": "rustdesk/rustdesk",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "tabear",
+      "name": "Tabear",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Route links to the right browser and profile.",
+      "descriptionRu": "Открытие ссылок в нужном браузере и профиле.",
+      "shortDescription": "Route links to the right browser and profile.",
+      "shortDescriptionRu": "Открытие ссылок в нужном браузере и профиле.",
+      "url": "https://tabear.app/",
+      "repo": null,
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "flameshot",
+      "name": "Flameshot",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Screenshot capture and annotation.",
+      "descriptionRu": "Скриншоты с быстрыми аннотациями.",
+      "shortDescription": "Screenshot capture and annotation.",
+      "shortDescriptionRu": "Скриншоты с быстрыми аннотациями.",
+      "url": "https://github.com/flameshot-org/flameshot",
+      "repo": "flameshot-org/flameshot",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "syncthing",
+      "name": "Syncthing",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Peer-to-peer folder synchronization.",
+      "descriptionRu": "Синхронизация папок напрямую между устройствами.",
+      "shortDescription": "Peer-to-peer folder synchronization.",
+      "shortDescriptionRu": "Синхронизация папок напрямую между устройствами.",
+      "url": "https://github.com/syncthing/syncthing",
+      "repo": "syncthing/syncthing",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "pastebar",
+      "name": "PasteBar",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Organized clipboard history and snippets.",
+      "descriptionRu": "История буфера обмена и сниппеты.",
+      "shortDescription": "Organized clipboard history and snippets.",
+      "shortDescriptionRu": "История буфера обмена и сниппеты.",
+      "url": "https://github.com/PasteBar/PasteBarApp",
+      "repo": "PasteBar/PasteBarApp",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "browseros-neo",
+      "name": "BrowserOS neo",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Browser automation for AI agents.",
+      "descriptionRu": "Браузерная автоматизация для ИИ-агентов.",
+      "shortDescription": "Browser automation for AI agents.",
+      "shortDescriptionRu": "Браузерная автоматизация для ИИ-агентов.",
+      "url": "https://github.com/browseros-ai/BrowserOS",
+      "repo": "browseros-ai/BrowserOS",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "handy",
+      "name": "Handy",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Offline speech-to-text dictation.",
+      "descriptionRu": "Офлайн-диктовка текста.",
+      "shortDescription": "Offline speech-to-text dictation.",
+      "shortDescriptionRu": "Офлайн-диктовка текста.",
+      "url": "https://github.com/cjpais/Handy",
+      "repo": "cjpais/Handy",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "vuoom",
+      "name": "Vuoom",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Screen demos and GIFs with auto-zoom.",
+      "descriptionRu": "Запись экрана и GIF с автозумом.",
+      "shortDescription": "Screen demos and GIFs with auto-zoom.",
+      "shortDescriptionRu": "Запись экрана и GIF с автозумом.",
+      "url": "https://github.com/Razee4315/Vuoom",
+      "repo": "Razee4315/Vuoom",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "spacedesk",
+      "name": "spacedesk",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Use another device as a Windows monitor.",
+      "descriptionRu": "Дополнительный экран для Windows.",
+      "shortDescription": "Use another device as a Windows monitor.",
+      "shortDescriptionRu": "Дополнительный экран для Windows.",
+      "url": "https://www.spacedesk.net/",
+      "repo": null,
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "Android",
+        "iOS",
+        "Web"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "cider",
+      "name": "Cider",
+      "group": "Forks & Recommendations",
+      "sub": "Media",
+      "description": "Third-party Apple Music player.",
+      "descriptionRu": "Сторонний клиент Apple Music.",
+      "shortDescription": "Third-party Apple Music player.",
+      "shortDescriptionRu": "Сторонний клиент Apple Music.",
+      "url": "https://cider.sh/",
+      "repo": null,
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "ytmdesktop",
+      "name": "YouTube Music Desktop App",
+      "group": "Forks & Recommendations",
+      "sub": "Media",
+      "description": "Desktop YouTube Music with system integrations.",
+      "descriptionRu": "YouTube Music с интеграцией рабочего стола.",
+      "shortDescription": "Desktop YouTube Music with system integrations.",
+      "shortDescriptionRu": "YouTube Music с интеграцией рабочего стола.",
+      "url": "https://github.com/ytmdesktop/ytmdesktop",
+      "repo": "ytmdesktop/ytmdesktop",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "altserver",
+      "name": "AltServer / AltStore",
+      "group": "Forks & Recommendations",
+      "sub": "iOS Sideloading",
+      "description": "Install and refresh sideloaded iOS apps.",
+      "descriptionRu": "Установка и обновление подписи iOS-приложений.",
+      "shortDescription": "Install and refresh sideloaded iOS apps.",
+      "shortDescriptionRu": "Установка и обновление подписи iOS-приложений.",
+      "url": "https://altstore.io/",
+      "repo": "altstoreio/AltStore",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "sidestore",
+      "name": "SideStore",
+      "group": "Forks & Recommendations",
+      "sub": "iOS Sideloading",
+      "description": "Manage and refresh sideloaded iOS apps.",
+      "descriptionRu": "Управление и переподпись iOS-приложений.",
+      "shortDescription": "Manage and refresh sideloaded iOS apps.",
+      "shortDescriptionRu": "Управление и переподпись iOS-приложений.",
+      "url": "https://github.com/SideStore/SideStore",
+      "repo": "SideStore/SideStore",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "uyouenhanced",
+      "name": "uYouEnhanced",
+      "group": "Forks & Recommendations",
+      "sub": "iOS Sideloading",
+      "description": "Unofficial YouTube client customization.",
+      "descriptionRu": "Неофициальная модификация YouTube для iOS.",
+      "shortDescription": "Unofficial YouTube client customization.",
+      "shortDescriptionRu": "Неофициальная модификация YouTube для iOS.",
+      "url": "https://github.com/arichornlover/uYouEnhanced",
+      "repo": "arichornlover/uYouEnhanced",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "maxtube",
+      "name": "MaxTube",
+      "group": "Forks & Recommendations",
+      "sub": "iOS Sideloading",
+      "description": "Unofficial YouTube customization project.",
+      "descriptionRu": "Неофициальный проект настройки YouTube.",
+      "shortDescription": "Unofficial YouTube customization project.",
+      "shortDescriptionRu": "Неофициальный проект настройки YouTube.",
+      "url": "https://github.com/Mark02-2012/MaxTube",
+      "repo": "Mark02-2012/MaxTube",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "obtainium",
+      "name": "Obtainium",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Install and update APKs from original sources.",
+      "descriptionRu": "Установка и обновление APK из источников.",
+      "shortDescription": "Install and update APKs from original sources.",
+      "shortDescriptionRu": "Установка и обновление APK из источников.",
+      "url": "https://github.com/ImranR98/Obtainium",
+      "repo": "ImranR98/Obtainium",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
     }
   ]
 }

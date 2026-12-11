@@ -9,6 +9,9 @@ repos=set()
 gists=set()
 accounts=set()
 for p in projects:
+    if p.get("repo"):
+        assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",p["repo"])
+        repos.add(p["repo"])
     for u in [p["url"],p["icon"],*[l["url"] for l in p["links"]],*p["screenshots"]]:
         if not u: continue
         a=urllib.parse.urlparse(u)
@@ -26,6 +29,9 @@ for p in projects:
         elif a.hostname=="lgg.github.io":
             assert parts[0]
             repos.add("lgg/"+parts[0])
+        elif u in {"https://t.me/wasl_bot", "https://tabear.app/", "https://www.spacedesk.net/", "https://cider.sh/", "https://altstore.io/"} and u == p["url"]:
+            # Explicitly approved official product links; not a wildcard origin rule.
+            assert a.port is None and not a.query and not a.fragment
         else:
             raise ValueError("Unapproved URL origin")
 from html.parser import HTMLParser
