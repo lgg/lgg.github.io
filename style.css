@@ -1021,17 +1021,24 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 :is(#apps-widgets,#flow-plugins,#forks-recommendations) .section-head::after{content:"";grid-column:1/-1;display:block;width:100%;height:1px;flex:none;margin-top:12px;background:linear-gradient(90deg,var(--catalog-edge),var(--catalog-hair) 82%,transparent)}
 @media(max-width:700px){:is(#apps-widgets,#flow-plugins,#forks-recommendations) .section-head::after{margin-top:3px}}
 
-/* Desktop recommendations: show the complete selected category, without pagination. */
+/* Desktop recommendation geometry is shared across categories. Only the column count varies. */
 @media(min-width:701px){
- #forks-recommendations{height:auto;min-height:100svh}
- #forks-recommendations .tiles[data-filter="VPN"],#forks-recommendations .tiles[data-filter="Media"],#forks-recommendations .tiles[data-filter="iOS Sideloading"],#forks-recommendations .tiles[data-filter="Android"],#forks-recommendations .tiles[data-filter="Android Dev"]{--rec-cols:4;width:100%}
- #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]){--rec-cols:4;width:100%}
- #forks-recommendations .tiles:is([data-filter="Android"],[data-filter="Windows"],[data-filter="macOS"]) .tile .tile-open{min-height:clamp(94px,12vh,116px);padding-block:29px}
+ #forks-recommendations{height:auto;min-height:100svh;--recommendation-card-height:126px}
+ #forks-recommendations .tiles[data-capacity]{--rec-cols:4;--rec-gap:11px;width:100%}
+ #forks-recommendations .tiles[data-capacity] .tile .tile-open{height:var(--recommendation-card-height);min-height:var(--recommendation-card-height);padding-block:30px}
 }
 @media(min-width:1051px){
- #forks-recommendations .tiles[data-filter="Windows"]{--rec-cols:5;--rec-gap:9px}
- #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]) .tile .tile-open{grid-template-columns:34px minmax(0,1fr);column-gap:8px;padding-inline:9px}
- #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]) .tile .tile-visual .logo{width:34px;height:34px}
- #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]) .tile .tile-text strong{font-size:13px}
- #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]) .tile .tile-text p{font-size:11px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="Voice"]){--rec-cols:5}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="Voice"]) .tile .tile-open{grid-template-columns:34px minmax(0,1fr);column-gap:8px;padding-inline:9px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="Voice"]) .tile .tile-visual .logo{width:34px;height:34px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="Voice"]) .tile .tile-text strong{font-size:13px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="Voice"]) .tile .tile-text p{font-size:11px}
+}
+@media(min-width:701px) and (max-height:820px){
+ #forks-recommendations{--recommendation-card-height:108px}
+ #forks-recommendations .tiles[data-capacity]{--rec-gap:8px}
+}
+@media(min-width:701px) and (max-width:1050px){
+ #forks-recommendations{--recommendation-card-height:108px}
+ #forks-recommendations .tiles[data-capacity]{--rec-gap:8px}
 }
