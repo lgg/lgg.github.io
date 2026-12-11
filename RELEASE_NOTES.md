@@ -1,3 +1,3 @@
-# LGG Projects v0.2.1
+# LGG Projects v0.2.2
 
-Refined desktop overview: centered avatar, original glass navigation glyphs, globe language control with US and Russian flags and leading checkmarks, and a GPU-rendered floating infinity ribbon with static SVG fallback. Animation pauses offscreen and respects reduced motion. Existing theme toggle, catalog search and all 46 projects retained.
+Desktop overview polish: corrected WebGL shader uniform precision, improved glass ribbon reflections, and centered the avatar precisely over the headline. Includes the v0.2.1 language menu and redesigned category icons. Motion respects reduced-motion preference and pauses offscreen; the static SVG remains available without WebGL.

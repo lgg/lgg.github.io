@@ -199,3 +199,5 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 @media(min-width:701px) and (max-width:1150px){.hero-story{width:100%}.catalog-heading{gap:6px;padding-inline:5px}.catalog-orbit{max-height:115px}}
 :root[data-theme=light] .sculpture-halo{background:radial-gradient(ellipse at 50% 50%,#7788b027,transparent 70%)}
 @media(max-width:700px){.catalog-orbit{display:none}}
+
+.hero-identity{display:contents}@media(min-width:701px){.hero-identity{display:flex;flex-direction:column;align-items:center;width:fit-content;max-width:100%;align-self:flex-start}.hero-identity h1{width:fit-content;max-width:100%;text-align:left}.hero-identity .portrait{align-self:center}}
