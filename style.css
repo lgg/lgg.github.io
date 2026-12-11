@@ -1016,3 +1016,7 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 .catalog-slide .section-head .section-icon{grid-row:1;align-self:center}
 .catalog-slide .section-head h2{align-self:center}
 @media(max-width:700px){.catalog-slide .section-head{gap:9px}}
+
+/* Match the community group divider on the three catalog screens without group headings. */
+:is(#apps-widgets,#flow-plugins,#forks-recommendations) .section-head::after{content:"";grid-column:1/-1;display:block;width:100%;height:1px;flex:none;margin-top:12px;background:linear-gradient(90deg,var(--catalog-edge),var(--catalog-hair) 82%,transparent)}
+@media(max-width:700px){:is(#apps-widgets,#flow-plugins,#forks-recommendations) .section-head::after{margin-top:3px}}
