@@ -1,10 +1,5 @@
-# LGG Projects v0.1.1
+# LGG Projects v0.2.0
 
-Visual polish following the live browser audit of v0.1.0.
+Desktop-first Liquid Glass redesign: seven full-screen sections, two-column hero, custom optical SVG controls, safe-area catalog sculpture, refined buttons, language picker, direct light/dark toggle, accessible project search and side navigation. All 46 catalog entries remain available.
 
-- Single-project categories now use a compact horizontal showcase instead of a mostly empty tile grid.
-- Full-screen details no longer repeat the same source link in empty panels; additional project links remain available.
-- Versioned brand assets prevent stale logo cache after deployment.
-- All 46 project Star actions and Follow links are retained.
-
-The release archive contains the static website; serve it with any static HTTP server.
+Mobile layout remains provisional.
