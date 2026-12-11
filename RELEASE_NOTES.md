@@ -1,3 +1,3 @@
-# LGG Projects v0.2.19
+# LGG Projects v0.2.20
 
-Apply the approved Featured Apps card alignment to Apps & Widgets with stable centered grids, separate platform metadata and consistent spacing. Order the filters All, Desktop, Mobile, Web, Browser Extensions, Developer Tools, and lead with YouTube Transcript Mobile, Music Desktop Widget and VPN Client Widget. Refresh project icons from current project sources, including Start Tab, VPN Client Widget, Music Desktop Widget, Runner Reborn, Updainium plugin, Snippets and the owner-approved Tunnel Deck logo. No private repository references are added beyond the existing featured link.
+Expand Featured Apps with YouTube Transcript Mobile, Music Desktop Widget and VPN Client Widget. Add full-width Apps & Widgets filters for Efficiency and Games; make featured developer and productivity tools available under their respective filters, without duplicating them in the provisional All view. Keep SHASHKI and Motion Race in Games, retain platform filters and count unique apps across filters. Efficiency uses a symmetric desktop grid.
