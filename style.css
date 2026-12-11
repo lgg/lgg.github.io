@@ -1025,13 +1025,13 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 @media(min-width:701px){
  #forks-recommendations{height:auto;min-height:100svh}
  #forks-recommendations .tiles[data-filter="VPN"],#forks-recommendations .tiles[data-filter="Media"],#forks-recommendations .tiles[data-filter="iOS Sideloading"],#forks-recommendations .tiles[data-filter="Android"],#forks-recommendations .tiles[data-filter="Android Dev"]{--rec-cols:4;width:100%}
- #forks-recommendations .tiles[data-filter="Efficiency"]{--rec-cols:4;width:100%}
- #forks-recommendations .tiles:is([data-filter="Android"],[data-filter="Efficiency"]) .tile .tile-open{min-height:clamp(94px,12vh,116px);padding-block:29px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]){--rec-cols:4;width:100%}
+ #forks-recommendations .tiles:is([data-filter="Android"],[data-filter="Windows"],[data-filter="macOS"]) .tile .tile-open{min-height:clamp(94px,12vh,116px);padding-block:29px}
 }
 @media(min-width:1051px){
- #forks-recommendations .tiles[data-filter="Efficiency"]{--rec-cols:6;--rec-gap:9px}
- #forks-recommendations .tiles[data-filter="Efficiency"] .tile .tile-open{grid-template-columns:34px minmax(0,1fr);column-gap:8px;padding-inline:9px}
- #forks-recommendations .tiles[data-filter="Efficiency"] .tile .tile-visual .logo{width:34px;height:34px}
- #forks-recommendations .tiles[data-filter="Efficiency"] .tile .tile-text strong{font-size:13px}
- #forks-recommendations .tiles[data-filter="Efficiency"] .tile .tile-text p{font-size:11px}
+ #forks-recommendations .tiles[data-filter="Windows"]{--rec-cols:5;--rec-gap:9px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]) .tile .tile-open{grid-template-columns:34px minmax(0,1fr);column-gap:8px;padding-inline:9px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]) .tile .tile-visual .logo{width:34px;height:34px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]) .tile .tile-text strong{font-size:13px}
+ #forks-recommendations .tiles:is([data-filter="Windows"],[data-filter="macOS"]) .tile .tile-text p{font-size:11px}
 }
