@@ -1,3 +1,3 @@
-# LGG Projects v0.2.16
+# LGG Projects v0.2.17
 
-Refine featured order and optical group headings, display planned macOS/Linux platforms on three featured projects without changing supported downloads, redesign Awesome collection and article tiles, omit redundant platform metadata in Flow Launcher Plugins, improve the iOS glyph, and count unique catalog entries including the featured Tunnel Deck link. Efficiency Tools membership and ordering remain unchanged.
+Refine Featured Apps with unframed left-aligned group headings and subtle horizontal rules. Independently position platform metadata and GitHub stars so all logos and project text are vertically centered within their cards. Preserve project order, platform labels and other sections.
