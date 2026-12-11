@@ -1,3 +1,3 @@
-# LGG Projects v0.2.34
+# LGG Projects v0.2.35
 
-Reorder Android recommendations into the requested first two desktop rows, preserving the relative order of the four remaining cards and all other categories.
+Put LiveContainer first in the first iOS Sideloading row and YouTube Transcript Mobile first in the second row. Match the VPN desktop card grid to Android Dev, with four cards per row and identical card sizing. Preserve other tabs and mobile layouts.
