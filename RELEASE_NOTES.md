@@ -1,3 +1,3 @@
-# LGG Projects v0.2.18
+# LGG Projects v0.2.19
 
-Hide the standalone Efficiency Tools slide and merge its projects into Apps & Widgets. Exclude all Featured Apps from the latter, retain the approved featured design and every catalog entry, and update category navigation and animated totals. The previous Efficiency Tools anchor redirects to Apps & Widgets.
+Apply the approved Featured Apps card alignment to Apps & Widgets with stable centered grids, separate platform metadata and consistent spacing. Order the filters All, Desktop, Mobile, Web, Browser Extensions, Developer Tools, and lead with YouTube Transcript Mobile, Music Desktop Widget and VPN Client Widget. Refresh project icons from current project sources, including Start Tab, VPN Client Widget, Music Desktop Widget, Runner Reborn, Updainium plugin, Snippets and the owner-approved Tunnel Deck logo. No private repository references are added beyond the existing featured link.

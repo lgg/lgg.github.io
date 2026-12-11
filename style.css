@@ -861,3 +861,40 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 @media(min-width:701px) and (max-height:820px){
  #apps-widgets .tiles[data-capacity] .tile-open{min-height:132px;padding-block:9px;gap:5px}
 }
+
+/* Apps & Widgets shares the centered horizontal card anatomy of Featured Apps.
+   Metadata has its own hit target and does not participate in content alignment. */
+#apps-widgets .tiles[data-capacity]{--app-gap:12px;--app-columns:4;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:var(--app-gap);max-width:none}
+#apps-widgets .tiles[data-capacity] .tile{display:flex;align-items:stretch;flex:0 0 calc((100% - (var(--app-columns) - 1)*var(--app-gap))/var(--app-columns));min-width:0;border-radius:22px}
+#apps-widgets .tiles[data-capacity] .tile .tile-open{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-content:stretch;align-items:center;justify-content:stretch;column-gap:11px;row-gap:0;min-height:146px;height:auto;width:100%;padding:32px 13px;box-sizing:border-box}
+#apps-widgets .tiles[data-capacity] .tile .tile-visual{display:contents}
+#apps-widgets .tiles[data-capacity] .tile .tile-visual .logo{grid-column:1;grid-row:1;align-self:center;justify-self:center;width:44px;height:44px;border-radius:12px}
+#apps-widgets .tiles[data-capacity] .tile .tile-text,#apps-widgets .tiles[data-capacity] .tile:not(.has-platforms) .tile-text{grid-column:2;grid-row:1;align-self:center;justify-content:center;gap:5px;width:100%;min-width:0;margin:0}
+#apps-widgets .tiles[data-capacity] .tile .tile-text strong{font-size:15px;line-height:1.2}
+#apps-widgets .tiles[data-capacity] .tile .tile-text p{font-size:12px;line-height:1.4;-webkit-line-clamp:2}
+#apps-widgets .tiles[data-capacity] .tile .platform-icons{position:absolute;grid-area:auto;align-self:auto;justify-self:auto;top:7px;right:43px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;max-width:calc(100% - 60px);height:24px;padding:0 7px 0 0;margin:0;gap:4px;box-sizing:border-box}
+#apps-widgets .tiles[data-capacity] .tile .platform-mark,#apps-widgets .tiles[data-capacity] .tile .platform-glyph{width:18px;height:18px}
+#apps-widgets .tiles[data-capacity] .tile .tile-star{top:0;right:4px;width:36px;height:38px;display:grid;place-items:center}
+#apps-widgets .tiles[data-capacity] .tile .tile-star svg{width:21px;height:21px}
+@media(min-width:701px) and (max-height:820px){
+ #apps-widgets .tiles[data-capacity] .tile .tile-open{min-height:122px;padding-block:31px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-text strong{font-size:14px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-text p{font-size:11px}
+}
+@media(min-width:701px) and (max-width:1050px){
+ #apps-widgets .tiles[data-capacity]{--app-columns:3;--app-gap:9px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-open{grid-template-columns:36px minmax(0,1fr);column-gap:8px;padding:34px 9px;min-height:116px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-visual .logo{width:36px;height:36px}
+ #apps-widgets .tiles[data-capacity] .tile .platform-icons{right:33px;gap:2px;padding-right:4px}
+ #apps-widgets .tiles[data-capacity] .tile .platform-mark,#apps-widgets .tiles[data-capacity] .tile .platform-glyph{width:15px;height:15px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-star{right:1px;width:31px;height:38px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-star svg{width:18px;height:18px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-text strong{font-size:13px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-text p{font-size:11px}
+}
+@media(max-width:700px){
+ #apps-widgets .tiles[data-capacity]{--app-columns:1;--app-gap:9px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-open{min-height:112px;grid-template-columns:44px minmax(0,1fr);padding:36px 13px;column-gap:11px}
+ #apps-widgets .tiles[data-capacity] .tile .platform-icons{top:10px;right:47px}
+ #apps-widgets .tiles[data-capacity] .tile .tile-star{width:42px;height:44px;right:3px}
+}

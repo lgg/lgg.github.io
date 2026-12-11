@@ -109,7 +109,7 @@
       "description": "Custom Chromium new tab with 16 widget types, themes, scheduled website blocking, Pomodoro, focus statistics and backup and sync.",
       "url": "https://github.com/lgg/start-tab-chromium",
       "repo": "lgg/start-tab-chromium",
-      "icon": "https://raw.githubusercontent.com/lgg/start-tab-chromium/master/icons/icon.128.png",
+      "icon": "https://raw.githubusercontent.com/lgg/start-tab-chromium/master/docs/assets/start-tab-logo.png",
       "type": "extension",
       "os": [
         "Windows",
@@ -371,7 +371,7 @@
       "description": "Customizable music widget with album artwork, flexible layouts, and playback controls.",
       "url": "https://github.com/lgg/music-desktop-widget",
       "repo": "lgg/music-desktop-widget",
-      "icon": "https://raw.githubusercontent.com/lgg/music-desktop-widget/master/src-tauri/icons/Square150x150Logo.png",
+      "icon": "https://raw.githubusercontent.com/lgg/music-desktop-widget/master/src-tauri/icons/app-icon.svg",
       "type": "desktop",
       "os": [
         "Windows"
@@ -390,7 +390,7 @@
       "description": "Portable dashboard for v2rayN and Happ, with connection diagnostics and client-specific controls.",
       "url": "https://github.com/lgg/v2rayn-widget",
       "repo": "lgg/v2rayn-widget",
-      "icon": "https://raw.githubusercontent.com/lgg/v2rayn-widget/main/src/tauri/icons/icon.png",
+      "icon": "https://raw.githubusercontent.com/lgg/v2rayn-widget/main/docs/branding/vpn-widget-logo.webp",
       "type": "desktop",
       "os": [
         "Windows"
@@ -500,7 +500,7 @@
       "description": "Manage, install, track, and update desktop applications via Updainium directly from Flow Launcher.",
       "url": "https://github.com/lgg/Flow.Launcher.Plugin.Updainium",
       "repo": "lgg/Flow.Launcher.Plugin.Updainium",
-      "icon": "https://raw.githubusercontent.com/lgg/Flow.Launcher.Plugin.Updainium/master/src/Plugin/Images/icon.png",
+      "icon": "https://raw.githubusercontent.com/lgg/Flow.Launcher.Plugin.Updainium/master/docs/assets/logo.svg",
       "type": "flow",
       "os": [
         "Windows"
@@ -519,7 +519,7 @@
       "description": "Independently developed continuation of Runner for Flow Launcher, with advanced command shortcuts, argument handling, elevated execution, and multi-monitor application placement.",
       "url": "https://github.com/lgg/Flow.Launcher.Plugin.Runner.Reborn",
       "repo": "lgg/Flow.Launcher.Plugin.Runner.Reborn",
-      "icon": "https://raw.githubusercontent.com/lgg/Flow.Launcher.Plugin.Runner.Reborn/master/Flow.Launcher.Plugin.Runner.Reborn/Images/reborn.svg",
+      "icon": "https://raw.githubusercontent.com/lgg/Flow.Launcher.Plugin.Runner.Reborn/master/Flow.Launcher.Plugin.Runner.Reborn/Images/reborn.png",
       "type": "flow",
       "os": [
         "Windows"
@@ -961,7 +961,7 @@
       "description": "Quick access to reusable text snippets.",
       "url": "https://github.com/lgg/Flow.Launcher.Plugin.Snippets",
       "repo": "lgg/Flow.Launcher.Plugin.Snippets",
-      "icon": "",
+      "icon": "https://raw.githubusercontent.com/lgg/Flow.Launcher.Plugin.Snippets/main/Flow.Launcher.Plugin.Snippets/Images/Snippets.png",
       "links": [],
       "descriptionRu": "Быстрый доступ к текстовым сниппетам.",
       "screenshots": [],
