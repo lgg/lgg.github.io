@@ -1,5 +1,3 @@
-# LGG Projects v0.2.47
+# LGG Projects v0.2.48
 
-- Fill missing project artwork using upstream application icons and official product images.
-- Remove All and Efficiency tabs from Apps & Widgets; keep projects in their remaining categories and Featured Apps.
-- Simplify and center the repository README footer.
+Reorder Desktop and Web cards in Apps & Widgets without affecting other catalog sections.
