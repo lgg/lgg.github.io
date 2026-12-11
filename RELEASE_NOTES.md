@@ -1,3 +1,3 @@
-# LGG Projects v0.2.30
+# LGG Projects v0.2.31
 
-Add a subtle gradient divider below the main heading on Apps & Widgets, Flow Launcher Plugins, and Forks & My Recommendations. Preserve Home, Featured Apps, and Community & Curated Collections exactly as styled in the previous version.
+Rename the recommendations screen to My Recommendations in both languages. Combine WASL VPN bot and channel in one WASL Free VPN card, with the bot as primary and channel as secondary link. Retain the six reviewed categories and existing cards; preserve the other screens.

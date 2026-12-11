@@ -1108,19 +1108,24 @@
     },
     {
       "slug": "wasl-bot",
-      "name": "WASL VPN Bot",
+      "name": "WASL Free VPN",
       "group": "Forks & Recommendations",
       "sub": "VPN",
-      "description": "WASL VPN Telegram bot.",
-      "descriptionRu": "Telegram-бот WASL VPN.",
-      "shortDescription": "WASL VPN Telegram bot.",
-      "shortDescriptionRu": "Telegram-бот WASL VPN.",
+      "description": "Free VPN service via Telegram.",
+      "descriptionRu": "Бесплатный VPN через Telegram.",
+      "shortDescription": "Free VPN via Telegram.",
+      "shortDescriptionRu": "Бесплатный VPN через Telegram.",
       "url": "https://t.me/wasl_vpn_bot",
       "repo": null,
       "icon": null,
       "type": "resource",
       "os": [],
-      "links": [],
+      "links": [
+        {
+          "url": "https://t.me/WASL_VPN",
+          "label": "Telegram channel"
+        }
+      ],
       "screenshots": []
     },
     {
@@ -1530,23 +1535,6 @@
           "label": "Website"
         }
       ],
-      "screenshots": []
-    },
-    {
-      "slug": "wasl-vpn",
-      "name": "WASL VPN",
-      "group": "Forks & Recommendations",
-      "sub": "VPN",
-      "description": "WASL VPN Telegram channel.",
-      "descriptionRu": "Telegram-канал WASL VPN.",
-      "shortDescription": "WASL VPN Telegram channel.",
-      "shortDescriptionRu": "Telegram-канал WASL VPN.",
-      "url": "https://t.me/WASL_VPN",
-      "repo": null,
-      "icon": null,
-      "type": "resource",
-      "os": [],
-      "links": [],
       "screenshots": []
     },
     {
