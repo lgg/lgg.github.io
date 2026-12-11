@@ -1,3 +1,3 @@
-# LGG Projects v0.2.12
+# LGG Projects v0.2.13
 
-Organize recommendations into VPN, Efficiency, Media, iOS Sideloading and Android without an All filter. Add the explicitly owner-approved Tunnel Deck featured link after HomeRun, separate from the verified public catalog. No private repository contents are included. Other sections are unchanged.
+Desktop refinements: separate Awesome Lists from community resources, order the five collections VPN, KeePass, Genealogy, AirPlay and iOS Sideloading, expand articles into a full two-by-two grid, and arrange all ten Flow Launcher plugins in the requested stable four-column order. Overview and mobile layouts remain unchanged.
