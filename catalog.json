@@ -641,8 +641,7 @@
       "descriptionRu": "Двуязычный справочник Vim.",
       "screenshots": [],
       "shortDescription": "Bilingual Vim guide with examples.",
-      "shortDescriptionRu": "Справочник Vim.",
-      "hidden": true
+      "shortDescriptionRu": "Справочник Vim."
     },
     {
       "slug": "thunderobot-ml703-driver",
@@ -659,8 +658,7 @@
       "descriptionRu": "Драйвер и локализация мыши.",
       "screenshots": [],
       "shortDescription": "Mouse driver and bilingual setup guide.",
-      "shortDescriptionRu": "Драйвер и гайд для мыши.",
-      "hidden": true
+      "shortDescriptionRu": "Драйвер и гайд для мыши."
     },
     {
       "slug": "keepass-file-format-explained",
@@ -677,8 +675,7 @@
       "descriptionRu": "Описание формата файла KeePass.",
       "screenshots": [],
       "shortDescription": "A guide to legacy KDB/KDBX file formats.",
-      "shortDescriptionRu": "Описание форматов файлов KDB/KDBX.",
-      "hidden": true
+      "shortDescriptionRu": "Описание форматов файлов KDB/KDBX."
     },
     {
       "slug": "updainium",
@@ -1101,14 +1098,14 @@
     },
     {
       "slug": "wasl-bot",
-      "name": "WASL Bot",
+      "name": "WASL VPN Bot",
       "group": "Forks & Recommendations",
       "sub": "VPN",
-      "description": "Open the WASL Telegram bot.",
-      "descriptionRu": "Открыть Telegram-бот WASL.",
-      "shortDescription": "Open the WASL Telegram bot.",
-      "shortDescriptionRu": "Открыть Telegram-бот WASL.",
-      "url": "https://t.me/wasl_bot",
+      "description": "WASL VPN Telegram bot.",
+      "descriptionRu": "Telegram-бот WASL VPN.",
+      "shortDescription": "WASL VPN Telegram bot.",
+      "shortDescriptionRu": "Telegram-бот WASL VPN.",
+      "url": "https://t.me/wasl_vpn_bot",
       "repo": null,
       "icon": null,
       "type": "resource",
@@ -1267,7 +1264,7 @@
       "slug": "handy",
       "name": "Handy",
       "group": "Forks & Recommendations",
-      "sub": "Efficiency",
+      "sub": "Voice",
       "description": "Offline speech-to-text dictation.",
       "descriptionRu": "Офлайн-диктовка текста.",
       "shortDescription": "Offline speech-to-text dictation.",
@@ -1467,19 +1464,317 @@
       "screenshots": []
     },
     {
-      "slug": "wazer-community",
-      "name": "WAZER",
-      "group": "Community & Preservation",
-      "sub": "",
-      "description": "Community forum for desktop waterjet cutting.",
-      "descriptionRu": "Сообщество пользователей настольной гидроабразивной резки.",
-      "shortDescription": "Desktop waterjet community.",
-      "shortDescriptionRu": "Сообщество пользователей WAZER.",
-      "url": "https://community.wazer.com/",
+      "slug": "wasl-vpn",
+      "name": "WASL VPN",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "WASL VPN Telegram channel.",
+      "descriptionRu": "Telegram-канал WASL VPN.",
+      "shortDescription": "WASL VPN Telegram channel.",
+      "shortDescriptionRu": "Telegram-канал WASL VPN.",
+      "url": "https://t.me/WASL_VPN",
       "repo": null,
       "icon": null,
       "type": "resource",
       "os": [],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "shadowrocket",
+      "name": "Shadowrocket",
+      "group": "Forks & Recommendations",
+      "sub": "VPN",
+      "description": "Rule-based proxy client for Apple devices.",
+      "descriptionRu": "Прокси-клиент для устройств Apple.",
+      "shortDescription": "Rule-based proxy client for Apple devices.",
+      "shortDescriptionRu": "Прокси-клиент для устройств Apple.",
+      "url": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+      "repo": null,
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "iOS",
+        "macOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "sylphyhornex",
+      "name": "SylphyHornEx",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Virtual desktop shortcuts and management.",
+      "descriptionRu": "Управление виртуальными рабочими столами Windows.",
+      "shortDescription": "Virtual desktop shortcuts and management.",
+      "shortDescriptionRu": "Управление виртуальными рабочими столами Windows.",
+      "url": "https://github.com/lgg/SylphyHornEx",
+      "repo": "lgg/SylphyHornEx",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "localsend",
+      "name": "LocalSend",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Transfer files locally across devices.",
+      "descriptionRu": "Локальная передача файлов между устройствами.",
+      "shortDescription": "Transfer files locally across devices.",
+      "shortDescriptionRu": "Локальная передача файлов между устройствами.",
+      "url": "https://github.com/localsend/localsend",
+      "repo": "localsend/localsend",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "openwhispr",
+      "name": "OpenWhispr",
+      "group": "Forks & Recommendations",
+      "sub": "Voice",
+      "description": "Voice-to-text dictation with local or cloud models.",
+      "descriptionRu": "Голосовой ввод с локальными или облачными моделями.",
+      "shortDescription": "Voice-to-text dictation with local or cloud models.",
+      "shortDescriptionRu": "Голосовой ввод с локальными или облачными моделями.",
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "repo": "OpenWhispr/openwhispr",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "meetily",
+      "name": "Meetily",
+      "group": "Forks & Recommendations",
+      "sub": "Voice",
+      "description": "Local AI meeting notes and transcription.",
+      "descriptionRu": "Локальная AI-транскрибация и заметки встреч.",
+      "shortDescription": "Local AI meeting notes and transcription.",
+      "shortDescriptionRu": "Локальная AI-транскрибация и заметки встреч.",
+      "url": "https://github.com/Zackriya-Solutions/meetily",
+      "repo": "Zackriya-Solutions/meetily",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "buzz",
+      "name": "Buzz",
+      "group": "Forks & Recommendations",
+      "sub": "Voice",
+      "description": "Offline audio transcription and translation.",
+      "descriptionRu": "Офлайн-транскрибация и перевод аудио.",
+      "shortDescription": "Offline audio transcription and translation.",
+      "shortDescriptionRu": "Офлайн-транскрибация и перевод аудио.",
+      "url": "https://github.com/chidiwilliams/buzz",
+      "repo": "chidiwilliams/buzz",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "vibe",
+      "name": "Vibe",
+      "group": "Forks & Recommendations",
+      "sub": "Voice",
+      "description": "Offline audio and video transcription.",
+      "descriptionRu": "Офлайн-транскрибация аудио и видео.",
+      "shortDescription": "Offline audio and video transcription.",
+      "shortDescriptionRu": "Офлайн-транскрибация аудио и видео.",
+      "url": "https://github.com/thewh1teagle/vibe",
+      "repo": "thewh1teagle/vibe",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "maxmusic",
+      "name": "MaxMusic",
+      "group": "Forks & Recommendations",
+      "sub": "iOS Sideloading",
+      "description": "YouTube Music customization project for iOS.",
+      "descriptionRu": "Проект кастомизации YouTube Music для iOS.",
+      "shortDescription": "YouTube Music customization project for iOS.",
+      "shortDescriptionRu": "Проект кастомизации YouTube Music для iOS.",
+      "url": "https://github.com/Mark02-2012/MaxMusic",
+      "repo": "Mark02-2012/MaxMusic",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "shizuku",
+      "name": "Shizuku",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Privileged Android APIs for supported apps.",
+      "descriptionRu": "Доступ приложений к расширенным API Android.",
+      "shortDescription": "Privileged Android APIs for supported apps.",
+      "shortDescriptionRu": "Доступ приложений к расширенным API Android.",
+      "url": "https://github.com/RikkaApps/Shizuku",
+      "repo": "RikkaApps/Shizuku",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "key-mapper",
+      "name": "Key Mapper",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Remap buttons and keyboard shortcuts.",
+      "descriptionRu": "Переназначение кнопок и клавиатурных сочетаний.",
+      "shortDescription": "Remap buttons and keyboard shortcuts.",
+      "shortDescriptionRu": "Переназначение кнопок и клавиатурных сочетаний.",
+      "url": "https://github.com/keymapperorg/KeyMapper",
+      "repo": "keymapperorg/KeyMapper",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "appmanagerng",
+      "name": "AppManagerNG",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Advanced Android app and package management.",
+      "descriptionRu": "Расширенное управление приложениями Android.",
+      "shortDescription": "Advanced Android app and package management.",
+      "shortDescriptionRu": "Расширенное управление приложениями Android.",
+      "url": "https://github.com/SysAdminDoc/AppManagerNG",
+      "repo": "SysAdminDoc/AppManagerNG",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "magicdesk",
+      "name": "MagicDesk",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Manage Android workspaces and multiple displays.",
+      "descriptionRu": "Управление рабочими пространствами и экранами Android.",
+      "shortDescription": "Manage Android workspaces and multiple displays.",
+      "shortDescriptionRu": "Управление рабочими пространствами и экранами Android.",
+      "url": "https://github.com/mekhontsev/magicdesk",
+      "repo": "mekhontsev/magicdesk",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "exkeymo",
+      "name": "ExKeyMo",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Build custom physical keyboard layouts.",
+      "descriptionRu": "Создание раскладок внешней клавиатуры.",
+      "shortDescription": "Build custom physical keyboard layouts.",
+      "shortDescriptionRu": "Создание раскладок внешней клавиатуры.",
+      "url": "https://github.com/ris58h/exkeymo",
+      "repo": "ris58h/exkeymo",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "termux",
+      "name": "Termux",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Terminal and Linux package environment.",
+      "descriptionRu": "Терминал и Linux-окружение на Android.",
+      "shortDescription": "Terminal and Linux package environment.",
+      "shortDescriptionRu": "Терминал и Linux-окружение на Android.",
+      "url": "https://github.com/termux/termux-app",
+      "repo": "termux/termux-app",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "termux-launcher",
+      "name": "Termux Launcher",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Experimental multi-pane Termux fork for tablets.",
+      "descriptionRu": "Экспериментальный многооконный форк Termux для планшетов.",
+      "shortDescription": "Experimental multi-pane Termux fork for tablets.",
+      "shortDescriptionRu": "Экспериментальный многооконный форк Termux для планшетов.",
+      "url": "https://github.com/PickleHik3/termux-launcher",
+      "repo": "PickleHik3/termux-launcher",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
       "links": [],
       "screenshots": []
     }

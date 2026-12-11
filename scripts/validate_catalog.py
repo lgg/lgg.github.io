@@ -29,7 +29,7 @@ for p in projects:
         elif a.hostname=="lgg.github.io":
             assert parts[0]
             repos.add("lgg/"+parts[0])
-        elif u in {"https://t.me/wasl_bot", "https://tabear.app/", "https://www.spacedesk.net/", "https://cider.sh/", "https://altstore.io/", "https://community.wazer.com/"} and u == p["url"]:
+        elif u in {"https://t.me/wasl_vpn_bot", "https://t.me/WASL_VPN", "https://apps.apple.com/us/app/shadowrocket/id932747118", "https://tabear.app/", "https://www.spacedesk.net/", "https://cider.sh/", "https://altstore.io/"} and u == p["url"]:
             # Explicitly approved official product links; not a wildcard origin rule.
             assert a.port is None and not a.query and not a.fragment
         else:

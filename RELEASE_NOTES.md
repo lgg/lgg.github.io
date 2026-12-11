@@ -1,3 +1,3 @@
-# LGG Projects v0.2.22
+# LGG Projects v0.2.23
 
-Hide article entries from active catalog and search while retaining their data and glyphs. Add WAZER community after ROLI Revival and center the three community cards. Preserve the expanded recommendations and featured Updainium; enforce plugin order on mobile as well as desktop.
+Add a dedicated Voice recommendation tab, expand Android, VPN, desktop and iOS recommendations, correct WASL links, restore three community resources and remove the unrelated WAZER entry. Put Flow Launcher first on its plugin slide without duplicating catalog records. Keep card layouts paginated and bilingual.
