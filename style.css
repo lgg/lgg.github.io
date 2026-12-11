@@ -527,3 +527,11 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  .catalog-slide{padding-bottom:calc(106px + env(safe-area-inset-bottom))}
  .catalog-slide .pager{margin-top:3px}
 }
+
+/* Seven categories, eight screens: preserve the approved hero and its animations. */
+#home #categories .category-btn:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:701px){#home #categories .category-btn:last-child:nth-child(odd){justify-content:flex-start}}
+@media(min-width:701px) and (max-height:820px){#home #categories .category-btn{min-height:55px;padding-block:7px}#home #categories .category-icon{height:34px}}
+@media(max-width:700px){#home #categories .category-btn:last-child:nth-child(odd){flex-direction:row;justify-content:center;min-height:48px}#home #categories .category-btn:last-child:nth-child(odd) .category-label{flex:0 1 auto;width:auto;text-align:left}}
+@media(max-width:360px){#home #categories .category-btn:last-child:nth-child(odd) .category-icon{flex-basis:24px}}
+@media(min-width:701px) and (max-height:820px){.navigation-dock .slide-rail{gap:3px}.navigation-dock .rail-btn{height:38px}}

@@ -1,6 +1,257 @@
 {
   "projects": [
     {
+      "slug": "homerun",
+      "name": "HomeRun",
+      "group": "Developer Tools",
+      "sub": "",
+      "description": "Cross-platform manager for self-hosted GitHub Actions runners, with extensive improvements to runner lifecycle, crash recovery, desktop stability, and multi-monitor UX.",
+      "url": "https://github.com/lgg/homerun",
+      "repo": "lgg/homerun",
+      "icon": "https://raw.githubusercontent.com/lgg/homerun/master/apps/desktop/public/icon.png",
+      "type": "desktop",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [
+        {
+          "url": "https://github.com/aGallea/homerun",
+          "label": "Upstream"
+        }
+      ],
+      "descriptionRu": "Менеджер self-hosted GitHub Actions runners.",
+      "screenshots": [
+        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Runners.png",
+        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Repositories.png",
+        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Runner_Progress.png",
+        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Daemon.png",
+        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TrayIcon_Menu.png"
+      ]
+    },
+    {
+      "slug": "antigravity-for-opencode",
+      "name": "Antigravity for OpenCode",
+      "group": "Developer Tools",
+      "sub": "",
+      "description": "Antigravity CLI integration for OpenCode with secure Gemini task delegation, command integration, and OpenCode 2 compatibility.",
+      "url": "https://github.com/lgg/antigravity-for-opencode",
+      "repo": "lgg/antigravity-for-opencode",
+      "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/antigravity.svg",
+      "type": "resource",
+      "os": [],
+      "links": [
+        {
+          "url": "https://github.com/chigarow/antigravity-for-opencode",
+          "label": "Upstream"
+        }
+      ],
+      "descriptionRu": "Интеграция Antigravity с OpenCode.",
+      "screenshots": []
+    },
+    {
+      "slug": "github-projects-issue-sync",
+      "name": "GitHub Projects Issue Sync",
+      "group": "Developer Tools",
+      "sub": "",
+      "description": "PowerShell tool for synchronizing issues from public and private repositories into a single GitHub Project, with automatic visibility classification and duplicate prevention.",
+      "url": "https://github.com/lgg/github-projects-issue-sync",
+      "repo": "lgg/github-projects-issue-sync",
+      "icon": "https://raw.githubusercontent.com/lgg/github-projects-issue-sync/master/docs/assets/logo.svg",
+      "type": "resource",
+      "os": [],
+      "links": [],
+      "descriptionRu": "Синхронизация задач GitHub Projects.",
+      "screenshots": []
+    },
+    {
+      "slug": "desk-impulse",
+      "name": "DeskImpulse",
+      "group": "Efficiency Tools",
+      "sub": "",
+      "type": "desktop",
+      "os": [
+        "Windows"
+      ],
+      "description": "Keyboard shortcuts, window management and text snippets.",
+      "url": "https://github.com/lgg/desk-impulse",
+      "repo": "lgg/desk-impulse",
+      "icon": "https://raw.githubusercontent.com/lgg/desk-impulse/master/assets/logo.svg",
+      "links": [],
+      "descriptionRu": "Горячие клавиши, окна и текстовые сниппеты.",
+      "screenshots": [],
+      "notes": {
+        "Windows": [
+          "Extract the entire Windows x64 portable ZIP and run DeskImpulse.exe. No installation required.",
+          "Распакуйте весь Windows x64 Portable ZIP и запустите DeskImpulse.exe. Установка не нужна."
+        ]
+      }
+    },
+    {
+      "slug": "desktopzones",
+      "name": "DesktopZones",
+      "group": "Efficiency Tools",
+      "sub": "",
+      "description": "Native desktop organization with glass zones, multi-monitor layouts, layout profiles, and experimental desktop icon management and hiding. In development.",
+      "url": "https://github.com/lgg/DesktopZones/tree/develop/macos-fences",
+      "repo": "lgg/DesktopZones",
+      "icon": "https://raw.githubusercontent.com/lgg/DesktopZones/main/Resources/AppIcon.svg",
+      "type": "desktop",
+      "os": [
+        "macOS"
+      ],
+      "links": [],
+      "descriptionRu": "Организация рабочего стола macOS.",
+      "screenshots": []
+    },
+    {
+      "slug": "opensill",
+      "name": "OpenSill",
+      "group": "Efficiency Tools",
+      "sub": "",
+      "description": "Context-aware desktop toolbar with multi-monitor support, contextual actions, widgets, and an extensible architecture.",
+      "url": "https://github.com/lgg/opensill",
+      "repo": "lgg/opensill",
+      "icon": "https://raw.githubusercontent.com/lgg/opensill/master/docs/assets/logo.svg",
+      "type": "desktop",
+      "os": [
+        "Windows"
+      ],
+      "links": [],
+      "descriptionRu": "Контекстная панель рабочего стола.",
+      "screenshots": [],
+      "notes": {
+        "Windows": [
+          "Windows 10 x64 portable preview. WebView2 Runtime required. Windows 11 validation and macOS/Linux are planned.",
+          "Предварительная portable-сборка для Windows 10 x64. Требуется WebView2 Runtime. Windows 11, macOS и Linux пока в планах."
+        ]
+      }
+    },
+    {
+      "slug": "start-tab-chromium",
+      "name": "Start Tab",
+      "group": "Efficiency Tools",
+      "sub": "",
+      "description": "Customizable Chromium new-tab dashboard with a visual layout editor, 16 widget types, themes, productivity tools, website blocking, focus statistics, and backup and sync features.",
+      "url": "https://github.com/lgg/start-tab-chromium",
+      "repo": "lgg/start-tab-chromium",
+      "icon": "https://raw.githubusercontent.com/lgg/start-tab-chromium/master/icons/icon.128.png",
+      "type": "extension",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "descriptionRu": "Настраиваемая новая вкладка Chromium.",
+      "screenshots": []
+    },
+    {
+      "slug": "blacklist",
+      "name": "Blacklist",
+      "group": "Efficiency Tools",
+      "sub": "",
+      "description": "Chromium website blocker with dark mode, motivational messages, improved unblocking flow, and Manifest V3 compatibility.",
+      "url": "https://github.com/lgg/Blacklist",
+      "repo": "lgg/Blacklist",
+      "icon": "https://raw.githubusercontent.com/lgg/Blacklist/master/icons/icon.128.png",
+      "type": "extension",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "descriptionRu": "Блокировка сайтов в Chromium.",
+      "screenshots": []
+    },
+    {
+      "slug": "leaf",
+      "name": "Leaf",
+      "group": "Efficiency Tools",
+      "sub": "",
+      "description": "Distraction-free Markdown editor with native Tauri integration, multiple documents, themes, autosave, and session recovery.",
+      "url": "https://github.com/lgg/leaf",
+      "repo": "lgg/leaf",
+      "icon": "https://raw.githubusercontent.com/lgg/leaf/main/leaf-icon-192.png",
+      "type": "desktop",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS",
+        "Web"
+      ],
+      "links": [
+        {
+          "url": "https://lgg.github.io/leaf/editor.html",
+          "label": "Web Editor"
+        }
+      ],
+      "descriptionRu": "Минималистичный редактор Markdown.",
+      "screenshots": [],
+      "notes": {
+        "Windows": [
+          "Extract the portable ZIP or run the setup EXE. WebView2 Runtime required.",
+          "Распакуйте portable ZIP или запустите Setup EXE. Требуется WebView2 Runtime."
+        ],
+        "Linux": [
+          "Install the DEB or run the AppImage. A compatible WebKitGTK runtime is required.",
+          "Установите DEB или запустите AppImage. Требуется совместимая версия WebKitGTK."
+        ],
+        "macOS": [
+          "Select the published DMG or app archive, if available. Builds may be unsigned prereleases.",
+          "Выберите опубликованный DMG или архив приложения, если доступен. Возможны неподписанные предварительные сборки."
+        ]
+      }
+    },
+    {
+      "slug": "toolbox",
+      "name": "Toolbox",
+      "group": "Efficiency Tools",
+      "sub": "",
+      "description": "Privacy-first collection of browser utilities for navigation, networking, NFC, display diagnostics, file checksums, data conversion, and QR codes.",
+      "url": "https://github.com/lgg/toolbox",
+      "repo": "lgg/toolbox",
+      "icon": "https://raw.githubusercontent.com/lgg/toolbox/master/assets/icon.svg",
+      "type": "web",
+      "os": [
+        "Web"
+      ],
+      "links": [
+        {
+          "url": "https://lgg.github.io/toolbox/",
+          "label": "Open"
+        }
+      ],
+      "descriptionRu": "Коллекция браузерных утилит.",
+      "screenshots": []
+    },
+    {
+      "slug": "plain-text-to-bookmarks",
+      "name": "Plain Text to Bookmarks",
+      "group": "Efficiency Tools",
+      "sub": "",
+      "description": "Privacy-friendly bookmark converter for TXT, HTML, CSV, and JSON, with folder preservation, deduplication, and filtering.",
+      "url": "https://github.com/lgg/plain-text-to-bookmarks",
+      "repo": "lgg/plain-text-to-bookmarks",
+      "icon": "https://raw.githubusercontent.com/lgg/plain-text-to-bookmarks/master/docs/icon.svg",
+      "type": "web",
+      "os": [
+        "Web"
+      ],
+      "links": [
+        {
+          "url": "https://lgg.github.io/plain-text-to-bookmarks/",
+          "label": "Open"
+        }
+      ],
+      "descriptionRu": "Конвертация закладок в браузере.",
+      "screenshots": []
+    },
+    {
       "slug": "roli-revival",
       "name": "ROLI Revival",
       "group": "Community & Preservation",
@@ -116,117 +367,6 @@
       "screenshots": []
     },
     {
-      "slug": "homerun",
-      "name": "HomeRun",
-      "group": "Apps & Widgets",
-      "sub": "Desktop Applications",
-      "description": "Cross-platform manager for self-hosted GitHub Actions runners, with extensive improvements to runner lifecycle, crash recovery, desktop stability, and multi-monitor UX.",
-      "url": "https://github.com/lgg/homerun",
-      "repo": "lgg/homerun",
-      "icon": "https://raw.githubusercontent.com/lgg/homerun/master/apps/desktop/public/icon.png",
-      "type": "desktop",
-      "os": [
-        "Windows",
-        "macOS",
-        "Linux"
-      ],
-      "links": [
-        {
-          "url": "https://github.com/aGallea/homerun",
-          "label": "Upstream"
-        }
-      ],
-      "descriptionRu": "Менеджер self-hosted GitHub Actions runners.",
-      "screenshots": [
-        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Runners.png",
-        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Repositories.png",
-        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Runner_Progress.png",
-        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TAURI_Daemon.png",
-        "https://raw.githubusercontent.com/lgg/homerun/master/screenshots/TrayIcon_Menu.png"
-      ]
-    },
-    {
-      "slug": "leaf",
-      "name": "Leaf",
-      "group": "Apps & Widgets",
-      "sub": "Desktop Applications",
-      "description": "Distraction-free Markdown editor with native Tauri integration, multiple documents, themes, autosave, and session recovery.",
-      "url": "https://github.com/lgg/leaf",
-      "repo": "lgg/leaf",
-      "icon": "https://raw.githubusercontent.com/lgg/leaf/main/leaf-icon-192.png",
-      "type": "desktop",
-      "os": [
-        "Windows",
-        "macOS",
-        "Linux",
-        "Android",
-        "iOS",
-        "Web"
-      ],
-      "links": [
-        {
-          "url": "https://lgg.github.io/leaf/editor.html",
-          "label": "Web Editor"
-        }
-      ],
-      "descriptionRu": "Минималистичный редактор Markdown.",
-      "screenshots": [],
-      "notes": {
-        "Windows": [
-          "Extract the portable ZIP or run the setup EXE. WebView2 Runtime required.",
-          "Распакуйте portable ZIP или запустите Setup EXE. Требуется WebView2 Runtime."
-        ],
-        "Linux": [
-          "Install the DEB or run the AppImage. A compatible WebKitGTK runtime is required.",
-          "Установите DEB или запустите AppImage. Требуется совместимая версия WebKitGTK."
-        ],
-        "macOS": [
-          "Select the published DMG or app archive, if available. Builds may be unsigned prereleases.",
-          "Выберите опубликованный DMG или архив приложения, если доступен. Возможны неподписанные предварительные сборки."
-        ]
-      }
-    },
-    {
-      "slug": "opensill",
-      "name": "OpenSill",
-      "group": "Apps & Widgets",
-      "sub": "Desktop Applications",
-      "description": "Context-aware desktop toolbar with multi-monitor support, contextual actions, widgets, and an extensible architecture.",
-      "url": "https://github.com/lgg/opensill",
-      "repo": "lgg/opensill",
-      "icon": "https://raw.githubusercontent.com/lgg/opensill/master/docs/assets/logo.svg",
-      "type": "desktop",
-      "os": [
-        "Windows"
-      ],
-      "links": [],
-      "descriptionRu": "Контекстная панель рабочего стола.",
-      "screenshots": [],
-      "notes": {
-        "Windows": [
-          "Windows 10 x64 portable preview. WebView2 Runtime required. Windows 11 validation and macOS/Linux are planned.",
-          "Предварительная portable-сборка для Windows 10 x64. Требуется WebView2 Runtime. Windows 11, macOS и Linux пока в планах."
-        ]
-      }
-    },
-    {
-      "slug": "desktopzones",
-      "name": "DesktopZones",
-      "group": "Apps & Widgets",
-      "sub": "Desktop Applications",
-      "description": "Native desktop organization with glass zones, multi-monitor layouts, layout profiles, and experimental desktop icon management and hiding. In development.",
-      "url": "https://github.com/lgg/DesktopZones/tree/develop/macos-fences",
-      "repo": "lgg/DesktopZones",
-      "icon": "https://raw.githubusercontent.com/lgg/DesktopZones/main/Resources/AppIcon.svg",
-      "type": "desktop",
-      "os": [
-        "macOS"
-      ],
-      "links": [],
-      "descriptionRu": "Организация рабочего стола macOS.",
-      "screenshots": []
-    },
-    {
       "slug": "music-desktop-widget",
       "name": "Music Desktop Widget",
       "group": "Apps & Widgets",
@@ -261,44 +401,6 @@
       "screenshots": []
     },
     {
-      "slug": "start-tab-chromium",
-      "name": "Start Tab",
-      "group": "Apps & Widgets",
-      "sub": "Browser Extensions",
-      "description": "Customizable Chromium new-tab dashboard with a visual layout editor, 16 widget types, themes, productivity tools, website blocking, focus statistics, and backup and sync features.",
-      "url": "https://github.com/lgg/start-tab-chromium",
-      "repo": "lgg/start-tab-chromium",
-      "icon": "https://raw.githubusercontent.com/lgg/start-tab-chromium/master/icons/icon.128.png",
-      "type": "extension",
-      "os": [
-        "Windows",
-        "macOS",
-        "Linux"
-      ],
-      "links": [],
-      "descriptionRu": "Настраиваемая новая вкладка Chromium.",
-      "screenshots": []
-    },
-    {
-      "slug": "blacklist",
-      "name": "Blacklist",
-      "group": "Apps & Widgets",
-      "sub": "Browser Extensions",
-      "description": "Chromium website blocker with dark mode, motivational messages, improved unblocking flow, and Manifest V3 compatibility.",
-      "url": "https://github.com/lgg/Blacklist",
-      "repo": "lgg/Blacklist",
-      "icon": "https://raw.githubusercontent.com/lgg/Blacklist/master/icons/icon.128.png",
-      "type": "extension",
-      "os": [
-        "Windows",
-        "macOS",
-        "Linux"
-      ],
-      "links": [],
-      "descriptionRu": "Блокировка сайтов в Chromium.",
-      "screenshots": []
-    },
-    {
       "slug": "days-of-your-life",
       "name": "Days of Your Life",
       "group": "Apps & Widgets",
@@ -318,50 +420,6 @@
         }
       ],
       "descriptionRu": "Календарь жизни и личная статистика.",
-      "screenshots": []
-    },
-    {
-      "slug": "toolbox",
-      "name": "Toolbox",
-      "group": "Apps & Widgets",
-      "sub": "Web Applications & Games",
-      "description": "Privacy-first collection of browser utilities for navigation, networking, NFC, display diagnostics, file checksums, data conversion, and QR codes.",
-      "url": "https://github.com/lgg/toolbox",
-      "repo": "lgg/toolbox",
-      "icon": "https://raw.githubusercontent.com/lgg/toolbox/master/assets/icon.svg",
-      "type": "web",
-      "os": [
-        "Web"
-      ],
-      "links": [
-        {
-          "url": "https://lgg.github.io/toolbox/",
-          "label": "Open"
-        }
-      ],
-      "descriptionRu": "Коллекция браузерных утилит.",
-      "screenshots": []
-    },
-    {
-      "slug": "plain-text-to-bookmarks",
-      "name": "Plain Text to Bookmarks",
-      "group": "Apps & Widgets",
-      "sub": "Web Applications & Games",
-      "description": "Privacy-friendly bookmark converter for TXT, HTML, CSV, and JSON, with folder preservation, deduplication, and filtering.",
-      "url": "https://github.com/lgg/plain-text-to-bookmarks",
-      "repo": "lgg/plain-text-to-bookmarks",
-      "icon": "https://raw.githubusercontent.com/lgg/plain-text-to-bookmarks/master/docs/icon.svg",
-      "type": "web",
-      "os": [
-        "Web"
-      ],
-      "links": [
-        {
-          "url": "https://lgg.github.io/plain-text-to-bookmarks/",
-          "label": "Open"
-        }
-      ],
-      "descriptionRu": "Конвертация закладок в браузере.",
       "screenshots": []
     },
     {
@@ -406,41 +464,6 @@
         }
       ],
       "descriptionRu": "Мобильные контроллеры для браузерной гонки.",
-      "screenshots": []
-    },
-    {
-      "slug": "antigravity-for-opencode",
-      "name": "Antigravity for OpenCode",
-      "group": "Developer Tools",
-      "sub": "",
-      "description": "Antigravity CLI integration for OpenCode with secure Gemini task delegation, command integration, and OpenCode 2 compatibility.",
-      "url": "https://github.com/lgg/antigravity-for-opencode",
-      "repo": "lgg/antigravity-for-opencode",
-      "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/antigravity.svg",
-      "type": "resource",
-      "os": [],
-      "links": [
-        {
-          "url": "https://github.com/chigarow/antigravity-for-opencode",
-          "label": "Upstream"
-        }
-      ],
-      "descriptionRu": "Интеграция Antigravity с OpenCode.",
-      "screenshots": []
-    },
-    {
-      "slug": "github-projects-issue-sync",
-      "name": "GitHub Projects Issue Sync",
-      "group": "Developer Tools",
-      "sub": "",
-      "description": "PowerShell tool for synchronizing issues from public and private repositories into a single GitHub Project, with automatic visibility classification and duplicate prevention.",
-      "url": "https://github.com/lgg/github-projects-issue-sync",
-      "repo": "lgg/github-projects-issue-sync",
-      "icon": "https://raw.githubusercontent.com/lgg/github-projects-issue-sync/master/docs/assets/logo.svg",
-      "type": "resource",
-      "os": [],
-      "links": [],
-      "descriptionRu": "Синхронизация задач GitHub Projects.",
       "screenshots": []
     },
     {
@@ -838,29 +861,6 @@
         "Android": [
           "Android 10+. Stable Android build.",
           "Android 10+. Стабильная Android-сборка."
-        ]
-      }
-    },
-    {
-      "slug": "desk-impulse",
-      "name": "DeskImpulse",
-      "group": "Apps & Widgets",
-      "sub": "Desktop Applications",
-      "type": "desktop",
-      "os": [
-        "Windows"
-      ],
-      "description": "Keyboard shortcuts, window management and text snippets.",
-      "url": "https://github.com/lgg/desk-impulse",
-      "repo": "lgg/desk-impulse",
-      "icon": "https://raw.githubusercontent.com/lgg/desk-impulse/master/assets/logo.svg",
-      "links": [],
-      "descriptionRu": "Горячие клавиши, окна и текстовые сниппеты.",
-      "screenshots": [],
-      "notes": {
-        "Windows": [
-          "Extract the entire Windows x64 portable ZIP and run DeskImpulse.exe. No installation required.",
-          "Распакуйте весь Windows x64 Portable ZIP и запустите DeskImpulse.exe. Установка не нужна."
         ]
       }
     },

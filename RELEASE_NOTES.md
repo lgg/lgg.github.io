@@ -1,3 +1,3 @@
-# LGG Projects v0.2.9
+# LGG Projects v0.2.10
 
-Redesign the six remaining catalog sections in the approved optical glass style. Unframed section glyphs, richer project tiles with platform hints, tactile pagination and filters, responsive mobile project rows, and refined installation/detail screens. The overview composition and animation remain unchanged.
+Introduce Efficiency Tools as the third screen, with DeskImpulse, DesktopZones, OpenSill, Start Tab, Blacklist, Leaf, Toolbox and Plain Text to Bookmarks. HomeRun leads Dev Tools. Catalog navigation and responsive overview now support seven categories without duplicate projects; the original animations and Flow Launcher plugin category remain intact. Platform statistics include the reorganized first-party categories. Changes are local to this website.
