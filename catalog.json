@@ -783,7 +783,7 @@
       "description": "Windows audio streaming app for HomePod over AirPlay 2, with system audio capture and synchronized speaker playback.",
       "url": "https://github.com/Pabldi08/AirSend",
       "repo": "Pabldi08/AirSend",
-      "icon": "https://raw.githubusercontent.com/lgg/AirSend/main/src-tauri/icons/icon.png",
+      "icon": "https://raw.githubusercontent.com/Pabldi08/AirSend/main/src-tauri/icons/icon.png",
       "type": "desktop",
       "os": [
         "Windows"
@@ -844,7 +844,7 @@
       "description": "Flow Launcher plugin that adds a translucent liquid-glass effect with configurable refraction, blur, and highlights.",
       "url": "https://github.com/NblScript/Flow.Launcher.Plugin.LiquidGlass",
       "repo": "NblScript/Flow.Launcher.Plugin.LiquidGlass",
-      "icon": "https://raw.githubusercontent.com/lgg/Flow.Launcher.Plugin.LiquidGlass/main/Images/icon.png",
+      "icon": "https://raw.githubusercontent.com/NblScript/Flow.Launcher.Plugin.LiquidGlass/main/Images/icon.png",
       "type": "flow",
       "os": [
         "Windows"
@@ -863,7 +863,7 @@
       "description": "Self-hostable alternative to AltServer for installing and renewing sideloaded iPhone apps over Wi-Fi.",
       "url": "https://github.com/BartolomeoRusso9/altkeeper",
       "repo": "BartolomeoRusso9/altkeeper",
-      "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/altkeeper.svg",
+      "icon": "https://raw.githubusercontent.com/BartolomeoRusso9/altkeeper/main/assets/logo.png",
       "type": "desktop",
       "os": [
         "Windows",
