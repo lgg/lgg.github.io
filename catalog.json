@@ -31,41 +31,6 @@
       ]
     },
     {
-      "slug": "antigravity-for-opencode",
-      "name": "Antigravity for OpenCode",
-      "group": "Developer Tools",
-      "sub": "",
-      "description": "Antigravity CLI integration for OpenCode with secure Gemini task delegation, command integration, and OpenCode 2 compatibility.",
-      "url": "https://github.com/lgg/antigravity-for-opencode",
-      "repo": "lgg/antigravity-for-opencode",
-      "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/antigravity.svg",
-      "type": "resource",
-      "os": [],
-      "links": [
-        {
-          "url": "https://github.com/chigarow/antigravity-for-opencode",
-          "label": "Upstream"
-        }
-      ],
-      "descriptionRu": "Интеграция Antigravity с OpenCode.",
-      "screenshots": []
-    },
-    {
-      "slug": "github-projects-issue-sync",
-      "name": "GitHub Projects Issue Sync",
-      "group": "Developer Tools",
-      "sub": "",
-      "description": "PowerShell tool for synchronizing issues from public and private repositories into a single GitHub Project, with automatic visibility classification and duplicate prevention.",
-      "url": "https://github.com/lgg/github-projects-issue-sync",
-      "repo": "lgg/github-projects-issue-sync",
-      "icon": "https://raw.githubusercontent.com/lgg/github-projects-issue-sync/master/docs/assets/logo.svg",
-      "type": "resource",
-      "os": [],
-      "links": [],
-      "descriptionRu": "Синхронизация задач GitHub Projects.",
-      "screenshots": []
-    },
-    {
       "slug": "desk-impulse",
       "name": "DeskImpulse",
       "group": "Efficiency Tools",
@@ -369,8 +334,8 @@
     {
       "slug": "music-desktop-widget",
       "name": "Music Desktop Widget",
-      "group": "Apps & Widgets",
-      "sub": "Desktop Applications",
+      "group": "Efficiency Tools",
+      "sub": "",
       "description": "Customizable music widget with album artwork, flexible layouts, and playback controls.",
       "url": "https://github.com/lgg/music-desktop-widget",
       "repo": "lgg/music-desktop-widget",
@@ -386,8 +351,8 @@
     {
       "slug": "v2rayn-widget",
       "name": "VPN Client Widget",
-      "group": "Apps & Widgets",
-      "sub": "Desktop Applications",
+      "group": "Efficiency Tools",
+      "sub": "",
       "description": "Portable dashboard for v2rayN and Happ, with connection diagnostics and client-specific controls.",
       "url": "https://github.com/lgg/v2rayn-widget",
       "repo": "lgg/v2rayn-widget",
@@ -834,8 +799,8 @@
     {
       "slug": "youtube-transcript-mobile",
       "name": "YouTube Transcript Mobile",
-      "group": "Apps & Widgets",
-      "sub": "Mobile Applications",
+      "group": "Efficiency Tools",
+      "sub": "",
       "type": "mobile",
       "os": [
         "Android",
@@ -913,6 +878,41 @@
       "icon": "",
       "links": [],
       "descriptionRu": "Быстрый доступ к текстовым сниппетам.",
+      "screenshots": []
+    },
+    {
+      "slug": "antigravity-for-opencode",
+      "name": "Antigravity for OpenCode",
+      "group": "Apps & Widgets",
+      "sub": "Developer Tools",
+      "description": "Antigravity CLI integration for OpenCode with secure Gemini task delegation, command integration, and OpenCode 2 compatibility.",
+      "url": "https://github.com/lgg/antigravity-for-opencode",
+      "repo": "lgg/antigravity-for-opencode",
+      "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/antigravity.svg",
+      "type": "resource",
+      "os": [],
+      "links": [
+        {
+          "url": "https://github.com/chigarow/antigravity-for-opencode",
+          "label": "Upstream"
+        }
+      ],
+      "descriptionRu": "Интеграция Antigravity с OpenCode.",
+      "screenshots": []
+    },
+    {
+      "slug": "github-projects-issue-sync",
+      "name": "GitHub Projects Issue Sync",
+      "group": "Apps & Widgets",
+      "sub": "Developer Tools",
+      "description": "PowerShell tool for synchronizing issues from public and private repositories into a single GitHub Project, with automatic visibility classification and duplicate prevention.",
+      "url": "https://github.com/lgg/github-projects-issue-sync",
+      "repo": "lgg/github-projects-issue-sync",
+      "icon": "https://raw.githubusercontent.com/lgg/github-projects-issue-sync/master/docs/assets/logo.svg",
+      "type": "resource",
+      "os": [],
+      "links": [],
+      "descriptionRu": "Синхронизация задач GitHub Projects.",
       "screenshots": []
     }
   ]
