@@ -1,3 +1,3 @@
-# LGG Projects v0.2.14
+# LGG Projects v0.2.15
 
-Unify project platform glyphs and concise bilingual card descriptions, bring Tunnel Deck into the common card design, center the Awesome and Other glass headings and resource cards, reduce article card height, and replace wheel locking with a smooth gesture-driven section transition. Full project descriptions are retained in detail views.
+Move passive platform metadata into the project card header, separated from the GitHub star action. Remove the redundant lower divider and arrow to simplify card hierarchy. Expand Start Tab descriptions with website blocking and focus features, keeping compact bilingual card copy.

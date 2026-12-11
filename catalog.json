@@ -106,7 +106,7 @@
       "name": "Start Tab",
       "group": "Efficiency Tools",
       "sub": "",
-      "description": "Customizable Chromium new-tab dashboard with a visual layout editor, 16 widget types, themes, productivity tools, website blocking, focus statistics, and backup and sync features.",
+      "description": "Custom Chromium new tab with 16 widget types, themes, scheduled website blocking, Pomodoro, focus statistics and backup and sync.",
       "url": "https://github.com/lgg/start-tab-chromium",
       "repo": "lgg/start-tab-chromium",
       "icon": "https://raw.githubusercontent.com/lgg/start-tab-chromium/master/icons/icon.128.png",
@@ -117,10 +117,10 @@
         "Linux"
       ],
       "links": [],
-      "descriptionRu": "Настраиваемая новая вкладка Chromium.",
+      "descriptionRu": "Настраиваемая новая вкладка Chromium: 16 типов виджетов, темы, блокировка сайтов по расписанию, Pomodoro, статистика фокуса и резервное копирование.",
       "screenshots": [],
-      "shortDescription": "Custom new-tab dashboard.",
-      "shortDescriptionRu": "Новая вкладка с виджетами."
+      "shortDescription": "New-tab widgets, site blocker and focus tools.",
+      "shortDescriptionRu": "Виджеты, блокировка сайтов и фокус."
     },
     {
       "slug": "blacklist",
