@@ -845,3 +845,6 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  #dev-tools .featured-label{font-size:15px}
  #dev-tools .featured-groups{gap:17px}
 }
+
+#dev-tools .featured-grid .tile .platform-icons{grid-area:auto;align-self:auto;justify-self:auto}
+@media(max-width:1050px){#dev-tools .featured-grid .tile .tile-open{padding-block:36px}}
