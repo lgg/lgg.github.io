@@ -1,3 +1,3 @@
-# LGG Projects v0.2.17
+# LGG Projects v0.2.18
 
-Refine Featured Apps with unframed left-aligned group headings and subtle horizontal rules. Independently position platform metadata and GitHub stars so all logos and project text are vertically centered within their cards. Preserve project order, platform labels and other sections.
+Hide the standalone Efficiency Tools slide and merge its projects into Apps & Widgets. Exclude all Featured Apps from the latter, retain the approved featured design and every catalog entry, and update category navigation and animated totals. The previous Efficiency Tools anchor redirects to Apps & Widgets.

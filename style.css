@@ -848,3 +848,16 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 
 #dev-tools .featured-grid .tile .platform-icons{grid-area:auto;align-self:auto;justify-self:auto}
 @media(max-width:1050px){#dev-tools .featured-grid .tile .tile-open{padding-block:36px}}
+
+/* Apps & Widgets combines the remaining applications after the featured selection. */
+@media(min-width:701px){
+ #apps-widgets .tiles[data-capacity]{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #apps-widgets .tiles[data-capacity] .tile-open{min-height:clamp(128px,17vh,178px);gap:8px;padding:13px 14px 12px}
+ #apps-widgets .tiles[data-capacity] .tile-text p{line-height:1.4}
+}
+@media(min-width:701px) and (max-width:1050px){
+ #apps-widgets .tiles[data-capacity] .tile-open{min-height:138px;padding:10px 9px;gap:6px}
+}
+@media(min-width:701px) and (max-height:820px){
+ #apps-widgets .tiles[data-capacity] .tile-open{min-height:132px;padding-block:9px;gap:5px}
+}

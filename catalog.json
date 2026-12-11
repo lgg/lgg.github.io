@@ -35,8 +35,8 @@
     {
       "slug": "desk-impulse",
       "name": "DeskImpulse",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Desktop Applications",
       "type": "desktop",
       "os": [
         "Windows"
@@ -60,8 +60,8 @@
     {
       "slug": "desktopzones",
       "name": "DesktopZones",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Desktop Applications",
       "description": "Native desktop organization with glass zones, multi-monitor layouts, layout profiles, and experimental desktop icon management and hiding. In development.",
       "url": "https://github.com/lgg/DesktopZones/tree/develop/macos-fences",
       "repo": "lgg/DesktopZones",
@@ -79,8 +79,8 @@
     {
       "slug": "opensill",
       "name": "OpenSill",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Desktop Applications",
       "description": "Context-aware desktop toolbar with multi-monitor support, contextual actions, widgets, and an extensible architecture.",
       "url": "https://github.com/lgg/opensill",
       "repo": "lgg/opensill",
@@ -104,8 +104,8 @@
     {
       "slug": "start-tab-chromium",
       "name": "Start Tab",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Browser Extensions",
       "description": "Custom Chromium new tab with 16 widget types, themes, scheduled website blocking, Pomodoro, focus statistics and backup and sync.",
       "url": "https://github.com/lgg/start-tab-chromium",
       "repo": "lgg/start-tab-chromium",
@@ -125,8 +125,8 @@
     {
       "slug": "blacklist",
       "name": "Blacklist",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Browser Extensions",
       "description": "Chromium website blocker with dark mode, motivational messages, improved unblocking flow, and Manifest V3 compatibility.",
       "url": "https://github.com/lgg/Blacklist",
       "repo": "lgg/Blacklist",
@@ -146,8 +146,8 @@
     {
       "slug": "leaf",
       "name": "Leaf",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Desktop Applications",
       "description": "Distraction-free Markdown editor with native Tauri integration, multiple documents, themes, autosave, and session recovery.",
       "url": "https://github.com/lgg/leaf",
       "repo": "lgg/leaf",
@@ -189,8 +189,8 @@
     {
       "slug": "toolbox",
       "name": "Toolbox",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Web Applications & Games",
       "description": "Privacy-first collection of browser utilities for navigation, networking, NFC, display diagnostics, file checksums, data conversion, and QR codes.",
       "url": "https://github.com/lgg/toolbox",
       "repo": "lgg/toolbox",
@@ -213,8 +213,8 @@
     {
       "slug": "plain-text-to-bookmarks",
       "name": "Plain Text to Bookmarks",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Web Applications & Games",
       "description": "Privacy-friendly bookmark converter for TXT, HTML, CSV, and JSON, with folder preservation, deduplication, and filtering.",
       "url": "https://github.com/lgg/plain-text-to-bookmarks",
       "repo": "lgg/plain-text-to-bookmarks",
@@ -366,8 +366,8 @@
     {
       "slug": "music-desktop-widget",
       "name": "Music Desktop Widget",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Desktop Applications",
       "description": "Customizable music widget with album artwork, flexible layouts, and playback controls.",
       "url": "https://github.com/lgg/music-desktop-widget",
       "repo": "lgg/music-desktop-widget",
@@ -385,8 +385,8 @@
     {
       "slug": "v2rayn-widget",
       "name": "VPN Client Widget",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Desktop Applications",
       "description": "Portable dashboard for v2rayN and Happ, with connection diagnostics and client-specific controls.",
       "url": "https://github.com/lgg/v2rayn-widget",
       "repo": "lgg/v2rayn-widget",
@@ -879,8 +879,8 @@
     {
       "slug": "youtube-transcript-mobile",
       "name": "YouTube Transcript Mobile",
-      "group": "Efficiency Tools",
-      "sub": "",
+      "group": "Apps & Widgets",
+      "sub": "Mobile Applications",
       "type": "mobile",
       "os": [
         "Android",
