@@ -977,3 +977,22 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  :is(#flow-plugins,#forks-recommendations) .tiles[data-capacity] .tile .tile-star{width:42px;height:44px;right:3px}
  #forks-recommendations .subgroups{flex-wrap:wrap}
 }
+
+/* Ten efficiency entries use a stable four-column grid on desktop. */
+@media(min-width:701px){#apps-widgets .tiles[data-filter="Efficiency"]{--app-columns:4}}
+@media(min-width:701px) and (max-width:1050px){
+ #apps-widgets .tiles[data-filter="Efficiency"]{--app-columns:3}
+ #apps-widgets .tiles[data-filter="Efficiency"] .tile .tile-open{min-height:100px;padding-block:28px}
+ #dev-tools .featured-group:nth-child(2) .featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #dev-tools .featured-group:nth-child(2) .featured-grid .tile:nth-child(9){grid-column:auto}
+ #dev-tools .featured-group:nth-child(2) .featured-grid .tile:nth-child(10){grid-column:2}
+ #dev-tools .featured-grid .tile .tile-open{min-height:97px;padding-block:29px}
+ #dev-tools .featured-grid .tile .tile-text p{font-size:11px}
+}
+@media(min-width:701px) and (max-width:820px){
+ #dev-tools .featured-grid .tile .tile-open{grid-template-columns:32px minmax(0,1fr);column-gap:7px;padding-inline:8px}
+ #dev-tools .featured-grid .tile .tile-visual .logo{width:32px;height:32px}
+}
+@media(min-width:701px) and (max-height:820px){
+ #apps-widgets .tiles[data-filter="Efficiency"] .tile .tile-open{min-height:100px;padding-block:30px}
+}
