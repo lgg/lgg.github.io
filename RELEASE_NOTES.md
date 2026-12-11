@@ -1,3 +1,3 @@
-# LGG Projects v0.2.23
+# LGG Projects v0.2.24
 
-Add a dedicated Voice recommendation tab, expand Android, VPN, desktop and iOS recommendations, correct WASL links, restore three community resources and remove the unrelated WAZER entry. Put Flow Launcher first on its plugin slide without duplicating catalog records. Keep card layouts paginated and bilingual.
+Add 21 explicitly selected public recommendations: 12 Android tools, six efficiency tools, and three media applications. Preserve all existing cards and category ordering. Include English and Russian descriptions and platform indicators.

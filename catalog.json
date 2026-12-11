@@ -1777,6 +1777,416 @@
       ],
       "links": [],
       "screenshots": []
+    },
+    {
+      "slug": "install-with-options",
+      "name": "Install with Options",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Advanced APK installation through Shizuku.",
+      "descriptionRu": "Расширенная установка APK через Shizuku.",
+      "shortDescription": "Advanced APK installation through Shizuku.",
+      "shortDescriptionRu": "Расширенная установка APK через Shizuku.",
+      "url": "https://github.com/zacharee/InstallWithOptions",
+      "repo": "zacharee/InstallWithOptions",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "syncthing-fork",
+      "name": "Syncthing-Fork",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Continuous peer-to-peer folder synchronization.",
+      "descriptionRu": "Непрерывная P2P-синхронизация папок.",
+      "shortDescription": "Continuous peer-to-peer folder synchronization.",
+      "shortDescriptionRu": "Непрерывная P2P-синхронизация папок.",
+      "url": "https://github.com/researchxxl/syncthing-android",
+      "repo": "researchxxl/syncthing-android",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "mirror-android",
+      "name": "Mirror",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Create and stream virtual Android displays.",
+      "descriptionRu": "Создание и трансляция виртуальных экранов Android.",
+      "shortDescription": "Create and stream virtual Android displays.",
+      "shortDescriptionRu": "Создание и трансляция виртуальных экранов Android.",
+      "url": "https://github.com/jqssun/android-display-mirror",
+      "repo": "jqssun/android-display-mirror",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "extend-android",
+      "name": "Extend",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Manage Android displays, app placement and input.",
+      "descriptionRu": "Управление экранами, приложениями и вводом Android.",
+      "shortDescription": "Manage Android displays, app placement and input.",
+      "shortDescriptionRu": "Управление экранами, приложениями и вводом Android.",
+      "url": "https://github.com/jqssun/android-display-extend",
+      "repo": "jqssun/android-display-extend",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "moonlight",
+      "name": "Moonlight",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Stream and control a remote screen.",
+      "descriptionRu": "Трансляция экрана и удалённое управление.",
+      "shortDescription": "Stream and control a remote screen.",
+      "shortDescriptionRu": "Трансляция экрана и удалённое управление.",
+      "url": "https://github.com/moonlight-stream/moonlight-android",
+      "repo": "moonlight-stream/moonlight-android",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "scrcpy",
+      "name": "scrcpy",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Mirror and control Android from a desktop.",
+      "descriptionRu": "Управление Android с компьютера.",
+      "shortDescription": "Mirror and control Android from a desktop.",
+      "shortDescriptionRu": "Управление Android с компьютера.",
+      "url": "https://github.com/Genymobile/scrcpy",
+      "repo": "Genymobile/scrcpy",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "snapcrop",
+      "name": "SnapCrop",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Smart screenshot cropping and editing.",
+      "descriptionRu": "Умная обрезка и редактирование скриншотов.",
+      "shortDescription": "Smart screenshot cropping and editing.",
+      "shortDescriptionRu": "Умная обрезка и редактирование скриншотов.",
+      "url": "https://github.com/SysAdminDoc/SnapCrop",
+      "repo": "SysAdminDoc/SnapCrop",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "ashell-you",
+      "name": "aShell You",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "On-device ADB shell with Shizuku support.",
+      "descriptionRu": "ADB-терминал на Android с поддержкой Shizuku.",
+      "shortDescription": "On-device ADB shell with Shizuku support.",
+      "shortDescriptionRu": "ADB-терминал на Android с поддержкой Shizuku.",
+      "url": "https://github.com/DP-Hridayan/aShellYou",
+      "repo": "DP-Hridayan/aShellYou",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "canta",
+      "name": "Canta",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Remove unwanted system apps via Shizuku.",
+      "descriptionRu": "Удаление ненужных системных приложений через Shizuku.",
+      "shortDescription": "Remove unwanted system apps via Shizuku.",
+      "shortDescriptionRu": "Удаление ненужных системных приложений через Shizuku.",
+      "url": "https://github.com/samolego/Canta",
+      "repo": "samolego/Canta",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "activity-launcher",
+      "name": "Activity Launcher",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Open exposed Android activities and create shortcuts.",
+      "descriptionRu": "Запуск доступных системных экранов и создание ярлыков.",
+      "shortDescription": "Open exposed Android activities and create shortcuts.",
+      "shortDescriptionRu": "Запуск доступных системных экранов и создание ярлыков.",
+      "url": "https://github.com/ActivityLauncher/ActivityLauncher",
+      "repo": "ActivityLauncher/ActivityLauncher",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "fermata-auto",
+      "name": "Fermata Auto",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Media player with Android Auto support.",
+      "descriptionRu": "Медиаплеер с поддержкой Android Auto.",
+      "shortDescription": "Media player with Android Auto support.",
+      "shortDescriptionRu": "Медиаплеер с поддержкой Android Auto.",
+      "url": "https://github.com/AndreyPavlenko/Fermata",
+      "repo": "AndreyPavlenko/Fermata",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "aaad",
+      "name": "AAAD",
+      "group": "Forks & Recommendations",
+      "sub": "Android",
+      "description": "Install third-party Android Auto apps.",
+      "descriptionRu": "Установка сторонних приложений Android Auto.",
+      "shortDescription": "Install third-party Android Auto apps.",
+      "shortDescriptionRu": "Установка сторонних приложений Android Auto.",
+      "url": "https://github.com/shmykelsa/AAAD",
+      "repo": "shmykelsa/AAAD",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Android"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "pecofence",
+      "name": "PecoFence",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Organize Windows desktop icons into groups.",
+      "descriptionRu": "Группировка иконок рабочего стола Windows.",
+      "shortDescription": "Organize Windows desktop icons into groups.",
+      "shortDescriptionRu": "Группировка иконок рабочего стола Windows.",
+      "url": "https://github.com/DayuanJiang/PecoFence",
+      "repo": "DayuanJiang/PecoFence",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "sylphyhornplus",
+      "name": "SylphyHornPlus",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Manage virtual desktops with shortcuts.",
+      "descriptionRu": "Управление виртуальными рабочими столами.",
+      "shortDescription": "Manage virtual desktops with shortcuts.",
+      "shortDescriptionRu": "Управление виртуальными рабочими столами.",
+      "url": "https://github.com/hwtnb/SylphyHornPlus",
+      "repo": "hwtnb/SylphyHornPlus",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "rainmeter",
+      "name": "Rainmeter",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Customize your Windows desktop with widgets and skins.",
+      "descriptionRu": "Настройка рабочего стола Windows с виджетами и скинами.",
+      "shortDescription": "Customize your Windows desktop with widgets and skins.",
+      "shortDescriptionRu": "Настройка рабочего стола Windows с виджетами и скинами.",
+      "url": "https://github.com/rainmeter/rainmeter",
+      "repo": "rainmeter/rainmeter",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "pdf4qt",
+      "name": "PDF4QT",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "View, edit and annotate PDF documents.",
+      "descriptionRu": "Просмотр, редактирование и аннотирование PDF.",
+      "shortDescription": "View, edit and annotate PDF documents.",
+      "shortDescriptionRu": "Просмотр, редактирование и аннотирование PDF.",
+      "url": "https://github.com/JakubMelka/PDF4QT",
+      "repo": "JakubMelka/PDF4QT",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "synctrain",
+      "name": "Synctrain",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Syncthing client for iOS and iPadOS.",
+      "descriptionRu": "Клиент Syncthing для iOS и iPadOS.",
+      "shortDescription": "Syncthing client for iOS and iPadOS.",
+      "shortDescriptionRu": "Клиент Syncthing для iOS и iPadOS.",
+      "url": "https://github.com/pixelspark/sushitrain",
+      "repo": "pixelspark/sushitrain",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "msstoredownloader",
+      "name": "MSStoreDownloader",
+      "group": "Forks & Recommendations",
+      "sub": "Efficiency",
+      "description": "Download Microsoft Store packages.",
+      "descriptionRu": "Загрузка пакетов Microsoft Store.",
+      "shortDescription": "Download Microsoft Store packages.",
+      "shortDescriptionRu": "Загрузка пакетов Microsoft Store.",
+      "url": "https://github.com/inteliboy/MSStoreDownloader",
+      "repo": "inteliboy/MSStoreDownloader",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "pear-desktop",
+      "name": "Pear Desktop",
+      "group": "Forks & Recommendations",
+      "sub": "Media",
+      "description": "YouTube Music desktop client with plugins.",
+      "descriptionRu": "Десктопный клиент YouTube Music с плагинами.",
+      "shortDescription": "YouTube Music desktop client with plugins.",
+      "shortDescriptionRu": "Десктопный клиент YouTube Music с плагинами.",
+      "url": "https://github.com/pear-devs/pear-desktop",
+      "repo": "pear-devs/pear-desktop",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "webtorrent-desktop",
+      "name": "WebTorrent Desktop",
+      "group": "Forks & Recommendations",
+      "sub": "Media",
+      "description": "Stream media from torrents.",
+      "descriptionRu": "Потоковое воспроизведение медиа из торрентов.",
+      "shortDescription": "Stream media from torrents.",
+      "shortDescriptionRu": "Потоковое воспроизведение медиа из торрентов.",
+      "url": "https://github.com/webtorrent/webtorrent-desktop",
+      "repo": "webtorrent/webtorrent-desktop",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "vlc",
+      "name": "VLC",
+      "group": "Forks & Recommendations",
+      "sub": "Media",
+      "description": "Versatile open-source media player.",
+      "descriptionRu": "Универсальный медиаплеер с открытым кодом.",
+      "shortDescription": "Versatile open-source media player.",
+      "shortDescriptionRu": "Универсальный медиаплеер с открытым кодом.",
+      "url": "https://github.com/videolan/vlc",
+      "repo": "videolan/vlc",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iOS"
+      ],
+      "links": [],
+      "screenshots": []
     }
   ]
 }
