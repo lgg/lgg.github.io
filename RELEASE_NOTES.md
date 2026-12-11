@@ -1,3 +1,3 @@
-# LGG Projects v0.2.5
+# LGG Projects v0.2.6
 
-Particle-morphing catalog numbers synchronized with the existing idea animation. English-only metric labels, localized GitHub follow CTA, and a wider, clearer Flow Launcher icon. Existing hero artwork and button treatments retained. Reduced motion retains the static count.
+Removed the animated statistic's step indicators and optically centered its number and label opposite the idea artwork. Particle targets remain centered during morphs. Existing hero effects and interactions are unchanged.
