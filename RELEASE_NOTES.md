@@ -1,3 +1,3 @@
-# LGG Projects v0.2.42
+# LGG Projects v0.2.43
 
-Unify desktop recommendation card height, spacing and row geometry across all tabs. Match Windows and Voice five-column grids and all other four-column grids, preserving centered incomplete rows. Keep ordering, content, other slides and mobile layouts unchanged. Verified all eight categories with browser geometry measurements at 1680 × 1031.
+Hide the Windows platform badge on the Flow Launcher card in the Flow Launcher Plugins section only, matching the plugin cards. Preserve platform badges in My Recommendations and other sections.
