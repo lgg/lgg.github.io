@@ -2,7 +2,7 @@ name: Publish project catalog
 on:
   push:
     branches: [master]
-    paths: ['docs/**', 'scripts/validate_catalog.py', '.github/workflows/pages.yml']
+    paths: ['index.html', 'app.js', 'catalog.json', 'style.css', 'mark.svg', '.nojekyll', 'scripts/validate_catalog.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,12 +20,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/validate_catalog.py
-      - run: node --check docs/app.js
+      - run: node --check app.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Stage static website
+        run: |
+          mkdir -p _site
+          cp index.html app.js catalog.json style.css mark.svg .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
       - uses: actions/deploy-pages@v4
         id: deployment

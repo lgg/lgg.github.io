@@ -2,7 +2,7 @@
 """Verify the explicit public catalog before publishing; never authenticate."""
 import json,re,urllib.request,urllib.parse,sys
 from pathlib import Path
-data=json.loads(Path("docs/catalog.json").read_text())
+data=json.loads(Path("catalog.json").read_text())
 projects=data["projects"]
 assert len({p["slug"] for p in projects})==len(projects)
 repos=set()
