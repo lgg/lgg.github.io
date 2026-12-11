@@ -151,7 +151,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.45").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);$("project-count").textContent=catalog.length;render();route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.46").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);$("project-count").textContent=catalog.length;render();route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
