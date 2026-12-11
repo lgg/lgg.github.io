@@ -1,3 +1,5 @@
-# LGG Projects v0.2.46
+# LGG Projects v0.2.47
 
-Include Apps & Widgets in the shared centered desktop catalog heading layout. Preserve all cards, dividers, other screens and mobile styles.
+- Fill missing project artwork using upstream application icons and official product images.
+- Remove All and Efficiency tabs from Apps & Widgets; keep projects in their remaining categories and Featured Apps.
+- Simplify and center the repository README footer.

@@ -5,6 +5,7 @@ from pathlib import Path
 data=json.loads(Path("catalog.json").read_text())
 projects=data["projects"]
 assert len({p["slug"] for p in projects})==len(projects)
+assert all(p.get("icon") for p in projects), "Missing project artwork"
 repos=set()
 gists=set()
 accounts=set()
@@ -14,6 +15,14 @@ for p in projects:
         repos.add(p["repo"])
     for u in [p["url"],p["icon"],*[l["url"] for l in p["links"]],*p["screenshots"]]:
         if not u: continue
+        # Explicit project artwork exceptions; never allow arbitrary local paths or external hosts.
+        local_icons={"wasl-bot":"icons/wasl.jpg","fermata-auto":"icons/fermata.svg","msstoredownloader":"icons/msstore-downloader.svg"}
+        external_icons={"happ":"https://happ.info/imgs/logo_small.svg","incy":"https://incy.cc/favicon.svg","spacedesk":"https://www.spacedesk.net/favicon.ico","cider":"https://taproom.cider.sh/cider-assets/primary/512.png","shadowrocket":"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/31/7f/d3/317fd3f2-1c45-703c-7c72-28be07d12d91/Placeholder.mill/200x200Icon.ApSiOS01-75.webp"}
+        if u==p["icon"] and u==local_icons.get(p["slug"]):
+            assert Path(u).is_file(), "Missing local project artwork"
+            continue
+        if u==p["icon"] and u==external_icons.get(p["slug"]):
+            continue
         a=urllib.parse.urlparse(u)
         assert a.scheme=="https" and not a.username and not a.password, "Unexpected URL"
         parts=a.path.strip("/").split("/")

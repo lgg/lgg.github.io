@@ -2,7 +2,7 @@ name: Publish project catalog
 on:
   push:
     branches: [master]
-    paths: ['index.html', 'app.js', 'catalog.json', 'style.css', 'mark.svg', 'tunnel-deck.svg', '.nojekyll', 'scripts/validate_catalog.py', 'VERSION', 'RELEASE_NOTES.md', '.github/workflows/pages.yml']
+    paths: ['index.html', 'app.js', 'catalog.json', 'style.css', 'mark.svg', 'tunnel-deck.svg', 'icons/**', '.nojekyll', 'scripts/validate_catalog.py', 'VERSION', 'RELEASE_NOTES.md', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html app.js catalog.json style.css mark.svg tunnel-deck.svg .nojekyll _site/
+          cp -R icons _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -70,5 +71,5 @@ jobs:
             exit 0
           fi
           archive="LGG-Projects-${tag}.zip"
-          zip -q "$archive" index.html app.js catalog.json style.css mark.svg tunnel-deck.svg .nojekyll
+          zip -qr "$archive" index.html app.js catalog.json style.css mark.svg tunnel-deck.svg .nojekyll icons
           gh release create "$tag" "$archive" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "LGG Projects $tag" --notes-file RELEASE_NOTES.md
