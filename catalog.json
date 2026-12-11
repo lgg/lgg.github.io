@@ -119,8 +119,8 @@
       "links": [],
       "descriptionRu": "Настраиваемая новая вкладка Chromium.",
       "screenshots": [],
-      "shortDescription": "Personal new-tab dashboard with widgets.",
-      "shortDescriptionRu": "Новая вкладка с настраиваемыми виджетами."
+      "shortDescription": "Custom new-tab dashboard.",
+      "shortDescriptionRu": "Новая вкладка с виджетами."
     },
     {
       "slug": "blacklist",
@@ -282,8 +282,8 @@
       "links": [],
       "descriptionRu": "Каталог инструментов установки iOS-приложений.",
       "screenshots": [],
-      "shortDescription": "IPA installers and alternative app stores.",
-      "shortDescriptionRu": "Установка IPA и альтернативные магазины."
+      "shortDescription": "IPA installers and app stores.",
+      "shortDescriptionRu": "Установка IPA и магазины."
     },
     {
       "slug": "awesome-vpn",
@@ -338,8 +338,8 @@
       ],
       "descriptionRu": "Каталог продвинутых Android-инструментов.",
       "screenshots": [],
-      "shortDescription": "Advanced Android apps, tweaks and guides.",
-      "shortDescriptionRu": "Продвинутые Android-приложения и советы."
+      "shortDescription": "Android apps, tweaks and tips.",
+      "shortDescriptionRu": "Приложения и твики Android."
     },
     {
       "slug": "roli-revival",
@@ -379,8 +379,8 @@
       "links": [],
       "descriptionRu": "Настраиваемый музыкальный виджет.",
       "screenshots": [],
-      "shortDescription": "Music artwork and playback on your desktop.",
-      "shortDescriptionRu": "Обложки и управление музыкой на рабочем столе."
+      "shortDescription": "Desktop music and album artwork.",
+      "shortDescriptionRu": "Музыка и обложки на рабочем столе."
     },
     {
       "slug": "v2rayn-widget",
