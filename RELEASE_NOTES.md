@@ -1,3 +1,3 @@
-# LGG Projects v0.2.43
+# LGG Projects v0.2.44
 
-Hide the Windows platform badge on the Flow Launcher card in the Flow Launcher Plugins section only, matching the plugin cards. Preserve platform badges in My Recommendations and other sections.
+Match the centered HomeRun and Tunnel Deck cards in Featured Apps to the Efficiency Tools card width at desktop sizes. Preserve the existing narrow desktop and mobile layouts and all other sections.
