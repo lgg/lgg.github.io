@@ -1,3 +1,3 @@
-# LGG Projects v0.2.21
+# LGG Projects v0.2.22
 
-Consolidate guides into Other collections, remove the Telegram downloader and Liquid Glass Music Player, move Liquid Glass into Flow Launcher Plugins, feature Updainium, expand curated VPN, efficiency, media, iOS and Android recommendations, and standardize centered card layouts. External website links are explicitly allowlisted; GitHub public visibility checks remain enabled.
+Hide article entries from active catalog and search while retaining their data and glyphs. Add WAZER community after ROLI Revival and center the three community cards. Preserve the expanded recommendations and featured Updainium; enforce plugin order on mobile as well as desktop.

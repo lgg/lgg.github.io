@@ -641,7 +641,8 @@
       "descriptionRu": "Двуязычный справочник Vim.",
       "screenshots": [],
       "shortDescription": "Bilingual Vim guide with examples.",
-      "shortDescriptionRu": "Справочник Vim."
+      "shortDescriptionRu": "Справочник Vim.",
+      "hidden": true
     },
     {
       "slug": "thunderobot-ml703-driver",
@@ -658,7 +659,8 @@
       "descriptionRu": "Драйвер и локализация мыши.",
       "screenshots": [],
       "shortDescription": "Mouse driver and bilingual setup guide.",
-      "shortDescriptionRu": "Драйвер и гайд для мыши."
+      "shortDescriptionRu": "Драйвер и гайд для мыши.",
+      "hidden": true
     },
     {
       "slug": "keepass-file-format-explained",
@@ -675,7 +677,8 @@
       "descriptionRu": "Описание формата файла KeePass.",
       "screenshots": [],
       "shortDescription": "A guide to legacy KDB/KDBX file formats.",
-      "shortDescriptionRu": "Описание форматов файлов KDB/KDBX."
+      "shortDescriptionRu": "Описание форматов файлов KDB/KDBX.",
+      "hidden": true
     },
     {
       "slug": "updainium",
@@ -1460,6 +1463,23 @@
       "os": [
         "Android"
       ],
+      "links": [],
+      "screenshots": []
+    },
+    {
+      "slug": "wazer-community",
+      "name": "WAZER",
+      "group": "Community & Preservation",
+      "sub": "",
+      "description": "Community forum for desktop waterjet cutting.",
+      "descriptionRu": "Сообщество пользователей настольной гидроабразивной резки.",
+      "shortDescription": "Desktop waterjet community.",
+      "shortDescriptionRu": "Сообщество пользователей WAZER.",
+      "url": "https://community.wazer.com/",
+      "repo": null,
+      "icon": null,
+      "type": "resource",
+      "os": [],
       "links": [],
       "screenshots": []
     }
