@@ -5,3 +5,12 @@
 @media(max-width:900px){.hero{padding:42px 0 32px}.nav-inner{gap:5px}.search{order:0;width:100%;min-width:0}.search input{width:100%}#categories{order:-1;flex:0 0 100%;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:5px 2px}}
 @media(max-width:600px){.hero{padding:30px 0 27px}.hero h1{font-size:clamp(42px,10.5vw,62px);letter-spacing:-.055em;overflow-wrap:anywhere}.hero p{font-size:15px}.hero-actions>a{min-height:44px;padding-inline:12px}.hero-actions .follow{min-width:0}.metrics{font-size:12px;gap:10px;margin-top:18px}.tile-open{min-height:142px;padding:15px 9px 10px;border-radius:16px 16px 0 0}.tile-open .logo{width:58px;height:58px}.tile-star{border-radius:0 0 15px 15px;min-height:36px}.tile-open p{font-size:12px}.detail-top .secondary,.detail-top .quiet{font-size:12px;padding:8px 11px}.platforms{margin-inline:0}.platforms button{min-width:max-content}.top .follow span{display:none}.top .follow{padding:8px}.top .follow img{width:24px;height:24px}.actions{gap:6px}.footer{gap:15px}}
 @media(max-width:350px){.hero h1{font-size:40px}.brand b{font-size:14px}.top-inner{gap:5px}.hero-actions{gap:7px}.tiles{gap:8px}.tile-open strong{font-size:13px}}
+/* Single-entry groups use a horizontal showcase rather than an empty grid. */
+.tiles:has(>.tile:only-child){grid-template-columns:1fr}
+.tiles>.tile:only-child{display:flex;flex-direction:row;align-items:stretch}
+.tiles>.tile:only-child .tile-open{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;row-gap:5px;text-align:left;justify-items:start;align-content:center;min-height:112px;padding:18px 34px 18px 20px;border-radius:20px 0 0 20px}
+.tiles>.tile:only-child .tile-open .logo{grid-row:1/3;align-self:center;margin:0}
+.tiles>.tile:only-child .tile-open strong{align-self:end;text-align:left}
+.tiles>.tile:only-child .tile-open p{margin:0;text-align:left;align-self:start;max-width:100%}
+.tiles>.tile:only-child .tile-star{min-width:80px;padding:0 12px;border-top:0;border-left:1px solid var(--line);border-radius:0 19px 19px 0}
+@media(max-width:600px){.tiles>.tile:only-child .tile-open{column-gap:12px;min-height:100px;padding:12px 24px 12px 12px;border-radius:16px 0 0 16px}.tiles>.tile:only-child .tile-star{min-width:52px;padding:0 8px;flex-direction:column;border-radius:0 15px 15px 0}.tiles>.tile:only-child .tile-open .arrow{top:6px;right:8px}.tiles>.tile:only-child .tile-open p{font-size:11px}}

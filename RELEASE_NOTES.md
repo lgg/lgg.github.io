@@ -1,12 +1,10 @@
-# LGG Projects v0.1.0
+# LGG Projects v0.1.1
 
-First standalone public website release at https://lgg.github.io/.
+Visual polish following the live browser audit of v0.1.0.
 
-- 46 public catalog entries, seven categories, responsive project tiles and fullscreen details.
-- Compact landing page, readable category navigation and improved keyboard focus.
-- GitHub Follow links and independent Star links for every repository and public gist.
-- New avatar-based LGG identity, project icon fallback and concise repository README.
-- Platform selection, quick-install paths, public release lookup, screenshots, EN/RU and light/dark/system appearance.
-- Anonymous public-visibility validation before deployment.
+- Single-project categories now use a compact horizontal showcase instead of a mostly empty tile grid.
+- Full-screen details no longer repeat the same source link in empty panels; additional project links remain available.
+- Versioned brand assets prevent stale logo cache after deployment.
+- All 46 project Star actions and Follow links are retained.
 
 The release archive contains the static website; serve it with any static HTTP server.
