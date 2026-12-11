@@ -1,3 +1,3 @@
-# LGG Projects v0.2.40
+# LGG Projects v0.2.41
 
-Reorder the first two macOS recommendation rows and preserve the relative order of the remaining cards. Leave all other categories and layouts unchanged.
+Reorder the third and fourth rows of macOS recommendations. Preserve the first two rows and all other categories and layouts.
