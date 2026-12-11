@@ -2,7 +2,7 @@ name: Publish project catalog
 on:
   push:
     branches: [master]
-    paths: ['index.html', 'app.js', 'catalog.json', 'style.css', 'mark.svg', '.nojekyll', 'scripts/validate_catalog.py', '.github/workflows/pages.yml']
+    paths: ['index.html', 'app.js', 'catalog.json', 'style.css', 'mark.svg', '.nojekyll', 'scripts/validate_catalog.py', 'VERSION', 'RELEASE_NOTES.md', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,3 +33,27 @@ jobs:
           path: _site
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  release:
+    name: Publish website release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned static archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$(tr -d '\r\n' < VERSION)"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists"
+            exit 0
+          fi
+          archive="LGG-Projects-${tag}.zip"
+          zip -q "$archive" index.html app.js catalog.json style.css mark.svg .nojekyll
+          gh release create "$tag" "$archive" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "LGG Projects $tag" --notes-file RELEASE_NOTES.md

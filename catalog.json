@@ -674,7 +674,7 @@
       "name": "Chronotif",
       "group": "Forks & Recommendations",
       "sub": "My Modified Forks",
-      "description": "iOS-inspired Android notification panel and optional lock screen that separates new and previously viewed notifications without clearing them. Privacy-first fork with telemetry and automatic update installation disabled by default.",
+      "description": "An Android notification panel with a chronological view of notifications.",
       "url": "https://github.com/lgg/chronotif",
       "repo": "lgg/chronotif",
       "icon": "https://raw.githubusercontent.com/lgg/chronotif/main/website/public/favicon.svg",
@@ -731,7 +731,7 @@
         "Windows"
       ],
       "links": [],
-      "descriptionRu": "Передача файлов между устройствами.",
+      "descriptionRu": "Передача звука Windows на колонки AirPlay.",
       "screenshots": []
     },
     {
@@ -739,7 +739,7 @@
       "name": "CenturyPlay",
       "group": "Forks & Recommendations",
       "sub": "Recommended Projects",
-      "description": "Android app for streaming system audio to AirPlay 1 and AirPlay 2 speakers, with multi-room playback and individual volume controls.",
+      "description": "Stream Android audio to AirPlay speakers.",
       "url": "https://github.com/g8row/centuryplay",
       "repo": "g8row/centuryplay",
       "icon": "https://raw.githubusercontent.com/lgg/lgg/master/assets/profile-icons/centuryplay.svg",
