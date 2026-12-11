@@ -1,3 +1,3 @@
-# LGG Projects v0.2.15
+# LGG Projects v0.2.16
 
-Move passive platform metadata into the project card header, separated from the GitHub star action. Remove the redundant lower divider and arrow to simplify card hierarchy. Expand Start Tab descriptions with website blocking and focus features, keeping compact bilingual card copy.
+Refine featured order and optical group headings, display planned macOS/Linux platforms on three featured projects without changing supported downloads, redesign Awesome collection and article tiles, omit redundant platform metadata in Flow Launcher Plugins, improve the iOS glyph, and count unique catalog entries including the featured Tunnel Deck link. Efficiency Tools membership and ordering remain unchanged.
