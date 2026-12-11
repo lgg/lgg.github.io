@@ -1,3 +1,3 @@
-# LGG Projects v0.2.31
+# LGG Projects v0.2.32
 
-Rename the recommendations screen to My Recommendations in both languages. Combine WASL VPN bot and channel in one WASL Free VPN card, with the bot as primary and channel as secondary link. Retain the six reviewed categories and existing cards; preserve the other screens.
+Show complete recommendation categories without desktop pagination. Use four-column rows for Media and iOS Sideloading, and compact grids for Android and Efficiency. Add LiveContainer after SideStore and YouTube Transcript Mobile at the end of iOS Sideloading. Add Android Dev for Termux, Termux Launcher, scrcpy and aShell You. Preserve the existing mobile pagination and all other screens.

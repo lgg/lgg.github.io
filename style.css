@@ -1020,3 +1020,18 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 /* Match the community group divider on the three catalog screens without group headings. */
 :is(#apps-widgets,#flow-plugins,#forks-recommendations) .section-head::after{content:"";grid-column:1/-1;display:block;width:100%;height:1px;flex:none;margin-top:12px;background:linear-gradient(90deg,var(--catalog-edge),var(--catalog-hair) 82%,transparent)}
 @media(max-width:700px){:is(#apps-widgets,#flow-plugins,#forks-recommendations) .section-head::after{margin-top:3px}}
+
+/* Desktop recommendations: show the complete selected category, without pagination. */
+@media(min-width:701px){
+ #forks-recommendations{height:auto;min-height:100svh}
+ #forks-recommendations .tiles[data-filter="Media"],#forks-recommendations .tiles[data-filter="iOS Sideloading"],#forks-recommendations .tiles[data-filter="Android"],#forks-recommendations .tiles[data-filter="Android Dev"]{--rec-cols:4;width:100%}
+ #forks-recommendations .tiles[data-filter="Efficiency"]{--rec-cols:4;width:100%}
+ #forks-recommendations .tiles:is([data-filter="Android"],[data-filter="Efficiency"]) .tile .tile-open{min-height:clamp(94px,12vh,116px);padding-block:29px}
+}
+@media(min-width:1051px){
+ #forks-recommendations .tiles[data-filter="Efficiency"]{--rec-cols:6;--rec-gap:9px}
+ #forks-recommendations .tiles[data-filter="Efficiency"] .tile .tile-open{grid-template-columns:34px minmax(0,1fr);column-gap:8px;padding-inline:9px}
+ #forks-recommendations .tiles[data-filter="Efficiency"] .tile .tile-visual .logo{width:34px;height:34px}
+ #forks-recommendations .tiles[data-filter="Efficiency"] .tile .tile-text strong{font-size:13px}
+ #forks-recommendations .tiles[data-filter="Efficiency"] .tile .tile-text p{font-size:11px}
+}

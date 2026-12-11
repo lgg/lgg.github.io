@@ -1798,7 +1798,7 @@
       "slug": "termux",
       "name": "Termux",
       "group": "Forks & Recommendations",
-      "sub": "Android",
+      "sub": "Android Dev",
       "description": "Terminal and Linux package environment.",
       "descriptionRu": "Терминал и Linux-окружение на Android.",
       "shortDescription": "Terminal and Linux package environment.",
@@ -1817,7 +1817,7 @@
       "slug": "termux-launcher",
       "name": "Termux Launcher",
       "group": "Forks & Recommendations",
-      "sub": "Android",
+      "sub": "Android Dev",
       "description": "Experimental multi-pane Termux fork for tablets.",
       "descriptionRu": "Экспериментальный многооконный форк Termux для планшетов.",
       "shortDescription": "Experimental multi-pane Termux fork for tablets.",
@@ -1936,7 +1936,7 @@
       "slug": "scrcpy",
       "name": "scrcpy",
       "group": "Forks & Recommendations",
-      "sub": "Android",
+      "sub": "Android Dev",
       "description": "Mirror and control Android from a desktop.",
       "descriptionRu": "Управление Android с компьютера.",
       "shortDescription": "Mirror and control Android from a desktop.",
@@ -1976,7 +1976,7 @@
       "slug": "ashell-you",
       "name": "aShell You",
       "group": "Forks & Recommendations",
-      "sub": "Android",
+      "sub": "Android Dev",
       "description": "On-device ADB shell with Shizuku support.",
       "descriptionRu": "ADB-терминал на Android с поддержкой Shizuku.",
       "shortDescription": "On-device ADB shell with Shizuku support.",
@@ -2265,6 +2265,25 @@
           "label": "Website"
         }
       ],
+      "screenshots": []
+    },
+    {
+      "slug": "livecontainer",
+      "name": "LiveContainer",
+      "group": "Forks & Recommendations",
+      "sub": "iOS Sideloading",
+      "description": "Run multiple iOS apps inside a single sideloaded container; compatibility and signing limitations apply.",
+      "descriptionRu": "Запуск нескольких iOS-приложений внутри одного подписанного контейнера; действуют ограничения совместимости и подписи.",
+      "shortDescription": "Run multiple iOS apps inside one container.",
+      "shortDescriptionRu": "Запуск нескольких iOS-приложений в одном контейнере.",
+      "url": "https://github.com/LiveContainer/LiveContainer",
+      "repo": "LiveContainer/LiveContainer",
+      "icon": null,
+      "type": "resource",
+      "os": [
+        "iOS"
+      ],
+      "links": [],
       "screenshots": []
     }
   ]
