@@ -1,3 +1,3 @@
-# LGG Projects v0.2.7
+# LGG Projects v0.2.8
 
-Preserve complete digit glyphs with optical padding, strengthen the six catalog tiles with responsive glass highlights, and refine Russian hero and GitHub follow copy. Existing centered layout and particle transitions remain intact.
+Bring the approved desktop overview to mobile: borderless header controls, no redundant brand pill, centered animated metrics, responsive glass illustrations and particle morphs, tactile buttons and two-column glass category tiles. Short viewports retain native scrolling. Animation pauses offscreen and respects reduced motion, with a lower mobile frame cap. Desktop composition remains unchanged.
