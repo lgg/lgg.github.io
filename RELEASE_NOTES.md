@@ -1,3 +1,3 @@
-# LGG Projects v0.2.38
+# LGG Projects v0.2.39
 
-Reorder Windows recommendations into the requested first two desktop rows, keeping the remaining cards in their original relative order. Preserve all other categories and layouts.
+Reorder the third and fourth rows of Windows recommendations. Preserve the first two rows and all other categories and layouts.
