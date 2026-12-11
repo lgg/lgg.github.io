@@ -1,3 +1,3 @@
-# LGG Projects v0.2.6
+# LGG Projects v0.2.7
 
-Removed the animated statistic's step indicators and optically centered its number and label opposite the idea artwork. Particle targets remain centered during morphs. Existing hero effects and interactions are unchanged.
+Preserve complete digit glyphs with optical padding, strengthen the six catalog tiles with responsive glass highlights, and refine Russian hero and GitHub follow copy. Existing centered layout and particle transitions remain intact.
