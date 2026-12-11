@@ -798,3 +798,6 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  #gists-articles .tiles[data-capacity] .tile-open{grid-template-columns:42px minmax(0,1fr);padding:14px 32px 14px 14px;gap:10px}
  #gists-articles .tiles[data-capacity] .tile-open .logo{width:42px;height:42px}
 }
+
+/* Center the two developer cards beneath their centered group label. */
+@media(min-width:701px){#dev-tools .featured-group:first-child .featured-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#dev-tools .featured-group:first-child .featured-grid .tile:first-child{grid-column:2/span 2}#dev-tools .featured-group:first-child .featured-grid .tile:nth-child(2){grid-column:4/span 2}}
