@@ -1,3 +1,3 @@
-# LGG Projects v0.2.27
+# LGG Projects v0.2.28
 
-Use the Featured Apps heading style for Awesome Lists and Other in Community & Curated Collections: left-aligned icon and label, matching typography and a subtle horizontal divider. Preserve all cards, ordering and responsive behavior.
+Reorder Efficiency Tools on the Featured Apps screen only. Keep the existing Apps & Widgets and recommendations ordering unchanged.
