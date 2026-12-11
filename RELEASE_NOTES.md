@@ -1,3 +1,3 @@
-# LGG Projects v0.2.26
+# LGG Projects v0.2.27
 
-Remove unnecessary category filters from the Flow Launcher Plugins screen. Keep all plugin cards visible in their existing order and preserve pagination on smaller displays.
+Use the Featured Apps heading style for Awesome Lists and Other in Community & Curated Collections: left-aligned icon and label, matching typography and a subtle horizontal divider. Preserve all cards, ordering and responsive behavior.
