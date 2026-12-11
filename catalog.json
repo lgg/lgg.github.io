@@ -1188,7 +1188,7 @@
       "shortDescriptionRu": "Скриншоты с быстрыми аннотациями.",
       "url": "https://github.com/flameshot-org/flameshot",
       "repo": "flameshot-org/flameshot",
-      "icon": null,
+      "icon": "https://raw.githubusercontent.com/flameshot-org/flameshot/master/data/img/app/org.flameshot.Flameshot.svg",
       "type": "resource",
       "os": [
         "Windows",
