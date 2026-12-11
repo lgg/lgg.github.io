@@ -262,3 +262,9 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 :root[data-theme=light] .hero-actions .follow{background:linear-gradient(150deg,#fff,#e3e7ef);border-color:#727e982f;box-shadow:inset 0 1px 0 #fff,0 8px 26px #212b470c}
 @media(max-width:700px){.metric-window,.metric-label-window{display:contents}.metric-steps,.portrait-reflection{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-story .portrait,.hero-actions .primary,.hero-actions .follow,.category-glyph,.metric-steps i{animation:none;transition:none}.hero-story .portrait:hover,.hero-actions .primary:hover,.hero-actions .follow:hover{transform:none}}
+
+/* Digits share the idea-cycle clock; particles occupy only the metric's safe area. */
+#metric-particles{display:none}
+@media(min-width:701px){.metric-window{position:relative;isolation:isolate}.metric-window #metric-particles{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.metric-window #project-count{position:relative;z-index:1}.category-btn .category-icon svg[data-glyph=flow]{width:37px;height:37px}.rail-btn svg[data-glyph=flow]{width:32px;height:32px}.hero-actions .follow{white-space:normal;text-align:center;line-height:1.15}}
+@media(min-width:701px) and (max-width:1150px){.category-btn .category-icon svg[data-glyph=flow]{width:30px;height:30px}.rail-btn svg[data-glyph=flow]{width:29px;height:29px}.hero-actions .follow{font-size:12px;gap:6px}}
+@media(prefers-reduced-motion:reduce){#metric-particles{display:none!important}}
