@@ -1067,3 +1067,17 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 .contact-actions svg{flex-shrink:0;width:22px;height:22px}
 @media(max-width:700px){.contact-content{gap:15px;width:min(460px,100%)}.contact-mark{width:68px;height:68px}.contact-mark svg{width:62px;height:62px}.contact-title{font-size:clamp(35px,8.5vw,52px)}.contact-copy{font-size:15px}.contact-actions.hero-actions{gap:8px;margin-top:10px}.contact-actions .primary,.contact-actions .follow{min-height:48px;padding:10px 8px;gap:6px;font-size:clamp(11px,3.3vw,13px)}.contact-actions svg{width:19px;height:19px}}
 @media(max-width:360px){.contact-actions.hero-actions{grid-template-columns:1fr;max-width:260px}}
+
+/* Desktop-only contact composition and Telegram-branded glass CTA. */
+.contact-actions .telegram-brand-mark{display:none}
+@media(min-width:701px){
+ .contact-content{width:min(1360px,100%);min-width:0}
+ .contact-title{max-width:100%;font-size:clamp(34px,4.7vw,80px);white-space:nowrap;text-wrap:normal}
+ .contact-copy{max-width:100%;font-size:clamp(11px,1.32vw,20px);white-space:nowrap;text-wrap:normal}
+ .contact-actions .primary,.contact-actions .primary:hover,:root[data-theme=light] .contact-actions .primary,:root[data-theme=light] .contact-actions .primary:hover{color:#fff;background:linear-gradient(155deg,#72d3ff 0%,#2fa9e9 23%,#168bd1 58%,#0873b6 100%);border:1px solid #a6e2ff9c;box-shadow:inset 0 1px 0 #e1f7ffb0,inset 0 -2px 3px #08578b65,0 8px 26px #159ee83d}
+ .contact-actions .primary:hover,:root[data-theme=light] .contact-actions .primary:hover{box-shadow:inset 0 1px 0 #e1f7ffb0,0 11px 30px #159ee85e}
+ .contact-actions .primary::before{background:radial-gradient(ellipse at var(--glass-x,50%) var(--glass-y,50%),#e3f7ff91,transparent 65%)}
+ .contact-actions .primary svg[data-glyph=telegram]{display:none}
+ .contact-actions .primary .telegram-brand-mark,:root[data-theme=light] .contact-actions .primary .telegram-brand-mark{display:block;color:#fff;fill:currentColor;width:23px;height:23px;filter:drop-shadow(0 1px 2px #075d903d)}
+}
+@media(min-width:701px) and (max-width:1050px){.contact-title{font-size:clamp(26px,4vw,48px)}}

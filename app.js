@@ -138,7 +138,7 @@ function renderContact(d){
  const feedback=node("p","contact-copy",ru?"Есть предложения по существующему проекту? Откройте issue в его репозитории.":"Have suggestions for an existing project? Open an issue in its repository.");
  const work=node("p","contact-copy",ru?"Заказная разработка, open-source проекты или другие вопросы — свяжитесь со мной в Telegram.":"For custom development, open-source projects or any other questions, reach out on Telegram.");
  const actions=node("div","hero-actions contact-actions");
- const tg=anchor("","https://t.me/f_contact_bot","primary");tg.append(icon("telegram"),node("span","",ru?"Связаться в Telegram":"Contact me on Telegram"));
+ const tg=anchor("","https://t.me/f_contact_bot","primary");const telegramMark=document.createElementNS("http://www.w3.org/2000/svg","svg");telegramMark.setAttribute("viewBox","0 0 24 24");telegramMark.setAttribute("class","telegram-brand-mark");telegramMark.setAttribute("aria-hidden","true");telegramMark.setAttribute("focusable","false");telegramMark.innerHTML='<path fill="currentColor" d="M22.22 2.45 1.56 10.42c-1.41.57-1.4 1.36-.26 1.71l5.3 1.65 2.04 6.26c.25.68.13.95.84.95.55 0 .8-.25 1.1-.55l2.54-2.47 5.29 3.91c.98.54 1.69.26 1.94-.91L23.86 4.4c.37-1.43-.55-2.08-1.64-1.95ZM7.43 13.4l12.47-7.87c.62-.37 1.18-.17.71.25L10.32 15.1l-.4 4.28-2.49-5.98Z" fill-rule="evenodd"/>';tg.append(icon("telegram"),telegramMark,node("span","",ru?"Связаться в Telegram":"Contact me on Telegram"));
  const gh=anchor("","https://github.com/lgg","secondary follow");gh.append(icon("github"),node("span","",t("follow")));
  actions.append(tg,gh);content.append(mark,heading,feedback,work,actions);section.append(content);return section
 }
@@ -168,7 +168,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.49").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);$("project-count").textContent=catalog.length;render();route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.50").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);$("project-count").textContent=catalog.length;render();route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
