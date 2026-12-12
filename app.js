@@ -171,7 +171,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.54").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.55").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
@@ -225,8 +225,12 @@ function initIdeaCycle(){
  function pointsFor(value){const key=String(value);if(metricPoints.has(key))return metricPoints.get(key);const st=getComputedStyle(metric),b=metricWindow.getBoundingClientRect(),r=metric.getBoundingClientRect();maskCtx.clearRect(0,0,mask.width,mask.height);maskCtx.font=st.fontWeight+" "+st.fontSize+" "+st.fontFamily;maskCtx.letterSpacing=st.letterSpacing;maskCtx.textBaseline="alphabetic";maskCtx.fillStyle="#fff";const m=maskCtx.measureText(key),fontHeight=(m.fontBoundingBoxAscent||parseFloat(st.fontSize)*.8)+(m.fontBoundingBoxDescent||parseFloat(st.fontSize)*.2);const baseline=r.top-b.top+(parseFloat(st.paddingTop)||0)+(parseFloat(st.lineHeight)-fontHeight)/2+(m.fontBoundingBoxAscent||parseFloat(st.fontSize)*.8);maskCtx.textAlign="center";maskCtx.fillText(key,b.width/2,baseline);const data=maskCtx.getImageData(0,0,mask.width,mask.height).data,raw=[];for(let y=1;y<mask.height;y+=2)for(let x=1;x<mask.width;x+=2)if(data[(y*mask.width+x)*4+3]>120)raw.push([x,y]);if(!raw.length)return null;raw.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const out=Array.from({length:metricN},(_,i)=>raw[Math.min(raw.length-1,Math.floor((i+.5)*raw.length/metricN))]);metricPoints.set(key,out);return out}
  function clearMetric(){if(metricCtx){metricCtx.setTransform(1,0,0,1,0,0);metricCtx.clearRect(0,0,metricCanvas.width,metricCanvas.height)}}
  function paintMetric(idx,local,next){if(!catalog.length||!metric)return;const canAnimate=!reduced.matches&&metricCtx&&maskCtx;const progress=local<hold?0:clamp((local-hold)/transition);const selected=canAnimate&&progress>=.5?next:canAnimate?idx:0;updateMetric(selected);metric.style.opacity="1";metricLabel.style.opacity="1";metricLabel.style.transform="";metricWrap.dataset.metricPhase="hold";clearMetric();if(!canAnimate||local<hold||!prepareMetric())return;
- const a=pointsFor(stats()[idx][0]),b=pointsFor(stats()[next][0]);if(!a||!b)return;metricWrap.dataset.metricPhase="morph";const p=progress,e=smooth(p),burst=Math.pow(Math.sin(Math.PI*p),1.2);metric.style.opacity=String(p<.5?1-smooth(clamp(p/.24)):smooth(clamp((p-.76)/.24)));metricLabel.style.opacity=String(p<.5?1-smooth(clamp(p/.40)):smooth(clamp((p-.52)/.48)));metricLabel.style.transform="translateY("+(p<.5?-5*smooth(p*2):5*(1-smooth((p-.5)*2)))+"px)";
- metricCtx.setTransform(metricScale,0,0,metricScale,0,0);const colors=light?["#424d64","#67778c","#98a7be"]:["#f2f5fc","#aebedb","#7489ad"];const opacity=Math.min(1,p*9,(1-p)*9);metricCtx.globalAlpha=opacity;const bins=[[],[],[]];for(let i=0;i<metricN;i++){const [n,k]=metricNoise[i],q=smooth(clamp((p-n*.12)/(1-n*.12))),ang=n*Math.PI*2+e*2.9,radius=(7+k*22)*burst*(desktop.matches?1:.62);const reflect=(v,max)=>v<2?4-v:v>max-2?2*(max-2)-v:v;const x=reflect(lerp(a[i][0],b[i][0],q)+Math.cos(ang)*radius,metricW),y=reflect(lerp(a[i][1],b[i][1],q)+Math.sin(ang)*radius*.68,metricH);bins[i%3].push([x,y,.52+k*.8])}for(let i=0;i<3;i++){metricCtx.fillStyle=colors[i];metricCtx.beginPath();for(const [x,y,r] of bins[i]){metricCtx.moveTo(x+r,y);metricCtx.arc(x,y,r,0,Math.PI*2)}metricCtx.fill()}metricCtx.globalAlpha=1;
+ const a=pointsFor(stats()[idx][0]),b=pointsFor(stats()[next][0]);if(!a||!b)return;metricWrap.dataset.metricPhase="morph";const p=progress;metric.style.opacity=String(p<.5?1-smooth(clamp(p/.24)):smooth(clamp((p-.76)/.24)));metricLabel.style.opacity=String(p<.5?1-smooth(clamp(p/.40)):smooth(clamp((p-.52)/.48)));metricLabel.style.transform="translateY("+(p<.5?-5*smooth(p*2):5*(1-smooth((p-.5)*2)))+"px)";
+ drawMetricParticles(metricCtx,a,b,p,metricScale,metricW,metricH);
+ }
+ function drawMetricParticles(context,a,b,p,ratio,width,height){
+  const e=smooth(p),burst=Math.pow(Math.sin(Math.PI*p),1.2);
+ context.setTransform(ratio,0,0,ratio,0,0);const colors=light?["#424d64","#67778c","#98a7be"]:["#f2f5fc","#aebedb","#7489ad"];const opacity=Math.min(1,p*9,(1-p)*9);context.globalAlpha=opacity;const bins=[[],[],[]];for(let i=0;i<metricN;i++){const [n,k]=metricNoise[i],q=smooth(clamp((p-n*.12)/(1-n*.12))),ang=n*Math.PI*2+e*2.9,radius=(7+k*22)*burst*(desktop.matches?1:.62);const reflect=(v,max)=>v<2?4-v:v>max-2?2*(max-2)-v:v;const x=reflect(lerp(a[i][0],b[i][0],q)+Math.cos(ang)*radius,width),y=reflect(lerp(a[i][1],b[i][1],q)+Math.sin(ang)*radius*.68,height);bins[i%3].push([x,y,.52+k*.8])}for(let i=0;i<3;i++){context.fillStyle=colors[i];context.beginPath();for(const [x,y,r] of bins[i]){context.moveTo(x+r,y);context.arc(x,y,r,0,Math.PI*2)}context.fill()}context.globalAlpha=1;
  }
  function refreshMetric(){lastMetric="";const index=Math.floor((elapsed%cycle)/chapter);paintMetric(index,elapsed%chapter,(index+1)%scenes.length)}
  function syncMotion(){hero?.classList.toggle("motion-paused",!active())}
@@ -236,6 +240,14 @@ function initIdeaCycle(){
  function paintHoldMotion(scene,ms){const pulse=1+.045*Math.sin(ms*.003);for(const el of scene.querySelectorAll(".idea-pulse")){el.style.transformBox="fill-box";el.style.transformOrigin="center";el.style.transform="scale("+pulse+")";el.style.opacity=String(.42+.15*Math.sin(ms*.003))}
    const signal=scene.querySelector(".neural-signal");if(signal)signal.setAttribute("stroke-dashoffset",String(-ms*.042));}
  function paintTerminal(lines,cursor,typing,cursorVisible){let activeLine=0;for(let i=0;i<lines.length;i++){const v=clamp((typing-160-i*430)/430),code=lines[i].dataset.code;const shown=code.slice(0,Math.floor(v*code.length));if(lines[i].textContent!==shown)lines[i].textContent=shown;if(typing>=160+i*430)activeLine=i}if(cursor){const line=lines[activeLine];cursor.setAttribute("x",String(115+line.textContent.length*5.7));cursor.setAttribute("y",String(74+activeLine*14));cursor.setAttribute("opacity",cursorVisible&&Math.floor(typing/420)%2===0?".88":"0")}}
+ function drawArtParticles(ctx,a,b,p){
+  const e=smooth(p),burst=Math.pow(Math.sin(Math.PI*p),1.25);
+   const bins=[[],[],[],[]];
+   for(let i=0;i<N;i++){const k=particles[i],q=smooth(clamp((p-k.lag)/(1-k.lag))),sx=lerp(a[i][0],b[i][0],q),sy=lerp(a[i][1],b[i][1],q);const ang=k.phase+e*2.7;const radius=(11+k.spread*29)*burst;const x=Math.max(2,Math.min(318,sx+Math.cos(ang)*radius)),y=Math.max(2,Math.min(178,sy+Math.sin(ang)*radius*.62));bins[k.tone].push([x,y,k.size*(.6+.55*burst)])}
+   const alpha=Math.min(1,p*8,(1-p)*8)*(.65+.35*burst);
+   const palette=light?["#454c60","#697386","#9aa5b7","#293142"]:["#dce4f6","#aab9d5","#7585a5","#f0f3fc"];
+   ctx.globalAlpha=alpha;for(let i=0;i<4;i++){ctx.fillStyle=palette[i];ctx.beginPath();for(const [x,y,r] of bins[i]){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2)}ctx.fill()}ctx.globalAlpha=1;
+ }
  function paint(ms){
   if(!w&&!resize())return;clear();const t=((ms%cycle)+cycle)%cycle,idx=Math.floor(t/chapter),local=t-idx*chapter,next=(idx+1)%scenes.length;
   wrap.dataset.stage=String(idx);wrap.dataset.phase=local<hold?"hold":"morph";paintMetric(idx,local,next);
@@ -244,14 +256,10 @@ function initIdeaCycle(){
   if(local<hold){stage(scenes[idx],1,Math.sin(ms*.0016)*1.7,1);
    paintHoldMotion(scenes[idx],ms);
   }else{
-   const p=(local-hold)/transition,e=smooth(p),burst=Math.pow(Math.sin(Math.PI*p),1.25);
+   const p=(local-hold)/transition;
    const oldAlpha=1-smooth(clamp(p/.30)),newAlpha=smooth(clamp((p-.70)/.30));
    stage(scenes[idx],oldAlpha,-p*3,1-.06*p);stage(scenes[next],newAlpha,3*(1-p),.94+.06*p);
-   const a=targets[idx],b=targets[next];const bins=[[],[],[],[]];
-   for(let i=0;i<N;i++){const k=particles[i],q=smooth(clamp((p-k.lag)/(1-k.lag))),sx=lerp(a[i][0],b[i][0],q),sy=lerp(a[i][1],b[i][1],q);const ang=k.phase+e*2.7;const radius=(11+k.spread*29)*burst;const x=Math.max(2,Math.min(318,sx+Math.cos(ang)*radius)),y=Math.max(2,Math.min(178,sy+Math.sin(ang)*radius*.62));bins[k.tone].push([x,y,k.size*(.6+.55*burst)])}
-   const alpha=Math.min(1,p*8,(1-p)*8)*(.65+.35*burst);
-   const palette=light?["#454c60","#697386","#9aa5b7","#293142"]:["#dce4f6","#aab9d5","#7585a5","#f0f3fc"];
-   ctx.globalAlpha=alpha;for(let i=0;i<4;i++){ctx.fillStyle=palette[i];ctx.beginPath();for(const [x,y,r] of bins[i]){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2)}ctx.fill()}ctx.globalAlpha=1;
+   drawArtParticles(ctx,targets[idx],targets[next],p);
   }
   // Reveal the four terminal strokes progressively with a restrained blinking cursor.
   const typing=idx===1?local:idx===0&&local>=hold?0:hold;
@@ -275,7 +283,9 @@ function initIdeaCycle(){
    const card=node("article","animation-debug-card glass");
    card.dataset.animationIndex=String(index+1);
    const meta=node("div","animation-debug-meta"),number=node("strong","animation-debug-number","—"),label=node("span","animation-debug-label");
-   meta.append(node("span","animation-debug-index",String(index+1).padStart(2,"0")),number,label);
+   const numberWrap=node("span","animation-debug-number-wrap"),numberCanvas=node("canvas","animation-debug-number-particles");
+   numberCanvas.setAttribute("aria-hidden","true");numberWrap.append(number,numberCanvas);
+   meta.append(node("span","animation-debug-index",String(index+1).padStart(2,"0")),numberWrap,label);
    const svg=art.cloneNode(false);svg.removeAttribute("id");svg.setAttribute("class","animation-debug-art");svg.setAttribute("aria-hidden","true");
    const defs=art.querySelector("defs").cloneNode(true),scene=source.cloneNode(true);
    const ids=new Map([...defs.querySelectorAll("[id]")].map(el=>[el.id,"debug-"+index+"-"+el.id]));
@@ -284,27 +294,71 @@ function initIdeaCycle(){
     const value=attr.value.replace(/url\(#([^)]*)\)/g,(match,id)=>ids.has(id)?"url(#"+ids.get(id)+")":match);
     if(value!==attr.value)el.setAttribute(attr.name,value);
    }
-   svg.append(defs,scene);card.append(meta,svg);grid.append(card);
+   const artWrap=node("div","animation-debug-art-wrap"),artCanvas=node("canvas","animation-debug-particles");
+   artCanvas.width=640;artCanvas.height=360;artCanvas.setAttribute("aria-hidden","true");
+   svg.append(defs,scene);artWrap.append(svg,artCanvas);card.append(meta,artWrap);grid.append(card);
    const parts=Object.fromEntries([...scene.querySelectorAll("[data-flow]")].map(el=>[el.dataset.flow,el]));
-   return {scene,number,label,parts,lines:[...scene.querySelectorAll(".terminal-code [data-code]")],cursor:scene.querySelector(".terminal-cursor")};
+   return {scene,number,label,parts,artCanvas,artCtx:artCanvas.getContext("2d"),numberWrap,numberCanvas,numberCtx:numberCanvas.getContext("2d"),numberKey:"",numberPoints:null,lines:[...scene.querySelectorAll(".terminal-code [data-code]")],cursor:scene.querySelector(".terminal-cursor")};
   });
   const labels=["Projects","Apps & Widgets","Dev Tools","Mobile Apps","Flow Launcher Plugins","Community"];
   function syncLabels(){const values=catalog.length?stats():null;cards.forEach((card,i)=>{card.label.textContent=labels[i];card.number.textContent=values?String(values[i][0]):"—"})}
   let clock=0,previous=0,frameId=0,lastPaint=0,visible=false,paused=reduced.matches;
+  const debugMask=document.createElement("canvas"),debugMaskCtx=debugMask.getContext("2d",{willReadFrequently:true});
+  function debugNumberPoints(card){
+   if(!card.numberCtx||!debugMaskCtx)return null;
+   const box=card.numberWrap.getBoundingClientRect(),r=card.number.getBoundingClientRect(),style=getComputedStyle(card.number);
+   if(box.width<2||box.height<2)return null;
+   const font=style.fontWeight+" "+style.fontSize+" "+style.fontFamily,ratio=Math.min(devicePixelRatio||1,1.75);
+   const key=[card.number.textContent,font,style.letterSpacing,box.width,box.height,r.top-box.top,ratio].join("|");
+   if(key===card.numberKey)return card.numberPoints;
+   card.numberKey=key;card.numberPoints=null;card.numberWidth=box.width;card.numberHeight=box.height;card.numberRatio=ratio;
+   card.numberCanvas.width=Math.ceil(box.width*ratio);card.numberCanvas.height=Math.ceil(box.height*ratio);
+   debugMask.width=Math.ceil(box.width);debugMask.height=Math.ceil(box.height);
+   debugMaskCtx.font=font;debugMaskCtx.letterSpacing=style.letterSpacing;debugMaskCtx.textBaseline="alphabetic";debugMaskCtx.textAlign="center";debugMaskCtx.fillStyle="#fff";
+   const value=card.number.textContent,m=debugMaskCtx.measureText(value),ascent=m.fontBoundingBoxAscent||parseFloat(style.fontSize)*.8,descent=m.fontBoundingBoxDescent||parseFloat(style.fontSize)*.2;
+   const baseline=r.top-box.top+(parseFloat(style.lineHeight)-ascent-descent)/2+ascent;
+   debugMaskCtx.fillText(value,box.width/2,baseline);
+   const data=debugMaskCtx.getImageData(0,0,debugMask.width,debugMask.height).data,raw=[];
+   for(let y=1;y<debugMask.height;y+=2)for(let x=1;x<debugMask.width;x+=2)if(data[(y*debugMask.width+x)*4+3]>120)raw.push([x,y]);
+   if(!raw.length)return null;
+   raw.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+   return card.numberPoints=Array.from({length:metricN},(_,i)=>raw[Math.min(raw.length-1,Math.floor((i+.5)*raw.length/metricN))]);
+  }
+  function clearDebugCanvas(context,canvas){
+   if(!context)return;context.setTransform(1,0,0,1,0,0);context.clearRect(0,0,canvas.width,canvas.height);
+  }
   function paintDebug(ms){
-   const local=ms%hold;
-   cards.forEach((card,i)=>{stage(card.scene,1,Math.sin(ms*.0016)*1.7,1);paintHoldMotion(card.scene,ms);if(i===1)paintTerminal(card.lines,card.cursor,local,true);if(i===4)paintLauncher(local,card.parts)});
+   const local=ms%chapter,morph=local>=hold,p=morph?(local-hold)/transition:0;
+   light=document.documentElement.dataset.theme==="light";
+   section.dataset.phase=morph?"morph":"hold";
+   cards.forEach((card,i)=>{
+    clearDebugCanvas(card.artCtx,card.artCanvas);clearDebugCanvas(card.numberCtx,card.numberCanvas);
+    card.number.style.opacity="1";card.label.style.opacity="1";card.label.style.transform="";
+    if(i===1)paintTerminal(card.lines,card.cursor,Math.min(local,hold),!morph);
+    if(i===4)paintLauncher(Math.min(local,hold),card.parts);
+    if(!morph){stage(card.scene,1,Math.sin(ms*.0016)*1.7,1);paintHoldMotion(card.scene,ms);return}
+    const oldAlpha=1-smooth(clamp(p/.30)),newAlpha=smooth(clamp((p-.70)/.30));
+    stage(card.scene,Math.max(oldAlpha,newAlpha),p<.5?-p*3:3*(1-p),p<.5?1-.06*p:.94+.06*p);
+    if(card.artCtx){card.artCtx.setTransform(2,0,0,2,0,0);drawArtParticles(card.artCtx,targets[i],targets[i],p)}
+    const points=debugNumberPoints(card);
+    if(points){
+     card.number.style.opacity=String(p<.5?1-smooth(clamp(p/.24)):smooth(clamp((p-.76)/.24)));
+     card.label.style.opacity=String(p<.5?1-smooth(clamp(p/.40)):smooth(clamp((p-.52)/.48)));
+     card.label.style.transform="translateY("+(p<.5?-5*smooth(p*2):5*(1-smooth((p-.5)*2)))+"px)";
+     drawMetricParticles(card.numberCtx,points,points,p,card.numberRatio,card.numberWidth,card.numberHeight);
+    }
+   });
   }
   function stopDebug(){if(frameId)cancelAnimationFrame(frameId);frameId=0;previous=0}
   function activeDebug(){return visible&&!document.hidden&&!dialog.open&&!paused}
   function tick(now){frameId=0;if(!activeDebug())return;if(previous)clock+=Math.max(0,now-previous);previous=now;if(now-lastPaint>=1000/30){paintDebug(clock);lastPaint=now}frameId=requestAnimationFrame(tick)}
   function refreshDebug(){stopDebug();if(activeDebug())frameId=requestAnimationFrame(tick)}
-  function syncControls(){pause.textContent=paused?(lang==="ru"?"Продолжить":"Play"):(lang==="ru"?"Пауза":"Pause");pause.setAttribute("aria-pressed",String(paused));restart.textContent=lang==="ru"?"Сначала":"Restart";$("animation-debug-title").textContent=lang==="ru"?"Отладка анимаций":"Animation debug";$("animation-debug-hint").textContent=lang==="ru"?"Все шесть оригинальных сцен · одновременное воспроизведение":"All six original scenes · simultaneous playback"}
+  function syncControls(){pause.textContent=paused?(lang==="ru"?"Продолжить":"Play"):(lang==="ru"?"Пауза":"Pause");pause.setAttribute("aria-pressed",String(paused));restart.textContent=lang==="ru"?"Сначала":"Restart";$("animation-debug-title").textContent=lang==="ru"?"Отладка анимаций":"Animation debug";$("animation-debug-hint").textContent=lang==="ru"?"Все шесть сцен · 2,7 с показ + 1,25 с частицы":"All six scenes · 2.7 s hold + 1.25 s particles"}
   pause.onclick=()=>{paused=!paused;syncControls();refreshDebug()};
   restart.onclick=()=>{clock=0;previous=0;paintDebug(0);refreshDebug()};
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;refreshDebug()},{threshold:.08}).observe(section);
-  document.addEventListener("visibilitychange",refreshDebug);document.addEventListener("catalog-ready",syncLabels);
-  new MutationObserver(syncControls).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  document.addEventListener("visibilitychange",refreshDebug);document.addEventListener("catalog-ready",()=>{syncLabels();paintDebug(clock)});
+  new MutationObserver(()=>{syncControls();paintDebug(clock)}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-theme"]});
   new MutationObserver(refreshDebug).observe(dialog,{attributes:true,attributeFilter:["open"]});
   reduced.addEventListener("change",()=>{paused=reduced.matches;syncControls();refreshDebug()});
   syncLabels();syncControls();paintDebug(paused?hold-1:0);
