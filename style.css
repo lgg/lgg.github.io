@@ -1317,3 +1317,45 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 @media(min-width:701px) and (prefers-reduced-motion:reduce){
  #detail[data-deck="forks-recommendations"] .recommendation-download>svg{transition:none!important;transform:none!important}
 }
+
+/* Desktop recommendation actions share the star's reversible, opacity-based icon lighting. */
+@media(min-width:701px){
+ #detail[data-deck="forks-recommendations"] .recommendation-icon-glow{
+  color:#d5e8ff;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center;
+  transform:scale(.94);filter:drop-shadow(0 0 3px #a8c9ff80);
+  transition:opacity .42s ease,transform .42s cubic-bezier(.2,.8,.2,1);
+ }
+ #detail[data-deck="forks-recommendations"] :is(.flow-glass-action,.recommendation-platform,.flow-copy-control[data-state="idle"]):is(:hover,:focus-visible) .recommendation-icon-glow{
+  opacity:1;transform:scale(1);
+ }
+ #detail[data-deck="forks-recommendations"] :is(.recommendation-download,.recommendation-install,.flow-updainium-action) .recommendation-icon-glow{
+  color:#78e7bb;filter:drop-shadow(0 0 3px #78e7bb85);
+ }
+ #detail[data-deck="forks-recommendations"] .flow-website-action .recommendation-icon-glow{
+  color:#70c8ff;filter:drop-shadow(0 0 3px #49bfff85);
+ }
+ #detail[data-deck="forks-recommendations"] .recommendation-install .flow-star-shine{
+  background:radial-gradient(ellipse at center,#78e7bb55,transparent 71%);
+ }
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn::before,
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn::after{
+  transition:background-color .42s ease,box-shadow .42s ease,transform .42s ease;
+ }
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn:is(:hover,:focus-visible)::before,
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn:is(:hover,:focus-visible)::after{
+  background-color:#d5e8ff;box-shadow:0 0 5px #a8c9ff99;
+ }
+ :root[data-theme=light] #detail[data-deck="forks-recommendations"] .recommendation-icon-glow{color:#365e9b;filter:drop-shadow(0 0 3px #5278b44d)}
+ :root[data-theme=light] #detail[data-deck="forks-recommendations"] :is(.recommendation-download,.recommendation-install,.flow-updainium-action) .recommendation-icon-glow{color:#087a52;filter:drop-shadow(0 0 3px #087a5255)}
+ :root[data-theme=light] #detail[data-deck="forks-recommendations"] .flow-website-action .recommendation-icon-glow{color:#1264a7;filter:drop-shadow(0 0 3px #1264a755)}
+ :root[data-theme=light] #detail[data-deck="forks-recommendations"] .detail-top .icon-btn:is(:hover,:focus-visible)::before,
+ :root[data-theme=light] #detail[data-deck="forks-recommendations"] .detail-top .icon-btn:is(:hover,:focus-visible)::after{background-color:#365e9b;box-shadow:0 0 5px #5278b466}
+}
+@media(min-width:701px) and (prefers-reduced-motion:reduce){
+ #detail[data-deck="forks-recommendations"] .recommendation-icon-glow,
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn::before,
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn::after{transition:none!important;transform:none}
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn::before,
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn::after{transform:translate(-50%,-50%) rotate(45deg)}
+ #detail[data-deck="forks-recommendations"] .detail-top .icon-btn::after{transform:translate(-50%,-50%) rotate(-45deg)}
+}
