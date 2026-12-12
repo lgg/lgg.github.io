@@ -238,13 +238,52 @@ function detail(p,chosen){current=p;const request=++token;platform=chosen||(flow
 function route(){if(location.hash==="#gists-articles"&&$("community-collections")){history.replaceState(null,"",location.pathname+location.search+"#community-collections");goTo(slideIds().indexOf("community-collections"),false)}if(location.hash==="#efficiency-tools"&&$("apps-widgets")){history.replaceState(null,"",location.pathname+location.search+"#apps-widgets");goTo(slideIds().indexOf("apps-widgets"),false)}const params=new URLSearchParams(location.hash.slice(1));const slug=params.get("project"),deckId=params.get("deck")||"";const p=catalog.find(x=>x.slug===slug);const dialog=$("detail");
 if(p&&!projectDetailEnabled(p,deckId)){location.replace(projectDestination(p));return}
 
-if(p){const deckChanged=dialog.dataset.deck!==deckId;dialog.dataset.deck=deckId;if(!dialog.open){if(flowDesktopDetail()&&slideIds()[slideIndex]!==deckId)goTo(slideIds().indexOf(deckId),false);detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus({preventScroll:true})}else if(current!==p||deckChanged){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();delete dialog.dataset.deck;current=null;token++;previous?.focus({preventScroll:true})}}
+if(p){const deckChanged=dialog.dataset.deck!==deckId;dialog.dataset.deck=deckId;if(!dialog.open){if(flowDesktopDetail()&&slideIds()[slideIndex]!==deckId)goTo(slideIds().indexOf(deckId),false);detail(p);fitFlowDialog();dialog.showModal();dialog.scrollTop=0;$("detail-body").scrollTop=0;$("back").focus({preventScroll:true})}else if(current!==p||deckChanged){clearFlowLight();detail(p);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}}else if(dialog.open){clearFlowLight();dialog.close();delete dialog.dataset.deck;dialog.style.removeProperty("--flow-dialog-width");current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("click",e=>{if(!flowDesktopDetail()||e.target!==$("detail"))return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
 const flowDesktopMedia=matchMedia("(min-width: 701px)");
-flowDesktopMedia.addEventListener("change",()=>{const dialog=$("detail");if(dialog.open&&dialog.dataset.deck==="flow-plugins"&&current){detail(current);dialog.scrollTop=0}});
-$("detail").addEventListener("pointermove",e=>{if(!flowDesktopDetail()||e.pointerType==="touch")return;const el=e.currentTarget,r=el.getBoundingClientRect();el.style.setProperty("--glass-x",Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+"%");el.style.setProperty("--glass-y",Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+"%");el.classList.add("flow-glass-hover")},{passive:true});
-$("detail").addEventListener("pointerleave",e=>e.currentTarget.classList.remove("flow-glass-hover"));
-fetch("catalog.json?v=0.2.71").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+flowDesktopMedia.addEventListener("change",()=>{const dialog=$("detail");if(dialog.open&&dialog.dataset.deck==="flow-plugins"&&current){detail(current);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}});
+// Keep the expensive backdrop static. Only the small, pre-rasterizable highlight moves.
+const flowDialog=$("detail"),flowLight=$("flow-glass-light");
+let flowLightFrame=0,flowLightPoint=null,flowLightBounds=null;
+const flowReduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+function clearFlowLight(){
+ if(flowLightFrame)cancelAnimationFrame(flowLightFrame);
+ flowLightFrame=0;flowLightPoint=null;flowLightBounds=null;
+ flowLight.classList.remove("visible");
+}
+function fitFlowDialog(){
+ if(!flowDesktopDetail()){flowDialog.style.removeProperty("--flow-dialog-width");clearFlowLight();return}
+ const grid=document.querySelector("#flow-plugins .tiles");
+ if(grid){
+  const r=grid.getBoundingClientRect(),center=innerWidth/2;
+  const span=2*Math.max(center-r.left,r.right-center)+32;
+  flowDialog.style.setProperty("--flow-dialog-width",Math.min(innerWidth-48,Math.max(innerWidth*.74,span))+"px");
+ }
+ flowLightBounds=null;
+}
+function drawFlowLight(){
+ flowLightFrame=0;
+ if(!flowLightPoint||!flowDialog.open||!flowDesktopDetail()||flowReduceMotion.matches){clearFlowLight();return}
+ const r=flowLightBounds||(flowLightBounds=flowDialog.getBoundingClientRect());
+ const x=flowLightPoint.x-r.left,y=flowLightPoint.y-r.top;
+ if(x<0||x>r.width||y<0||y>r.height){clearFlowLight();return}
+ flowLight.style.transform="translate3d("+Math.round(x-290)+"px,"+Math.round(y-220)+"px,0)";
+ flowLight.classList.add("visible");
+}
+flowDialog.addEventListener("pointermove",e=>{
+ if(!flowDesktopDetail()||!flowDialog.open||e.pointerType==="touch"||flowReduceMotion.matches)return;
+ flowLightPoint={x:e.clientX,y:e.clientY};
+ if(!flowLightFrame)flowLightFrame=requestAnimationFrame(drawFlowLight);
+},{passive:true});
+flowDialog.addEventListener("pointerleave",clearFlowLight);
+flowDialog.addEventListener("pointercancel",clearFlowLight);
+flowDialog.addEventListener("close",clearFlowLight);
+flowDialog.addEventListener("animationend",()=>{flowLightBounds=null});
+window.addEventListener("blur",clearFlowLight);
+window.addEventListener("resize",()=>{if(flowDialog.open)fitFlowDialog();clearFlowLight()},{passive:true});
+flowReduceMotion.addEventListener("change",clearFlowLight);
+
+fetch("catalog.json?v=0.2.72").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
