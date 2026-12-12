@@ -56,10 +56,13 @@ jobs:
           set -euo pipefail
           stale=90afabf76ca51f53353985933af7ec6e98320d40
           endpoint="repos/$GITHUB_REPOSITORY/pages/deployments/$stale"
-          status="$(gh api "$endpoint/status" --jq .status)"
+          if ! status="$(gh api "$endpoint" --jq .status)"; then
+            echo "Old deployment status is unavailable; trying the normal deployment"
+            exit 0
+          fi
           echo "Previous deployment status: $status"
           case "$status" in
-            built|success|deployment_success|deployment_failed|deployment_cancelled|deployment_canceled|failed|cancelled|canceled|errored) ;;
+            built|success|succeed|deployment_success|deployment_failed|deployment_cancelled|deployment_canceled|failed|cancelled|canceled|errored) ;;
             *)
               gh api -X POST "$endpoint/cancel"
               echo "Requested cancellation of the orphaned Pages deployment"
