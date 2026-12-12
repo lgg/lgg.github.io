@@ -1,3 +1,3 @@
-# LGG Projects v0.2.69
+# LGG Projects v0.2.70
 
-Use a centered, translucent Liquid Glass detail dialog on desktop for the Flow Launcher Plugins deck only. Preserve the underlying slide, compact the hero and installation panels into a two-column layout, show Windows content directly, render screenshot galleries as wrapping grids, and allow only vertical scrolling when needed. Support dismissal by close button, Escape and backdrop. Leave mobile and other deck layouts unchanged.
+Refine desktop Flow Launcher detail windows: enlarge the centered dialog to roughly 74% by 77% of the viewport, strengthen the transparent glass material and highlights, remove the View on GitHub action, place the copy-link action before Star on GitHub with the same copy glyph as commands, and use an unframed close icon. Preserve mobile and other sections.
