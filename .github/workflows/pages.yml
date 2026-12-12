@@ -48,26 +48,18 @@ jobs:
           done
           echo "Pages artifact did not become visible" >&2
           exit 1
-      - name: Recover orphaned Pages deployment from v0.2.68
+      # One-time recovery for the exact stale deployment identified by GitHub.
+      - name: Clear confirmed stale Pages deployment
+        if: contains(github.event.head_commit.message, '[recover-pages]')
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          stale=90afabf76ca51f53353985933af7ec6e98320d40
-          endpoint="repos/$GITHUB_REPOSITORY/pages/deployments/$stale"
-          if ! status="$(gh api "$endpoint" --jq .status)"; then
-            echo "Old deployment status is unavailable; trying the normal deployment"
-            exit 0
-          fi
-          echo "Previous deployment status: $status"
-          case "$status" in
-            built|success|succeed|deployment_success|deployment_failed|deployment_cancelled|deployment_canceled|failed|cancelled|canceled|errored) ;;
-            *)
-              gh api -X POST "$endpoint/cancel"
-              echo "Requested cancellation of the orphaned Pages deployment"
-              ;;
-          esac
+          endpoint="repos/$GITHUB_REPOSITORY/pages/deployments/90afabf76ca51f53353985933af7ec6e98320d40"
+          gh api "$endpoint" --jq .status
+          gh api -X POST "$endpoint/cancel" --silent
+          echo "Cancellation request accepted for the exact stale deployment"
       - uses: actions/deploy-pages@v4
         id: deployment
         with:
