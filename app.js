@@ -14,6 +14,7 @@ glassGlyphs.featured='<path class="volume" d="M5 10 16 4l11 6v13l-11 6-11-6Z"/><
 Object.assign(glassGlyphs,{"windows":"<path class=\"volume\" d=\"M3 5.5 14 4v11H3Zm13-1.8L29 2v13H16ZM3 17h11v11L3 26.5Zm13 0h13v13l-13-1.7Z\"/><path class=\"glint\" d=\"m5 7 7-1m6-.5 9-1\"/>","macos":"<path class=\"volume\" d=\"M16 9c-4.1-3.1-11.2-.3-11.2 7.3 0 6.3 4.7 12.5 8.3 12.5 1.4 0 2.2-1.2 4.2-1.2s3 1.2 4.5 1.2c3 0 6-4.8 7.1-8-4.7-2.1-5.5-7.5-1.9-10.4-3-3.4-7.1-3.6-11-1.4Z\"/><path class=\"volume\" d=\"M16.5 7.1c.1-3.9 3.2-6 7.1-6.1-.1 3.6-2.6 6.2-7.1 6.1Z\"/><path class=\"glint\" d=\"M8 16c0-3.4 1.8-5.4 4.5-5.5\"/>","linux":"<path class=\"volume\" d=\"M10 12c-1-8 2-10.5 6-10.5S23 5 22 12c0 3 6 6 6 12 0 4-5.7 5.5-12 5.5S4 28 4 24c0-6 6-9 6-12Z\"/><ellipse class=\"ink\" cx=\"16\" cy=\"21\" rx=\"6\" ry=\"7\"/><path class=\"volume\" d=\"m12 13 4-2 4 2-4 3Z\"/><circle cx=\"13.7\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"18.3\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\"/><path class=\"volume\" d=\"m9 24-5 2 1 4h9l1-3m8-3 5 2-1 4h-9l-1-3\"/>","android":"<path class=\"volume\" d=\"M4 13a12 12 0 0 1 24 0v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z\"/><path class=\"pipe\" d=\"m9 6-3-4m17 4 3-4M10 25v4m12-4v4\"/><circle cx=\"11\" cy=\"12\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"21\" cy=\"12\" r=\"1.5\" fill=\"currentColor\"/><path class=\"glint\" d=\"M7 17h18\"/>","ios":"<rect class=\"volume\" x=\"7\" y=\"2\" width=\"18\" height=\"28\" rx=\"5\"/><path class=\"ink\" d=\"M13 5.5h6M13 26.5h6\"/><path class=\"volume\" d=\"M16 10c1 3.5 3.5 5.5 7 6.5-3.5 1-6 3.5-7 7-1-3.5-3.5-6-7-7 3.5-1 6-3 7-6.5Z\"/>","chrome":"<circle class=\"volume\" cx=\"16\" cy=\"16\" r=\"13\"/><circle class=\"volume\" cx=\"16\" cy=\"16\" r=\"6\"/><path class=\"pipe\" d=\"M16 10h11M10.8 19 5.3 9.5m15.9 9.6-5.5 9.6\"/><path class=\"glint\" d=\"M7 9a11 11 0 0 1 10-4\"/>","web":"<circle class=\"volume\" cx=\"16\" cy=\"16\" r=\"12.5\"/><ellipse class=\"ink\" cx=\"16\" cy=\"16\" rx=\"6\" ry=\"12.3\"/><path class=\"ink\" d=\"M3.5 16h25M6.5 9.5h19m-19 13h19\"/><path class=\"glint\" d=\"M8 8a11 11 0 0 1 8-3\"/>"});
 glassGlyphs.ios='<rect class="volume" x="6" y="1.5" width="20" height="29" rx="5"/><path class="ink" d="M13 5h6M13 27h6"/><path fill="currentColor" opacity=".92" d="M16 12c-2.7-2-6-.2-6 3.2 0 3.2 2.2 6.8 4 6.8.8 0 1.3-.6 2.3-.6s1.5.6 2.3.6c1.6 0 3.4-2.6 3.8-4.1-2.7-1.1-3.1-3.9-1-5.3-1.5-1.6-3.6-1.9-5.4-.6Zm.4-1.1c.1-2 1.5-3.3 3.5-3.4-.1 1.9-1.4 3.3-3.5 3.4Z"/><path class="glint" d="M9 8v3"/>';
 glassGlyphs.awesome='<path class="pipe" d="M2 12h3m22 0h3M13 13c1.2-1.6 4.8-1.6 6 0"/><path class="volume" d="M4 10h10v5c0 3-2.1 5-5 5s-5-2-5-5Zm14 0h10v5c0 3-2.1 5-5 5s-5-2-5-5Z"/><path class="glint" d="m6 12 4 5m10-5 4 5"/><path class="ink" d="m25 2 1.2 3.1L29 6l-2.8 1.2L25 10l-1.2-2.8L21 6l2.8-.9Z"/>';
+glassGlyphs.install='<rect class="volume" x="3.5" y="3.5" width="25" height="25" rx="6"/><path class="ink" d="M16 7v12m-5-5 5 5 5-5M9 22v2h14v-2"/><path class="glint" d="M7.5 7h4"/>';
 let iconSerial=0;
 function icon(name){const el=document.createElementNS("http://www.w3.org/2000/svg","svg");const key="glass-icon-"+(++iconSerial);for(const [k,v] of Object.entries({viewBox:"0 0 32 32",class:"glass-glyph","aria-hidden":"true",focusable:"false"}))el.setAttribute(k,v);el.dataset.glyph=name;el.innerHTML='<defs><linearGradient id="'+key+'-fill" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f0f2f6" stop-opacity=".34"/><stop offset=".45" stop-color="#a4a9b5" stop-opacity=".13"/><stop offset="1" stop-color="#5a606e" stop-opacity=".19"/></linearGradient><linearGradient id="'+key+'-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f9ff" stop-opacity=".91"/><stop offset=".53" stop-color="#b5bbc8" stop-opacity=".66"/><stop offset="1" stop-color="#737b8b" stop-opacity=".72"/></linearGradient></defs>'+ (glassGlyphs[name]||glassGlyphs.external);for(const part of el.querySelectorAll(".volume")){part.setAttribute("fill","url(#"+key+"-fill)");part.setAttribute("stroke","url(#"+key+"-edge)");part.setAttribute("stroke-width","1.1")}for(const part of el.querySelectorAll(".pipe")){part.setAttribute("fill","none");part.setAttribute("stroke","url(#"+key+"-edge)");part.setAttribute("stroke-width","2.1");part.setAttribute("stroke-linecap","round");part.setAttribute("stroke-linejoin","round")}if(["featured","dev","efficiency","apps","collections","articles","flow","forks"].includes(name)){const fill=el.querySelector("#"+key+"-fill");const stops=fill.querySelectorAll("stop");stops[0].setAttribute("stop-opacity",".48");stops[1].setAttribute("stop-opacity",".13");stops[2].setAttribute("stop-opacity",".26");el.classList.add("category-glyph")}if(name==="github"){const mark=el.querySelector(".volume");mark.setAttribute("fill","currentColor");mark.setAttribute("fill-opacity",".92");mark.setAttribute("stroke","none");el.querySelector(".glint")?.remove()}return el}
 const groups={"Android Dev":"Android Dev","Efficiency":"Эффективность","Voice":"Голос","Media":"Медиа","iOS Sideloading":"Сайдлоудинг iOS","Efficiency Tools":"Инструменты эффективности","Community & Preservation":"Сообщество и сохранение","Curated Collections":"Коллекции","Apps & Widgets":"Приложения и виджеты","Developer Tools":"Инструменты разработчика","Flow Launcher Plugins":"Плагины Flow Launcher","Gists & Articles":"Статьи и Gists","Forks & Recommendations":"Форки и рекомендации","Desktop Applications":"Десктопные приложения","Mobile Applications":"Мобильные приложения","Browser Extensions":"Расширения браузера","Web Applications & Games":"Веб-приложения и игры","My Modified Forks":"Мои форки","Recommended Projects":"Рекомендации"};
@@ -71,6 +72,7 @@ function flowCopyButton(value,label,cls){
  const b=button("",null,cls+" flow-copy-control"),id=String(++flowCopySerial);
  const art=node("span","flow-copy-art");art.setAttribute("aria-hidden","true");
  const original=icon("copy");original.classList.add("flow-copy-original");
+ if(recommendationDesktopDetail())recommendationIconGlow(original);
  const state=document.createElementNS("http://www.w3.org/2000/svg","svg");
  state.setAttribute("viewBox","0 0 32 32");state.setAttribute("class","flow-copy-state");
  state.innerHTML='<circle class="flow-copy-track" cx="16" cy="16" r="10.5"/><circle class="flow-copy-spinner" cx="16" cy="16" r="10.5" pathLength="100"/><path class="flow-copy-check" pathLength="100" d="M8.5 16.3l5.1 5.2 10.1-11"/><path class="flow-copy-cross" pathLength="100" d="m10 10 12 12m0-12L10 22"/>';
@@ -111,12 +113,30 @@ function flowCopyButton(value,label,cls){
  };
  return b;
 }
+function recommendationIconGlow(svg){
+ if(!svg||svg.querySelector(".recommendation-icon-glow")||svg.querySelector(".flow-star-lit"))return;
+ const glow=document.createElementNS("http://www.w3.org/2000/svg","g");
+ glow.setAttribute("class","recommendation-icon-glow");glow.setAttribute("aria-hidden","true");
+ for(const shape of [...svg.children]){
+  if(!["path","rect","circle","ellipse","polygon","polyline","line"].includes(shape.localName))continue;
+  const lit=shape.cloneNode(false),volume=shape.classList.contains("volume");
+  const filled=volume||(!shape.hasAttribute("stroke")&&shape.getAttribute("fill")&&shape.getAttribute("fill")!=="none");
+  lit.removeAttribute("class");lit.removeAttribute("fill-opacity");lit.removeAttribute("stroke-opacity");lit.removeAttribute("opacity");
+  lit.setAttribute("fill",filled?"currentColor":"none");
+  lit.setAttribute("fill-opacity",filled&&svg.dataset.glyph==="web"?".24":"1");
+  lit.setAttribute("stroke",shape.getAttribute("stroke")==="none"?"none":"currentColor");
+  lit.setAttribute("stroke-width",volume?"1.2":"1.9");
+  lit.setAttribute("stroke-linecap","round");lit.setAttribute("stroke-linejoin","round");glow.append(lit);
+ }
+ svg.append(glow);
+}
 function flowStarLink(p){
  const a=starLink(p);a.classList.add("flow-star-action");
  const svg=a.querySelector("svg"),path=svg?.querySelector(".volume");
  if(svg&&path&&svg.dataset.glyph==="star"){
   const lit=path.cloneNode(false);lit.removeAttribute("class");lit.removeAttribute("fill");lit.removeAttribute("stroke");lit.classList.add("flow-star-lit");svg.append(lit);
  }
+ if(recommendationDesktopDetail())recommendationIconGlow(svg);
  return flowGlassAction(a);
 }
 function flowGlassAction(a){
@@ -466,6 +486,7 @@ function flowUpdainiumAction(label,url,glyph){
    badge.append(image);
   }
   badge.append(symbol);
+  if(recommendationDesktopDetail())recommendationIconGlow(symbol);
  }
  return a;
 }
@@ -517,6 +538,8 @@ function recommendationLink(label,url,glyph="external"){
  const a=flowDownloadAction(label,url,glyph);
  if(glyph==="web")a.classList.add("flow-website-action");
  if(glyph==="download")a.classList.add("recommendation-download");
+ if(glyph==="install")a.classList.add("recommendation-install");
+ recommendationIconGlow(a.querySelector("svg"));
  return a;
 }
 function recommendationAsset(p,a,os){
@@ -542,7 +565,7 @@ function recommendationManager(p,base,os,ru){
  if(os==="Android"&&p.slug!=="obtainium"){
   const box=recommendationPanel("Obtainium",ru?"Добавьте приложение в установленный Obtainium или скопируйте адрес источника.":"Add this app to your installed Obtainium or copy its source URL.");
   box.append(copyline(base));
-  recommendationActions(box,[recommendationLink(ru?"Открыть в Obtainium":"Open in Obtainium","obtainium://add?url="+encodeURIComponent(base),"external"),recommendationLink(ru?"Получить Obtainium":"Get Obtainium","https://obtainium.imranr.dev/","download")]);return box;
+  recommendationActions(box,[recommendationLink(ru?"Установить через Obtainium":"Install in Obtainium","obtainium://add?url="+encodeURIComponent(base),"install"),recommendationLink(ru?"Получить Obtainium":"Get Obtainium","https://obtainium.imranr.dev/","download")]);return box;
  }
  if(recommendationDesktopOS.has(os)&&p.slug!=="updainium"&&p.slug!=="altkeeper"){
   const box=recommendationPanel(t("manager"),t("managerText"));box.append(copyline(base));
@@ -564,7 +587,7 @@ function renderRecommendation(p,root,request){
   const nav=node("div","recommendation-platforms");nav.setAttribute("role","group");nav.setAttribute("aria-label",ru?"Платформы":"Platforms");
   for(const name of platforms){
    const b=button("",()=>{if(platform===name)return;detail(p,name);$("detail-body").scrollTop=0;root.querySelector('[data-platform="'+name+'"]')?.focus({preventScroll:true})},"secondary recommendation-platform");
-   b.dataset.platform=name;b.setAttribute("aria-pressed",String(name===os));b.append(platformIcon(name),node("span","",name));nav.append(b);
+   b.dataset.platform=name;b.setAttribute("aria-pressed",String(name===os));const mark=platformIcon(name);recommendationIconGlow(mark);b.append(mark,node("span","",name));nav.append(b);
   }
   root.append(nav);
  }
@@ -606,7 +629,7 @@ function renderRecommendation(p,root,request){
    row.append(...recommendationDownloadLinks(p,assets,os,ru));
    if(os==="iOS"&&manager&&assets.length===1){
     const encoded=encodeURIComponent(assets[0].browser_download_url);
-    recommendationActions(manager,[recommendationLink(ru?"Установить через AltStore":"Install via AltStore","altstore://install?url="+encoded,"external"),...(p.slug==="sidestore"?[]:[recommendationLink(ru?"Установить через SideStore":"Install via SideStore","sidestore://install?url="+encoded,"external")])]);
+    recommendationActions(manager,[recommendationLink(ru?"Установить через AltStore":"Install via AltStore","altstore://install?url="+encoded,"install"),...(p.slug==="sidestore"?[]:[recommendationLink(ru?"Установить через SideStore":"Install via SideStore","sidestore://install?url="+encoded,"install")])]);
    }
   });
  }
