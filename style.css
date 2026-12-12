@@ -1100,7 +1100,7 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  #detail[data-deck="flow-plugins"] .detail-body::-webkit-scrollbar{display:block;width:6px}
  #detail[data-deck="flow-plugins"] .detail-body::-webkit-scrollbar-thumb{background:#b9c9e340;border-radius:8px}
  #detail[data-deck="flow-plugins"]::backdrop{background:rgba(8,11,18,.14)}
- #detail[data-deck="flow-plugins"][open]{animation:flow-glass-open .24s cubic-bezier(.2,.8,.2,1)}
+ #detail[data-deck="flow-plugins"][open]{animation:none}
  #detail[data-deck="flow-plugins"] .detail-top{position:sticky;top:0;height:0;padding:0 12px;display:flex;justify-content:flex-end;z-index:5}
  #detail[data-deck="flow-plugins"] .detail-top .icon-btn{position:relative;margin-top:16px;width:40px;height:40px;flex:none;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;color:var(--fg);opacity:.75}
  #detail[data-deck="flow-plugins"] .detail-top .icon-btn:hover{opacity:1}
@@ -1134,8 +1134,7 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  :root[data-theme=light] #detail[data-deck="flow-plugins"]::backdrop{background:#21304714}
  :root[data-theme=light] #detail[data-deck="flow-plugins"] .copyline{background:#ffffff80}
 }
-@keyframes flow-glass-open{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(min-width:701px) and (prefers-reduced-motion:reduce){#detail[data-deck="flow-plugins"][open]{animation:none}}
+
 
 @media(min-width:701px){
  #detail[data-deck="flow-plugins"] .flow-glass-layer{display:block;position:absolute;inset:0;overflow:hidden;contain:strict;pointer-events:none;border-radius:inherit;z-index:0}
@@ -1243,4 +1242,25 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 @media(min-width:701px) and (prefers-reduced-transparency:reduce){
  #detail[data-deck="flow-plugins"] .flow-window-material{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
  #detail[data-deck="flow-plugins"] .flow-install-panel::before,#detail[data-deck="flow-plugins"] .flow-install-panel.flow-refractive::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+}
+
+/* Keep both backdrop sampling planes at their final geometry from the first paint.
+   Entrance motion is confined to foreground content, not the optical surfaces.
+   The neutral pending lens matches the final center until the cached bevel is ready. */
+@media(min-width:701px){
+ #detail[data-deck="flow-plugins"][open] .detail-hero,
+ #detail[data-deck="flow-plugins"][open] .flow-install-panel>h2,
+ #detail[data-deck="flow-plugins"][open] .flow-install-panel>p,
+ #detail[data-deck="flow-plugins"][open] .flow-install-panel>.flow-install-command,
+ #detail[data-deck="flow-plugins"][open] .flow-install-panel>.copyline,
+ #detail[data-deck="flow-plugins"][open] .flow-install-panel>.flow-manual-actions{animation:flow-content-enter .18s cubic-bezier(.2,.8,.2,1) both}
+ #detail[data-deck="flow-plugins"] .flow-install-panel.flow-optics-pending::before{backdrop-filter:saturate(125%);-webkit-backdrop-filter:saturate(125%)}
+}
+@keyframes flow-content-enter{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(min-width:701px) and (prefers-reduced-motion:reduce){
+ #detail[data-deck="flow-plugins"][open] .detail-hero,
+ #detail[data-deck="flow-plugins"][open] .flow-install-panel>*{animation:none}
+}
+@media(min-width:701px) and (prefers-reduced-transparency:reduce){
+ #detail[data-deck="flow-plugins"] .flow-install-panel.flow-optics-pending::before{backdrop-filter:none;-webkit-backdrop-filter:none}
 }

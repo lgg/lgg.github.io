@@ -1,3 +1,3 @@
-# LGG Projects v0.2.75
+# LGG Projects v0.2.76
 
-Introduce an independent rounded-rectangle optical layer for desktop Flow Launcher installation panels. Generate SVG displacement maps from bevel geometry only when panel sizes change, refract the already-treated window background in Chromium, preserve crisp foreground content, and provide subtle rim highlights and a blur fallback. Keep moving cursor highlights above the static optics so they do not drive filter regeneration. Other dialogs and mobile retain existing layouts.
+Optimize desktop Flow Launcher dialog opening without changing its final glass optics. Keep optical surfaces stationary and animate only foreground content. Defer displacement filter attachment until the entrance completes; reuse a bounded geometry-keyed cache across openings, coalesce resize updates, and generate pixel-identical maps with scanline and flat-edge reuse. Honor reduced motion/transparency and preserve other decks and mobile.
