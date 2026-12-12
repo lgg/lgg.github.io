@@ -1,3 +1,3 @@
-# LGG Projects v0.2.70
+# LGG Projects v0.2.71
 
-Refine desktop Flow Launcher detail windows: enlarge the centered dialog to roughly 74% by 77% of the viewport, strengthen the transparent glass material and highlights, remove the View on GitHub action, place the copy-link action before Star on GitHub with the same copy glyph as commands, and use an unframed close icon. Preserve mobile and other sections.
+Refine desktop Flow Launcher plugin dialogs with subtle transparent borders, cursor-reactive glass highlights and inline header actions. Present three stacked installation methods with copyable pm install and ghpm commands, special ghpm self instructions for GitHub Plugin Manager, and direct ZIP download plus Releases links. Verify stable release asset names and resolve versioned ZIP filenames dynamically with verified fallbacks. Keep the standalone Flow Launcher application and other decks on their existing content paths; leave mobile unchanged.
