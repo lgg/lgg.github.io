@@ -60,17 +60,14 @@ const featuredPlannedPlatforms=new Set(["desk-impulse","opensill","tunnel-deck"]
 function platformList(p,featured=false){const planned=featured&&featuredPlannedPlatforms.has(p.slug)?["macOS","Linux"]:[];const names=p.type==="extension"?["Chrome extension"]:[...new Set([...(p.os||[]),...planned])];if(p.group==="Flow Launcher Plugins")names.length=0;if(p.slug==="liquid-glass-music-player"&&!names.length)names.push("Web");const list=node("span","tile-platforms platform-icons");list.setAttribute("role","group");list.setAttribute("aria-label",names.join(", "));for(const name of names){const part=node("span","platform-mark");const future=planned.includes(name)&&!p.os?.includes(name);part.title=name+(future?(lang==="ru"?" — планируется":" — planned"):"");part.setAttribute("role","img");part.setAttribute("aria-label",part.title);if(future)part.classList.add("platform-planned");part.append(platformIcon(name));list.append(part)}return list}
 function shortDesc(p){return lang==="ru"?p.shortDescriptionRu||desc(p):p.shortDescription||desc(p)}
 function projectCard(p,featured=false,hidePlatforms=false){const card=node("article","tile glass");card.dataset.project=p.slug;const b=button("",()=>openProject(p,b),"tile-open");b.setAttribute("aria-label",p.name+" — "+desc(p));const visual=node("div","tile-visual");visual.append(logo(p));const text=node("div","tile-text");text.append(node("strong","",p.name),node("p","",shortDesc(p)));const platforms=platformList(p,featured);if(!hidePlatforms&&platforms.childElementCount){visual.append(platforms);card.classList.add("has-platforms")}b.append(visual,text);card.append(b,starLink(p,true));return card}
-// Temporary visual review screen; set false to restore normal landing order.
-const animationDebugEnabled=true;
-if(!animationDebugEnabled)$("animation-debug")?.remove();
-const slideIds=()=>[...(animationDebugEnabled?["animation-debug"]:[]),"home",...decks.map(d=>d.id)];
+const slideIds=()=>["home",...decks.map(d=>d.id)];
 const desktopDeck=()=>matchMedia("(min-width: 701px) and (min-height: 651px)").matches;
 let animationTarget=null,scrollFrame=0,wheelSum=0,lastWheel=0,lastWheelMagnitude=0,wheelDirection=0,wheelConsumed=false;
 function stopScroll(){if(scrollFrame)cancelAnimationFrame(scrollFrame);scrollFrame=0;animationTarget=null}
 function goTo(index,smooth=true){const ids=slideIds(),i=Math.max(0,Math.min(index,ids.length-1)),target=$(ids[i]);if(!target)return;hideSearch();stopScroll();updateSlide(i);const animate=smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches;if(!desktopDeck()||!animate){target.scrollIntoView({block:"start",behavior:animate?"smooth":"instant"});return}const from=scrollY,to=from+target.getBoundingClientRect().top,distance=to-from;if(Math.abs(distance)<1)return;const duration=Math.min(860,Math.max(480,Math.abs(distance)/innerHeight*620));const start=performance.now();animationTarget=i;function tick(now){const p=Math.max(0,Math.min(1,(now-start)/duration)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;window.scrollTo({top:from+distance*e,behavior:"instant"});if(p<1)scrollFrame=requestAnimationFrame(tick);else{window.scrollTo({top:to,behavior:"instant"});scrollFrame=0;animationTarget=null;updateSlide(i)}}scrollFrame=requestAnimationFrame(tick)}
 function updateSlide(i){slideIndex=i;$("slide-position").textContent=String(i+1).padStart(2,"0")+" / "+String(slideIds().length).padStart(2,"0");$("prev-slide").disabled=i===0;$("next-slide").disabled=i===slideIds().length-1;document.querySelectorAll("#slide-rail button").forEach((b,n)=>b.setAttribute("aria-current",String(n===i)))}
 $("home-button").onclick=()=>goTo(slideIds().indexOf("home"));$("explore").onclick=()=>goTo(slideIds().indexOf(decks[0].id));$("prev-slide").onclick=()=>goTo(slideIndex-1);$("next-slide").onclick=()=>goTo(slideIndex+1);
-function setupRail(){const rail=$("slide-rail");rail.replaceChildren();for(const [i,id] of slideIds().entries()){const d=decks.find(d=>d.id===id);const name=id==="animation-debug"?(lang==="ru"?"Отладка анимаций":"Animation debug"):d?deckTitle(d):t("home");const b=iconButton(id==="animation-debug"?"system":d?d.icon:"home",name,()=>goTo(i),"rail-btn");b.dataset.label=name;rail.append(b)}updateSlide(slideIndex);slideObserver?.disconnect();slideObserver=new IntersectionObserver(entries=>{if(animationTarget!==null)return;for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>=.55){const index=slideIds().indexOf(entry.target.id);if(index>=0)updateSlide(index)}}},{threshold:[.55,.8]});for(const id of slideIds())if($(id))slideObserver.observe($(id))}
+function setupRail(){const rail=$("slide-rail");rail.replaceChildren();for(const [i,id] of slideIds().entries()){const d=decks.find(d=>d.id===id);const name=d?deckTitle(d):t("home");const b=iconButton(d?d.icon:"home",name,()=>goTo(i),"rail-btn");b.dataset.label=name;rail.append(b)}updateSlide(slideIndex);slideObserver?.disconnect();slideObserver=new IntersectionObserver(entries=>{if(animationTarget!==null)return;for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>=.55){const index=slideIds().indexOf(entry.target.id);if(index>=0)updateSlide(index)}}},{threshold:[.55,.8]});for(const id of slideIds())if($(id))slideObserver.observe($(id))}
 // A wheel burst is one gesture. A fresh acceleration or direction reversal
 // may retarget an ongoing transition; decaying trackpad inertia cannot skip slides.
 window.addEventListener("wheel",e=>{if(!desktopDeck()||$("detail").open||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest?.(".search-results,.screens,dialog,.language-menu"))return;if(!e.deltaY||!e.cancelable)return;const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1),dir=Math.sign(dy),mag=Math.abs(dy),now=performance.now(),gap=now-lastWheel;
@@ -171,7 +168,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.62").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.63").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
@@ -251,7 +248,20 @@ function initIdeaCycle(){
  const hero=$("home"),metric=$("project-count"),metricLabel=$("metric-label"),metricWrap=metric?.closest(".project-total"),metricCanvas=$("metric-particles"),metricWindow=metric?.parentElement;
  let lastMetric="",metricCatalog=null,metricStats=null,metricCtx=null,mask=null,maskCtx=null,metricGeometry="",metricPoints=new Map(),metricScale=1,metricW=0,metricH=0;
  try{metricCtx=metricCanvas?.getContext("2d");mask=document.createElement("canvas");maskCtx=mask.getContext("2d",{willReadFrequently:true})}catch{}
- function stats(){if(metricCatalog===catalog&&metricStats)return metricStats;metricCatalog=catalog;const own=catalog.filter(p=>["Apps & Widgets","Developer Tools","Efficiency Tools"].includes(p.group));const mobile=own.filter(p=>p.os?.some(os=>os==="Android"||os==="iOS")).length;const dev=featuredGroups[0].slugs.filter(slug=>slug==="tunnel-deck"||catalog.some(p=>p.slug===slug)).length;const apps=new Set(appsFilters.flatMap(filter=>appsWidgetEntries(filter).map(p=>p.slug))).size,flow=catalog.filter(p=>p.group==="Flow Launcher Plugins").length;const ownRepos=catalog.filter(p=>p.slug!=="chronotif"&&/^lgg\//i.test(p.repo||"")&&/^https:\/\/github\.com\/lgg\//i.test(p.url||"")).map(p=>p.repo.toLowerCase());if(featuredGroups.some(g=>g.slugs.includes("tunnel-deck")))ownRepos.push("lgg/mcp-tunnel-deck");const total=new Set(ownRepos).size;return metricStats=[[total,"projects"],[apps,"apps & widgets"],[dev,"dev tools"],[mobile,"mobile apps"],[flow,"Flow Launcher plugins"],[catalog.filter(p=>decks.find(d=>d.id==="community-collections").groups.includes(p.group)).length,"Community"]]}
+ function stats(){
+  if(metricCatalog===catalog&&metricStats)return metricStats;
+  metricCatalog=catalog;
+  const owned=catalog.filter(p=>p.slug!=="chronotif"&&/^lgg\//i.test(p.repo||"")&&/^https:\/\/github\.com\/lgg\//i.test(p.url||""));
+  const repos=new Set(owned.map(p=>p.repo.toLowerCase()));
+  if(featuredGroups.some(g=>g.slugs.includes("tunnel-deck")))repos.add("lgg/mcp-tunnel-deck");
+  const communityGroups=decks.find(d=>d.id==="community-collections").groups;
+  const community=new Set(owned.filter(p=>communityGroups.includes(p.group)).map(p=>p.repo.toLowerCase())).size;
+  const flow=new Set(owned.filter(p=>p.group==="Flow Launcher Plugins").map(p=>p.repo.toLowerCase())).size;
+  const total=repos.size,apps=total-community-flow;
+  // Owner-approved counts include projects not yet represented by their own catalog cards.
+  const dev=5,mobile=3;
+  return metricStats=[[total,"projects"],[apps,"apps & widgets"],[dev,"dev tools"],[mobile,"mobile apps"],[flow,"Flow Launcher plugins"],[community,"Community"]]
+ }
  function updateMetric(index){if(!metric||!metricLabel||!catalog.length)return;const [number,label]=stats()[index];const key=index+":"+number;if(key===lastMetric)return;lastMetric=key;metric.textContent=String(number);metricLabel.textContent=label;metricWrap.dataset.metric=String(index);metricWrap.setAttribute("aria-label",number+" "+label)}
  const metricN=1050,metricNoise=Array.from({length:metricN},(_,i)=>{const a=Math.sin((i+1)*127.1)*43758.5453,b=Math.sin((i+1)*311.7)*19341.787;return [a-Math.floor(a),b-Math.floor(b)]});
  function prepareMetric(){if(!metricCtx||!maskCtx||!metricWindow)return false;const b=metricWindow.getBoundingClientRect(),r=metric.getBoundingClientRect(),style=getComputedStyle(metric);if(b.width<2||b.height<2)return false;const font=style.fontWeight+" "+style.fontSize+" "+style.fontFamily,spacing=parseFloat(style.letterSpacing)||0,ratio=Math.min(devicePixelRatio||1,1.75);const key=[Math.round(b.width),Math.round(b.height),font,spacing,ratio,Math.round(r.top-b.top)].join("|");if(metricGeometry===key)return true;metricGeometry=key;metricPoints.clear();metricW=b.width;metricH=b.height;metricScale=ratio;metricCanvas.width=Math.round(b.width*ratio);metricCanvas.height=Math.round(b.height*ratio);mask.width=Math.ceil(b.width);mask.height=Math.ceil(b.height);return true}
@@ -309,95 +319,6 @@ function initIdeaCycle(){
  if(dialog)new MutationObserver(()=>{dialogOpen=dialog.open;refresh()}).observe(dialog,{attributes:true,attributeFilter:["open"]});
  document.addEventListener("catalog-ready",refreshMetric);
  document.addEventListener("visibilitychange",refresh);desktop.addEventListener("change",refresh);reduced.addEventListener("change",refresh);
- function initAnimationDebug(){
-  const section=$("animation-debug");if(!section)return;
-  const grid=$("animation-debug-grid"),pause=$("animation-debug-pause"),restart=$("animation-debug-restart");
-  const cards=scenes.map((source,index)=>{
-   const card=node("article","animation-debug-card glass");
-   card.dataset.animationIndex=String(index+1);
-   const meta=node("div","animation-debug-meta"),number=node("strong","animation-debug-number","—"),label=node("span","animation-debug-label");
-   const numberWrap=node("span","animation-debug-number-wrap"),numberCanvas=node("canvas","animation-debug-number-particles");
-   numberCanvas.setAttribute("aria-hidden","true");numberWrap.append(number,numberCanvas);
-   meta.append(node("span","animation-debug-index",String(index+1).padStart(2,"0")),numberWrap,label);
-   const svg=art.cloneNode(false);svg.removeAttribute("id");svg.setAttribute("class","animation-debug-art");svg.setAttribute("aria-hidden","true");
-   const defs=art.querySelector("defs").cloneNode(true),scene=source.cloneNode(true);
-   const ids=new Map([...defs.querySelectorAll("[id]")].map(el=>[el.id,"debug-"+index+"-"+el.id]));
-   for(const el of defs.querySelectorAll("[id]"))el.id=ids.get(el.id);
-   for(const el of [scene,...scene.querySelectorAll("*"),...defs.querySelectorAll("*")])for(const attr of [...el.attributes]){
-    const value=attr.value.replace(/url\(#([^)]*)\)/g,(match,id)=>ids.has(id)?"url(#"+ids.get(id)+")":match);
-    if(value!==attr.value)el.setAttribute(attr.name,value);
-   }
-   const artWrap=node("div","animation-debug-art-wrap"),artCanvas=node("canvas","animation-debug-particles");
-   artCanvas.width=640;artCanvas.height=360;artCanvas.setAttribute("aria-hidden","true");
-   svg.append(defs,scene);artWrap.append(svg,artCanvas);card.append(meta,artWrap);grid.append(card);
-   const parts=Object.fromEntries([...scene.querySelectorAll("[data-flow]")].map(el=>[el.dataset.flow,el]));
-   return {scene,number,label,parts,artCanvas,artCtx:artCanvas.getContext("2d"),numberWrap,numberCanvas,numberCtx:numberCanvas.getContext("2d"),numberKey:"",numberPoints:null,lines:[...scene.querySelectorAll(".terminal-code [data-code]")],cursor:scene.querySelector(".terminal-cursor")};
-  });
-  const labels=["Projects","Apps & Widgets","Dev Tools","Mobile Apps","Flow Launcher Plugins","Community"];
-  function syncLabels(){const values=catalog.length?stats():null;cards.forEach((card,i)=>{card.label.textContent=labels[i];card.number.textContent=values?String(values[i][0]):"—"})}
-  let clock=0,previous=0,frameId=0,lastPaint=0,visible=false,paused=reduced.matches;
-  const debugMask=document.createElement("canvas"),debugMaskCtx=debugMask.getContext("2d",{willReadFrequently:true});
-  function debugNumberPoints(card){
-   if(!card.numberCtx||!debugMaskCtx)return null;
-   const box=card.numberWrap.getBoundingClientRect(),r=card.number.getBoundingClientRect(),style=getComputedStyle(card.number);
-   if(box.width<2||box.height<2)return null;
-   const font=style.fontWeight+" "+style.fontSize+" "+style.fontFamily,ratio=Math.min(devicePixelRatio||1,1.75);
-   const key=[card.number.textContent,font,style.letterSpacing,box.width,box.height,r.top-box.top,ratio].join("|");
-   if(key===card.numberKey)return card.numberPoints;
-   card.numberKey=key;card.numberPoints=null;card.numberWidth=box.width;card.numberHeight=box.height;card.numberRatio=ratio;
-   card.numberCanvas.width=Math.ceil(box.width*ratio);card.numberCanvas.height=Math.ceil(box.height*ratio);
-   debugMask.width=Math.ceil(box.width);debugMask.height=Math.ceil(box.height);
-   debugMaskCtx.font=font;debugMaskCtx.letterSpacing=style.letterSpacing;debugMaskCtx.textBaseline="alphabetic";debugMaskCtx.textAlign="center";debugMaskCtx.fillStyle="#fff";
-   const value=card.number.textContent,m=debugMaskCtx.measureText(value),ascent=m.fontBoundingBoxAscent||parseFloat(style.fontSize)*.8,descent=m.fontBoundingBoxDescent||parseFloat(style.fontSize)*.2;
-   const baseline=r.top-box.top+(parseFloat(style.lineHeight)-ascent-descent)/2+ascent;
-   debugMaskCtx.fillText(value,box.width/2,baseline);
-   const data=debugMaskCtx.getImageData(0,0,debugMask.width,debugMask.height).data,raw=[];
-   for(let y=1;y<debugMask.height;y+=2)for(let x=1;x<debugMask.width;x+=2)if(data[(y*debugMask.width+x)*4+3]>120)raw.push([x,y]);
-   if(!raw.length)return null;
-   raw.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
-   return card.numberPoints=Array.from({length:metricN},(_,i)=>raw[Math.min(raw.length-1,Math.floor((i+.5)*raw.length/metricN))]);
-  }
-  function clearDebugCanvas(context,canvas){
-   if(!context)return;context.setTransform(1,0,0,1,0,0);context.clearRect(0,0,canvas.width,canvas.height);
-  }
-  function paintDebug(ms){
-   const local=ms%chapter,morph=local>=hold,p=morph?(local-hold)/transition:0;
-   light=document.documentElement.dataset.theme==="light";
-   section.dataset.phase=morph?"morph":"hold";
-   cards.forEach((card,i)=>{
-    clearDebugCanvas(card.artCtx,card.artCanvas);clearDebugCanvas(card.numberCtx,card.numberCanvas);
-    card.number.style.opacity="1";card.label.style.opacity="1";card.label.style.transform="";
-    if(i===1)paintTerminal(card.lines,card.cursor,Math.min(local,hold),!morph);
-    if(i===4)paintLauncher(Math.min(local,hold),card.parts);
-    paintDetailMotion(card.scene,Math.min(local,hold));
-    if(!morph){stage(card.scene,1,Math.sin(ms*.0016)*1.7,1);paintHoldMotion(card.scene,ms);return}
-    const oldAlpha=1-smooth(clamp(p/.30)),newAlpha=smooth(clamp((p-.70)/.30));
-    stage(card.scene,Math.max(oldAlpha,newAlpha),p<.5?-p*3:3*(1-p),p<.5?1-.06*p:.94+.06*p);
-    if(card.artCtx){card.artCtx.setTransform(2,0,0,2,0,0);drawArtParticles(card.artCtx,targets[i],targets[i],p)}
-    const points=debugNumberPoints(card);
-    if(points){
-     card.number.style.opacity=String(p<.5?1-smooth(clamp(p/.24)):smooth(clamp((p-.76)/.24)));
-     card.label.style.opacity=String(p<.5?1-smooth(clamp(p/.40)):smooth(clamp((p-.52)/.48)));
-     card.label.style.transform="translateY("+(p<.5?-5*smooth(p*2):5*(1-smooth((p-.5)*2)))+"px)";
-     drawMetricParticles(card.numberCtx,points,points,p,card.numberRatio,card.numberWidth,card.numberHeight);
-    }
-   });
-  }
-  function stopDebug(){if(frameId)cancelAnimationFrame(frameId);frameId=0;previous=0}
-  function activeDebug(){return visible&&!document.hidden&&!dialog.open&&!paused}
-  function tick(now){frameId=0;if(!activeDebug())return;if(previous)clock+=Math.max(0,now-previous);previous=now;if(now-lastPaint>=1000/30){paintDebug(clock);lastPaint=now}frameId=requestAnimationFrame(tick)}
-  function refreshDebug(){stopDebug();if(activeDebug())frameId=requestAnimationFrame(tick)}
-  function syncControls(){pause.textContent=paused?(lang==="ru"?"Продолжить":"Play"):(lang==="ru"?"Пауза":"Pause");pause.setAttribute("aria-pressed",String(paused));restart.textContent=lang==="ru"?"Сначала":"Restart";$("animation-debug-title").textContent=lang==="ru"?"Отладка анимаций":"Animation debug";$("animation-debug-hint").textContent=lang==="ru"?"Все шесть сцен · 2,7 с показ + 1,25 с частицы":"All six scenes · 2.7 s hold + 1.25 s particles"}
-  pause.onclick=()=>{paused=!paused;syncControls();refreshDebug()};
-  restart.onclick=()=>{clock=0;previous=0;paintDebug(0);refreshDebug()};
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;refreshDebug()},{threshold:.08}).observe(section);
-  document.addEventListener("visibilitychange",refreshDebug);document.addEventListener("catalog-ready",()=>{syncLabels();paintDebug(clock)});
-  new MutationObserver(()=>{syncControls();paintDebug(clock)}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","data-theme"]});
-  new MutationObserver(refreshDebug).observe(dialog,{attributes:true,attributeFilter:["open"]});
-  reduced.addEventListener("change",()=>{paused=reduced.matches;syncControls();refreshDebug()});
-  syncLabels();syncControls();paintDebug(paused?hold-1:0);
- }
- initAnimationDebug();
  // Initial static frame stays legible even before the intersection observer runs.
  if(resize())paint(0);
 }
