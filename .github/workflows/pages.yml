@@ -32,6 +32,7 @@ jobs:
           cp -R icons _site/
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
       - name: Confirm Pages artifact is visible
         env:
@@ -40,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5 6; do
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages" and (.expired | not)) | .id' | grep -q '[0-9]'; then
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages-${{ github.run_attempt }}" and (.expired | not)) | .id' | grep -q '[0-9]'; then
               exit 0
             fi
             sleep 3
@@ -49,6 +50,8 @@ jobs:
           exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
   release:
     name: Publish website release
