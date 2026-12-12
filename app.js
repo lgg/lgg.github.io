@@ -171,7 +171,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.55").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.56").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
@@ -203,16 +203,40 @@ function initIdeaCycle(){
  function paintLauncher(time,parts=flowParts){
   const show=(key,value)=>parts[key].setAttribute("opacity",String(clamp(value)));
   const ease=(start,duration)=>smooth(clamp((time-start)/duration));
-  const open=ease(260,300),results=ease(710,230),selection=ease(1340,180),launch=ease(1920,300);
-  const keyPress=(start,end)=>time>=start&&time<end?1:0;
-  show("hotkey",1-launch);show("altPress",keyPress(90,340));show("spacePress",keyPress(160,400));
-  show("window",open*(1-launch));parts.window.setAttribute("transform","translate(0 "+(9*(1-open))+")");
-  const typed="ghpm".slice(0,Math.floor(clamp((time-530)/630)*4));parts.query.textContent=typed;
-  show("cursor",time>=500&&time<1770&&Math.floor(time/250)%2===0?1:0);parts.cursor.setAttribute("x1",String(93+typed.length*8.3));parts.cursor.setAttribute("x2",String(93+typed.length*8.3));
-  show("results",results);show("selection",selection);show("enter",ease(1640,180)*(1-launch));show("enterPress",keyPress(1810,2000));
+  const open=.8+.2*ease(0,180),results=ease(560,330),selection=ease(1260,200),launch=ease(1820,300);
+  show("window",open*(1-launch));parts.window.setAttribute("transform","translate(0 "+(5*(1-open))+")");
+  const typed="sudo fix".slice(0,Math.floor(clamp((time-100)/620)*8));parts.query.textContent=typed;
+  show("cursor",time<1650&&Math.floor(time/250)%2===0?1:0);parts.cursor.setAttribute("x1",String(67+typed.length*7.82));parts.cursor.setAttribute("x2",String(67+typed.length*7.82));
+  parts.shell.setAttribute("height",String(43+68*results));parts.glass.setAttribute("height",String(41+68*results));parts.shadow.setAttribute("height",String(43+68*results));
+  show("results",results);show("first",ease(650,210));show("second",ease(900,220));show("selection",selection);
+  show("enter",ease(1450,160)*(1-launch));show("enterPress",time>=1740&&time<1920?1:0);
   show("success",launch);parts.success.setAttribute("transform","translate(160 94) scale("+(0.94+.06*launch)+") translate(-160 -94)");
-  show("check",ease(2140,300));parts.check.setAttribute("stroke-dashoffset",String(24*(1-ease(2140,300))));
+  show("check",ease(2040,320));parts.check.setAttribute("stroke-dashoffset",String(30*(1-ease(2040,320))));
  }
+ function paintDetailMotion(scene,time){
+  const local=clamp(time/hold)*hold,ease=(start,duration)=>smooth(clamp((local-start)/duration));
+  const kind=scene.dataset.scene;
+  if(kind==="0"){
+   const p=Object.fromEntries([...scene.querySelectorAll("[data-bulb]")].map(el=>[el.dataset.bulb,el]));
+   const ignite=ease(680,500),fade=ease(2180,520),energy=ignite*(1-.83*fade),travel=ease(120,650),flash=Math.exp(-Math.pow((local-1050)/190,2));
+   const sparkOpacity=ease(40,150)*(1-ease(760,230)),x=151+9*travel+Math.sin(travel*Math.PI*3)*6,y=125-54*travel;
+   for(const key of ["spark","sparkHalo"]){p[key].setAttribute("cx",String(x));p[key].setAttribute("cy",String(y));p[key].setAttribute("opacity",String(sparkOpacity*(key==="sparkHalo"?.85:1)))}
+   p.glow.setAttribute("opacity",String(.08+.60*energy+.23*flash));p.glow.setAttribute("r",String(31+17*energy+5*flash));
+   p.star.setAttribute("opacity",String(.14+.82*energy));p.star.setAttribute("transform","translate(160 71) scale("+(0.85+.15*energy+.07*flash)+") translate(-160 -71)");
+   p.filament.setAttribute("stroke-dashoffset",String(80*(1-travel)));p.filament.setAttribute("opacity",String(.65*energy+.25*sparkOpacity));
+   p.rays.setAttribute("opacity",String(.15+.65*energy+.18*flash));p.sweep.setAttribute("opacity",String(Math.sin(Math.PI*ease(1050,1000))*.85));p.sweep.setAttribute("stroke-dashoffset",String(-80*ease(1050,1000)));
+  }else if(kind==="3"){
+   const p=Object.fromEntries([...scene.querySelectorAll("[data-mobile]")].map(el=>[el.dataset.mobile,el]));
+   const desktop=ease(100,480),transfer=ease(650,800),phone=ease(1430,380),fade=ease(2350,350);
+   p.desktopLive.setAttribute("opacity",String(desktop*(1-.45*fade)));p.chart.setAttribute("stroke-dashoffset",String(65*(1-ease(260,620))));
+   const path=p.transfer,length=path.getTotalLength(),point=path.getPointAtLength(length*transfer),packetOpacity=ease(620,130)*(1-ease(1450,190));
+   path.setAttribute("opacity",String(.75*packetOpacity));path.setAttribute("stroke-dashoffset",String(-transfer*40));
+   for(const key of ["packet","packetHalo"]){p[key].setAttribute("cx",String(point.x));p[key].setAttribute("cy",String(point.y));p[key].setAttribute("opacity",String(packetOpacity))}
+   p.phoneLive.setAttribute("opacity",String(phone*(1-.45*fade)));p.phoneLive.setAttribute("transform","translate(222 114) scale("+(0.85+.15*phone)+") translate(-222 -114)");
+   p.sheen.setAttribute("opacity",String(.45+.55*Math.sin(Math.PI*desktop)+.45*Math.sin(Math.PI*phone)));
+  }
+ }
+
  let raf=0,visible=false,last=0,elapsed=0,previous=0,w=0,h=0,scale=1,ox=0,oy=0,light=false,dialogOpen=false;
  const dialog=$("detail");
  const hero=$("home"),metric=$("project-count"),metricLabel=$("metric-label"),metricWrap=metric?.closest(".project-total"),metricCanvas=$("metric-particles"),metricWindow=metric?.parentElement;
@@ -251,14 +275,14 @@ function initIdeaCycle(){
  function paint(ms){
   if(!w&&!resize())return;clear();const t=((ms%cycle)+cycle)%cycle,idx=Math.floor(t/chapter),local=t-idx*chapter,next=(idx+1)%scenes.length;
   wrap.dataset.stage=String(idx);wrap.dataset.phase=local<hold?"hold":"morph";paintMetric(idx,local,next);
-  paintLauncher(idx===4?Math.min(local,hold):next===4&&local>=hold?520:0);
+  paintLauncher(idx===4?Math.min(local,hold):0);
   for(let i=0;i<scenes.length;i++)stage(scenes[i],0);
   if(local<hold){stage(scenes[idx],1,Math.sin(ms*.0016)*1.7,1);
-   paintHoldMotion(scenes[idx],ms);
+   paintHoldMotion(scenes[idx],ms);paintDetailMotion(scenes[idx],local);
   }else{
    const p=(local-hold)/transition;
    const oldAlpha=1-smooth(clamp(p/.30)),newAlpha=smooth(clamp((p-.70)/.30));
-   stage(scenes[idx],oldAlpha,-p*3,1-.06*p);stage(scenes[next],newAlpha,3*(1-p),.94+.06*p);
+   stage(scenes[idx],oldAlpha,-p*3,1-.06*p);stage(scenes[next],newAlpha,3*(1-p),.94+.06*p);paintDetailMotion(scenes[idx],hold);paintDetailMotion(scenes[next],0);
    drawArtParticles(ctx,targets[idx],targets[next],p);
   }
   // Reveal the four terminal strokes progressively with a restrained blinking cursor.
@@ -336,6 +360,7 @@ function initIdeaCycle(){
     card.number.style.opacity="1";card.label.style.opacity="1";card.label.style.transform="";
     if(i===1)paintTerminal(card.lines,card.cursor,Math.min(local,hold),!morph);
     if(i===4)paintLauncher(Math.min(local,hold),card.parts);
+    paintDetailMotion(card.scene,Math.min(local,hold));
     if(!morph){stage(card.scene,1,Math.sin(ms*.0016)*1.7,1);paintHoldMotion(card.scene,ms);return}
     const oldAlpha=1-smooth(clamp(p/.30)),newAlpha=smooth(clamp((p-.70)/.30));
     stage(card.scene,Math.max(oldAlpha,newAlpha),p<.5?-p*3:3*(1-p),p<.5?1-.06*p:.94+.06*p);
