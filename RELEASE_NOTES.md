@@ -1,3 +1,3 @@
-# LGG Projects v0.2.59
+# LGG Projects v0.2.60
 
-Animate two horizontally swiped pages of phone app icons before the existing mobile notification, with clipped screen content and synchronized page indicators. Preserve the existing scene timings and particle contours.
+Refine Mobile Apps with three cyclic, right-swiped icon pages (2→3→1→2→3→1→2→3), an animated desktop progress bar that sends the notification when complete, and a strongly blurred and dimmed phone background behind a crisp glass notification. Preserve the shared scene and particle timings.

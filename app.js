@@ -171,7 +171,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.59").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.60").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
@@ -227,16 +227,19 @@ function initIdeaCycle(){
    p.rays.setAttribute("opacity",String(.80*energy+.18*flash));p.sweep.setAttribute("opacity",String(Math.sin(Math.PI*ease(1050,1000))*.85));p.sweep.setAttribute("stroke-dashoffset",String(-80*ease(1050,1000)));
   }else if(kind==="3"){
    const p=Object.fromEntries([...scene.querySelectorAll("[data-mobile]")].map(el=>[el.dataset.mobile,el]));
-   const desktop=ease(100,480),transfer=ease(650,800),phone=ease(1430,380),fade=ease(2350,350);
-   p.desktopLive.setAttribute("opacity",String(desktop*(1-.45*fade)));p.chart.setAttribute("stroke-dashoffset",String(65*(1-ease(260,620))));
-   const path=p.transfer,length=path.getTotalLength(),point=path.getPointAtLength(length*transfer),packetOpacity=ease(620,130)*(1-ease(1450,190));
-   path.setAttribute("opacity",String(.75*packetOpacity));path.setAttribute("stroke-dashoffset",String(-transfer*40));
+   const desktop=ease(40,200),progress=ease(120,870),transfer=ease(990,460),phone=ease(1450,270),fade=ease(2350,350);
+   p.desktopLive.setAttribute("opacity",String(desktop*(1-.2*fade)));p.progress.setAttribute("width",String(50*progress));p.progressGlow.setAttribute("cx",String(142+50*progress));p.progressGlow.setAttribute("opacity",String(.7*desktop*(1-transfer)));
+   const path=p.transfer,length=path.getTotalLength(),point=path.getPointAtLength(length*transfer),packetOpacity=ease(990,90)*(1-ease(1450,130));
+   path.setAttribute("opacity",String(.27*packetOpacity));path.setAttribute("stroke-dashoffset",String(-transfer*40));
    for(const key of ["packet","packetHalo"]){p[key].setAttribute("cx",String(point.x));p[key].setAttribute("cy",String(point.y));p[key].setAttribute("opacity",String(packetOpacity))}
-   const swipe=ease(220,380),returnSwipe=ease(900,400),page=swipe*(1-returnSwipe);
-   p.appPages.setAttribute("transform","translate("+(-43*page)+" 0)");
-   p.dotFirst.setAttribute("opacity",String(1-.7*page));p.dotSecond.setAttribute("opacity",String(.3+.7*page));
-   p.appDots.setAttribute("opacity",String(1-.65*phone));
-   p.phoneLive.setAttribute("opacity",String(phone*(1-.45*fade)));p.phoneLive.setAttribute("transform","translate(222 114) scale("+(0.85+.15*phone)+") translate(-222 -114)");
+   const swipeTime=Math.min(7*195,Math.max(0,local-25)),step=Math.min(7,Math.floor(swipeTime/195)),fraction=step===7?0:smooth(clamp((swipeTime-step*195)/150)),position=step+fraction;
+   const wrapped=position%3;
+   p.appPages.setAttribute("transform","translate("+(-129+43*wrapped)+" 0)");
+   const current=(1+step)%3,next=(current+1)%3;
+   [p.dotFirst,p.dotSecond,p.dotThird].forEach((dot,index)=>dot.setAttribute("opacity",String(.3+.7*((index===current?1-fraction:0)+(index===next?fraction:0)))));
+   p.appPages.style.filter="blur("+(3.2*phone)+"px)";p.appPages.setAttribute("opacity",String(1-.48*phone));
+   p.notificationShade.setAttribute("opacity",String(.56*phone));p.appDots.setAttribute("opacity",String(1-.9*phone));
+   p.phoneLive.setAttribute("opacity",String(phone));p.phoneLive.setAttribute("transform","translate(222 114) scale("+(0.85+.15*phone)+") translate(-222 -114)");
    p.sheen.setAttribute("opacity",String(.45+.55*Math.sin(Math.PI*desktop)+.45*Math.sin(Math.PI*phone)));
   }
  }
