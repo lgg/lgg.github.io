@@ -173,7 +173,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.65").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.66").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
@@ -263,8 +263,9 @@ function initIdeaCycle(){
   const community=new Set(owned.filter(p=>communityGroups.includes(p.group)).map(p=>p.repo.toLowerCase())).size;
   const flow=new Set(owned.filter(p=>p.group==="Flow Launcher Plugins").map(p=>p.repo.toLowerCase())).size;
   const total=repos.size,apps=total-community-flow;
-  // Owner-approved headline counts, independent of cross-listed cards.
-  const dev=4,mobile=5;
+  // Tab-specific counters count unique cards within each tab, without inflating ownership totals.
+  const dev=new Set(appsWidgetEntries("Developer Tools").map(p=>p.slug)).size;
+  const mobile=new Set(appsWidgetEntries("Mobile Applications").map(p=>p.slug)).size;
   return metricStats=[[total,"projects"],[apps,"apps & widgets"],[dev,"dev tools"],[mobile,"mobile apps"],[flow,"Flow Launcher plugins"],[community,"Community"]]
  }
  function updateMetric(index){if(!metric||!metricLabel||!catalog.length)return;const [number,label]=stats()[index];const key=index+":"+number;if(key===lastMetric)return;lastMetric=key;metric.textContent=String(number);metricLabel.textContent=label;metricWrap.dataset.metric=String(index);metricWrap.setAttribute("aria-label",number+" "+label)}

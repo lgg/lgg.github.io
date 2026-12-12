@@ -1,3 +1,3 @@
-# LGG Projects v0.2.65
+# LGG Projects v0.2.66
 
-Cross-list Updainium, DeskImpulse and OpenSill after the existing four Developer Tools cards. Add Leaf at the end of Web and move it to the end of Mobile. Preserve all headline counts and existing categories.
+Derive Dev Tools and Mobile Apps headline counts from unique cards in their respective Apps & Widgets tabs (7 and 4). Preserve ownership totals and all other metrics.
