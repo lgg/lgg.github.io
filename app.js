@@ -110,14 +110,17 @@ function appsWidgetEntries(filter="all"){
  const apps=catalog.filter(p=>p.group==="Apps & Widgets");
  const featuredEntries=i=>featuredGroups[i].slugs.map(slug=>catalog.find(p=>p.slug===slug)||(slug==="tunnel-deck"?{slug}:null)).filter(Boolean);
  if(filter==="all")return apps.filter(p=>!featured.has(p.slug));
- if(filter==="Developer Tools")return [...featuredEntries(0),...apps.filter(p=>p.sub==="Developer Tools")];
+ if(filter==="Developer Tools"){
+  const extra=["updainium","desk-impulse","opensill"].map(slug=>apps.find(p=>p.slug===slug)).filter(Boolean);
+  return [...new Map([...featuredEntries(0),...apps.filter(p=>p.sub==="Developer Tools"),...extra].map(p=>[p.slug,p])).values()];
+ }
  if(filter==="Games")return apps.filter(p=>gameSlugs.has(p.slug));
- // Cross-list mobile-friendly apps without duplicating catalog records.
+ // Cross-list apps by tab without duplicating catalog records.
  const mobileExtras=new Set(["leaf","days-of-your-life","toolbox"]);
- const selected=apps.filter(p=>(p.sub===filter||(filter==="Mobile Applications"&&mobileExtras.has(p.slug)))&&!gameSlugs.has(p.slug));
- const order=filter==="Desktop Applications"?["desk-impulse","updainium","desktopzones","opensill","music-desktop-widget","v2rayn-widget","leaf"]:filter==="Mobile Applications"?["youtube-transcript-mobile","leaf","days-of-your-life","toolbox"]:filter==="Web Applications & Games"?["days-of-your-life"]:[];
+ const selected=apps.filter(p=>(p.sub===filter||(filter==="Mobile Applications"&&mobileExtras.has(p.slug))||(filter==="Web Applications & Games"&&p.slug==="leaf"))&&!gameSlugs.has(p.slug));
+ const order=filter==="Desktop Applications"?["desk-impulse","updainium","desktopzones","opensill","music-desktop-widget","v2rayn-widget","leaf"]:filter==="Mobile Applications"?["youtube-transcript-mobile","days-of-your-life","toolbox","leaf"]:filter==="Web Applications & Games"?["days-of-your-life"]:[];
  const rank=p=>order.includes(p.slug)?order.indexOf(p.slug):order.length;
- return selected.sort((a,b)=>rank(a)-rank(b))
+ return selected.sort((a,b)=>filter==="Web Applications & Games"&&(a.slug==="leaf"||b.slug==="leaf")?Number(a.slug==="leaf")-Number(b.slug==="leaf"):rank(a)-rank(b))
 }
 function appsWidgetCard(p){return p.slug==="tunnel-deck"?tunnelDeckPreview():projectCard(p,featuredGroups.some(g=>g.slugs.includes(p.slug)))}
 const recommendationOrder={
@@ -170,7 +173,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.64").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.65").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
