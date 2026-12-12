@@ -1,3 +1,3 @@
-# LGG Projects v0.2.73
+# LGG Projects v0.2.74
 
-Add desktop Flow Launcher clipboard button feedback: rotating loading ring, drawn green checkmark or red cross, smooth return to the original icon, and a contextual error message at the bottom of the window only on failure. Preserve actual clipboard confirmation, cancel stale tasks and prevent duplicate requests. Add a smoothly reversible golden star and compositor-friendly cursor highlight and sweep to Star on GitHub. Keep all other decks and mobile behavior unchanged.
+Refine desktop Flow Launcher dialogs: move animated copy controls outside command fields to the left, use icon-first GitHub Releases and Download ZIP buttons with the shared pointer-driven glass highlight and sweep (without star illumination), and give all three installation panels a translucent layered glass surface with consistent static backdrop treatment. Preserve mobile and other deck layouts.

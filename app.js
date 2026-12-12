@@ -117,6 +117,10 @@ function flowStarLink(p){
  if(svg&&path&&svg.dataset.glyph==="star"){
   const lit=path.cloneNode(false);lit.removeAttribute("class");lit.removeAttribute("fill");lit.removeAttribute("stroke");lit.classList.add("flow-star-lit");svg.append(lit);
  }
+ return flowGlassAction(a);
+}
+function flowGlassAction(a){
+ a.classList.add("flow-glass-action");
  const shine=node("span","flow-star-shine"),sweep=node("span","flow-star-sweep");
  shine.setAttribute("aria-hidden","true");sweep.setAttribute("aria-hidden","true");a.prepend(shine,sweep);
  let frame=0,point=null,bounds=null;
@@ -134,7 +138,15 @@ function flowStarLink(p){
  a.addEventListener("pointerleave",reset);a.addEventListener("pointercancel",reset);
  return a;
 }
-function copyline(s){const el=node("div","copyline");el.append(node("code","",s),flowDesktopDetail()?flowCopyButton(()=>s,t("copy"),"icon-btn glass"):iconButton("copy",t("copy"),()=>copy(s),"icon-btn glass"));return el}
+function copyline(s){
+ const el=node("div","copyline"),code=node("code","",s);
+ if(flowDesktopDetail()){
+  el.classList.add("flow-copy-row");
+  const field=node("div","flow-command-field");field.append(code);
+  el.append(flowCopyButton(()=>s,t("copy"),"icon-btn glass"),field);
+ }else el.append(code,iconButton("copy",t("copy"),()=>copy(s),"icon-btn glass"));
+ return el;
+}
 // Detail dialogs are opt-in during the staged redesign. Use deck IDs, project slugs,
 // or "deck-id:project-slug" to enable one specific card without affecting cross-listings.
 const projectDetails={decks:new Set(["community-collections","flow-plugins","forks-recommendations"]),projects:new Set(),cards:new Set()};
@@ -281,6 +293,11 @@ const flowVersionedZips={
  "flow-launcher-plugin-windowmanager":{prefix:"Window.Manager-",tag:"v2.1.1",name:"Window.Manager-2.1.1.zip"},
  "flow-launcher-plugin-clipboardplus":{prefix:"Clipboard+-",tag:"v3.1.5",name:"Clipboard+-3.1.5.zip"}
 };
+function flowDownloadAction(label,url,glyph){
+ const a=anchor(label,url,"secondary",glyph),mark=a.querySelector("svg");
+ if(mark)a.prepend(mark);
+ return flowGlassAction(a);
+}
 function renderFlowInstall(p,root,request){
  const ru=lang==="ru",base=repoUrl(p),ownManager=p.slug==="flow-launcher-plugin-githubpluginmanager";
  const first=panel(ru?"Установка через Flow Launcher Plugin Manager":"Installation with Flow Launcher Plugin Manager",ru?"Выполните команду в Flow Launcher.":"Run this command in Flow Launcher.");
@@ -289,8 +306,8 @@ function renderFlowInstall(p,root,request){
  const second=panel(ru?"Установка через GitHub Plugin Manager":"Installation with GitHub Plugin Manager",ownManager?(ru?"Если менеджер уже установлен, выполните команду для самообновления. Для первой установки используйте команду выше или установите ZIP вручную.":"If the manager is already installed, run the self-update command. For first-time installation, use the command above or install the ZIP manually."):(ru?"Выполните команду в установленном GitHub Plugin Manager.":"Run the command using your installed GitHub Plugin Manager."));
  second.append(copyline(ownManager?"ghpm self":"ghpm install "+p.repo));
  const third=panel(t("manual"),ru?"Скачайте ZIP плагина и установите его через pm install с путём к файлу.":"Download the plugin ZIP and install it with pm install followed by the local file path.");
- const actions=node("div","flow-manual-actions"),zip=anchor(ru?"Скачать ZIP":"Download ZIP","#","secondary","download");
- actions.append(anchor("GitHub Releases",base+"/releases","secondary","github"),zip);third.append(actions);
+ const actions=node("div","flow-manual-actions"),zip=flowDownloadAction(ru?"Скачать ZIP":"Download ZIP","#","download");
+ actions.append(flowDownloadAction("GitHub Releases",base+"/releases","github"),zip);third.append(actions);
  for(const box of [first,second,third])box.classList.add("flow-install-panel");
  root.append(first,second,third);
  const setZip=(url,offline=false)=>{
@@ -365,7 +382,7 @@ window.addEventListener("blur",clearFlowLight);
 window.addEventListener("resize",()=>{if(flowDialog.open)fitFlowDialog();clearFlowLight()},{passive:true});
 flowReduceMotion.addEventListener("change",clearFlowLight);
 
-fetch("catalog.json?v=0.2.73").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.74").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
