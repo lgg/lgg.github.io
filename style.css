@@ -1264,3 +1264,27 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
 @media(min-width:701px) and (prefers-reduced-transparency:reduce){
  #detail[data-deck="flow-plugins"] .flow-install-panel.flow-optics-pending::before{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* Standalone Flow Launcher card in the desktop Flow Plugins deck only. */
+@media(min-width:701px){
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .detail-actions{flex-wrap:wrap}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action{gap:9px;white-space:nowrap;min-height:42px;padding:9px 15px;border-radius:24px;background:linear-gradient(155deg,#d9e3fa17,#ffffff06 48%,#a7b6d413);border:1px solid #dce5ff3a;box-shadow:inset 0 1px 0 #ffffff32,inset 0 -1px 0 #dce5ff18,0 4px 16px #0003}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action>svg{width:21px;height:21px;transition:filter .42s,color .42s,transform .42s}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action>svg .volume{transition:fill .42s,stroke .42s}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action:is(:hover,:focus-visible)>svg{color:#70c8ff;filter:drop-shadow(0 0 4px #49bfff85);transform:scale(1.06)}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action:is(:hover,:focus-visible)>svg .volume{fill:#4baeff50;stroke:#9cdaff}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action .flow-star-shine{background:radial-gradient(ellipse at center,#72c7ff70,transparent 71%)}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-action .flow-star-shine{background:radial-gradient(ellipse at center,#78e7bb55,transparent 71%)}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark{display:grid;place-items:center;position:relative;width:22px;height:22px;flex:none;z-index:1}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark>svg,#detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark>img{grid-area:1/1;width:22px;height:22px;object-fit:contain;transition:filter .42s,opacity .42s,transform .42s}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark>img{opacity:0;filter:grayscale(1);border-radius:5px}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark.has-image>svg{opacity:0}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark.has-image>img{opacity:.76}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-action:is(:hover,:focus-visible) .flow-updainium-mark.has-image>img{opacity:1;filter:grayscale(0) drop-shadow(0 0 4px #78e7bb65);transform:scale(1.08)}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-action:is(:hover,:focus-visible) .flow-updainium-mark>svg{color:#78e7bb;filter:drop-shadow(0 0 4px #78e7bb65)}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-launcher-install>.copyline{margin-top:14px}
+ :root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action{background:linear-gradient(145deg,#ffffff8c,#e3e7ef30);border-color:#727e9840;box-shadow:inset 0 1px 0 #ffffffaf,0 4px 14px #212b4710}
+}
+@media(min-width:701px) and (prefers-reduced-motion:reduce){
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action>svg,#detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action>svg .volume,#detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark>*{transition:none!important;transform:none!important}
+}
