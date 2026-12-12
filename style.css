@@ -1081,3 +1081,20 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  .contact-actions .primary .telegram-brand-mark,:root[data-theme=light] .contact-actions .primary .telegram-brand-mark{display:block;color:#fff;fill:currentColor;width:23px;height:23px;filter:drop-shadow(0 1px 2px #075d903d)}
 }
 @media(min-width:701px) and (max-width:1050px){.contact-title{font-size:clamp(26px,4vw,48px)}}
+
+/* Temporary animation review slide. Uses the same SVG scenes and motion functions as the hero. */
+.animation-debug-content{width:min(1360px,100%);display:flex;flex-direction:column;gap:16px;min-width:0}
+.animation-debug-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.animation-debug-head h2{margin:0;font-size:clamp(28px,3vw,48px);letter-spacing:-.05em;line-height:1.05}
+.animation-debug-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.animation-debug-controls{display:flex;gap:8px;flex-shrink:0}.animation-debug-controls button{min-height:38px;padding:8px 15px;font-size:12px}
+.animation-debug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.animation-debug-card{display:flex;flex-direction:column;align-items:center;min-width:0;gap:7px;padding:12px;border-radius:20px;overflow:hidden}
+.animation-debug-meta{position:relative;display:flex;align-items:baseline;justify-content:center;gap:9px;width:100%;padding-inline:20px}
+.animation-debug-index{position:absolute;left:2px;top:3px;color:var(--muted);font:11px ui-monospace,monospace}
+.animation-debug-number{font-size:clamp(23px,3vw,42px);line-height:1.1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.animation-debug-label{font-size:clamp(12px,1.35vw,19px);font-weight:550;line-height:1.2;color:var(--muted);text-align:center}
+.animation-debug-art{display:block;width:100%;height:auto;max-height:clamp(120px,24vh,240px);overflow:visible}
+:root[data-theme=light] .animation-debug-art{filter:brightness(.63) contrast(1.2)}
+@media(min-width:701px) and (max-height:700px){.animation-debug-content{gap:9px}.animation-debug-grid{gap:8px}.animation-debug-card{padding:8px;gap:2px}.animation-debug-art{max-height:20vh}}
+@media(max-width:700px){.animation-debug-head{align-items:flex-start;flex-direction:column;gap:9px}.animation-debug-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.animation-debug-card{padding:7px;gap:5px}.animation-debug-meta{flex-direction:column;align-items:center;gap:3px;padding-inline:12px}.animation-debug-art{max-height:160px}.animation-debug-label{font-size:11px}}
