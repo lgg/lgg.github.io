@@ -171,7 +171,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.56").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.57").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
@@ -205,7 +205,7 @@ function initIdeaCycle(){
   const ease=(start,duration)=>smooth(clamp((time-start)/duration));
   const open=.8+.2*ease(0,180),results=ease(560,330),selection=ease(1260,200),launch=ease(1820,300);
   show("window",open*(1-launch));parts.window.setAttribute("transform","translate(0 "+(5*(1-open))+")");
-  const typed="sudo fix".slice(0,Math.floor(clamp((time-100)/620)*8));parts.query.textContent=typed;
+  const command="make magic",typed=command.slice(0,Math.floor(clamp((time-100)/620)*command.length));parts.query.textContent=typed;
   show("cursor",time<1650&&Math.floor(time/250)%2===0?1:0);parts.cursor.setAttribute("x1",String(67+typed.length*7.82));parts.cursor.setAttribute("x2",String(67+typed.length*7.82));
   parts.shell.setAttribute("height",String(43+68*results));parts.glass.setAttribute("height",String(41+68*results));parts.shadow.setAttribute("height",String(43+68*results));
   show("results",results);show("first",ease(650,210));show("second",ease(900,220));show("selection",selection);
@@ -218,13 +218,13 @@ function initIdeaCycle(){
   const kind=scene.dataset.scene;
   if(kind==="0"){
    const p=Object.fromEntries([...scene.querySelectorAll("[data-bulb]")].map(el=>[el.dataset.bulb,el]));
-   const ignite=ease(680,500),fade=ease(2180,520),energy=ignite*(1-.83*fade),travel=ease(120,650),flash=Math.exp(-Math.pow((local-1050)/190,2));
+   const travel=ease(120,650),ignite=ease(770,500),fade=ease(2180,520),energy=ignite*(1-.83*fade),flash=ignite*Math.exp(-Math.pow((local-1050)/190,2));
    const sparkOpacity=ease(40,150)*(1-ease(760,230)),x=151+9*travel+Math.sin(travel*Math.PI*3)*6,y=125-54*travel;
    for(const key of ["spark","sparkHalo"]){p[key].setAttribute("cx",String(x));p[key].setAttribute("cy",String(y));p[key].setAttribute("opacity",String(sparkOpacity*(key==="sparkHalo"?.85:1)))}
-   p.glow.setAttribute("opacity",String(.08+.60*energy+.23*flash));p.glow.setAttribute("r",String(31+17*energy+5*flash));
-   p.star.setAttribute("opacity",String(.14+.82*energy));p.star.setAttribute("transform","translate(160 71) scale("+(0.85+.15*energy+.07*flash)+") translate(-160 -71)");
+   p.glow.setAttribute("opacity",String(.68*energy+.23*flash));p.glow.setAttribute("r",String(31+17*energy+5*flash));
+   p.star.setAttribute("opacity",String(.96*energy));p.star.setAttribute("transform","translate(160 71) scale("+(0.85+.15*energy+.07*flash)+") translate(-160 -71)");
    p.filament.setAttribute("stroke-dashoffset",String(80*(1-travel)));p.filament.setAttribute("opacity",String(.65*energy+.25*sparkOpacity));
-   p.rays.setAttribute("opacity",String(.15+.65*energy+.18*flash));p.sweep.setAttribute("opacity",String(Math.sin(Math.PI*ease(1050,1000))*.85));p.sweep.setAttribute("stroke-dashoffset",String(-80*ease(1050,1000)));
+   p.rays.setAttribute("opacity",String(.80*energy+.18*flash));p.sweep.setAttribute("opacity",String(Math.sin(Math.PI*ease(1050,1000))*.85));p.sweep.setAttribute("stroke-dashoffset",String(-80*ease(1050,1000)));
   }else if(kind==="3"){
    const p=Object.fromEntries([...scene.querySelectorAll("[data-mobile]")].map(el=>[el.dataset.mobile,el]));
    const desktop=ease(100,480),transfer=ease(650,800),phone=ease(1430,380),fade=ease(2350,350);

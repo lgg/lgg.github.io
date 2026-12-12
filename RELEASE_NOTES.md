@@ -1,3 +1,3 @@
-# LGG Projects v0.2.56
+# LGG Projects v0.2.57
 
-Refine Projects with a traveling ignition spark, evolving interior illumination and glass highlights; animate desktop-to-phone activity and transfer in Mobile Apps; simplify Flow Launcher to an immediately visible search window, humorous query and results, and a text-free checkmark confirmation. Preserve the three approved scenes and shared particle timings.
+Use `make magic` in the Flow Launcher animation. Hide the bulb's internal star and central glow until the traveling spark reaches its center; then smoothly ignite the star. Preserve all other scenes and timings.
