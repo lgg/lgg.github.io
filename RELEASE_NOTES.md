@@ -1,3 +1,3 @@
-# LGG Projects v0.2.72
+# LGG Projects v0.2.73
 
-Optimize desktop Flow Launcher glass highlights by moving an isolated, static-gradient layer using frame-coalesced transforms and opacity, keeping the expensive backdrop unchanged. Clear highlights on exit, close, resize and reduced-motion preference. Size the dialog to cover the actual card grid with a small edge allowance, preserving height. Give the three installation sections a consistent neutral surface and keep scrolling in the content body. Other decks and mobile retain their layouts.
+Add desktop Flow Launcher clipboard button feedback: rotating loading ring, drawn green checkmark or red cross, smooth return to the original icon, and a contextual error message at the bottom of the window only on failure. Preserve actual clipboard confirmation, cancel stale tasks and prevent duplicate requests. Add a smoothly reversible golden star and compositor-friendly cursor highlight and sweep to Star on GitHub. Keep all other decks and mobile behavior unchanged.
