@@ -161,7 +161,7 @@ function projectEntry(p,deckId,cls,focus){
  if(!projectDetailEnabled(p,deckId))return anchor("",projectDestination(p),cls);
  const b=button("",()=>openProject(p,focus||b,deckId),cls);return b;
 }
-function openProject(p,from,deckId=""){previous=from;hideSearch();const params=new URLSearchParams({project:p.slug});if(deckId)params.set("deck",deckId);history.pushState({project:true},"","#"+params);route()}
+function openProject(p,from,deckId=""){previous=from;hideSearch();const params=new URLSearchParams({project:p.slug});if(deckId)params.set("deck",deckId);if(deckId==="forks-recommendations"){const group=recommendationCategory(p,pageState.get(deckId)?.filter);if(group)params.set("category",group)}history.pushState({project:true},"","#"+params);route()}
 const platformGlyphs={Windows:"windows",macOS:"macos",Linux:"linux",Android:"android",iOS:"ios",Web:"web","Chrome extension":"chrome"};
 function platformIcon(name){const el=icon(platformGlyphs[name]||"web");el.classList.add("platform-glyph");return el}
 const featuredPlannedPlatforms=new Set(["desk-impulse","opensill","tunnel-deck"]);
@@ -484,21 +484,27 @@ function renderFlowLauncherInstall(p,root){
 function glassDeck(id){return id==="flow-plugins"||id==="forks-recommendations"}
 function glassDesktopDetail(){return glassDeck($("detail").dataset.deck)&&matchMedia("(min-width: 701px)").matches}
 function recommendationDesktopDetail(){return $("detail").dataset.deck==="forks-recommendations"&&glassDesktopDetail()}
-// Recommendation rendering is data-driven: platform support, project links and release assets
-// are authoritative. Never manufacture a direct download or a package-manager command.
 const recommendationDesktopOS=new Set(["Windows","macOS","Linux"]);
 const recommendationOfficialDistribution=new Set(["vlc","cider","spacedesk","shadowrocket","wasl-bot","happ","altserver"]);
+const recommendationFocusedGroups=new Set(["Android Dev","Android","iOS Sideloading"]);
+function recommendationCategory(p,preferred){
+ const matches=Object.keys(recommendationOrder).filter(group=>recommendationOrder[group].includes(p.slug));
+ return matches.includes(preferred)?preferred:matches[0]||"";
+}
 function recommendationPlatform(p){
- const os=p.os||[],system=detect();
- return os.includes(system)?system:os[0]||"";
+ const os=p.os||[],system=detect(),group=$("detail").dataset.recommendationCategory;
+ const preferred=group==="Android"||group==="Android Dev"?"Android":group==="iOS Sideloading"?"iOS":group;
+ if(p.slug==="altserver"&&group==="iOS Sideloading")return recommendationDesktopOS.has(system)&&os.includes(system)?system:"Windows";
+ return os.includes(preferred)?preferred:os.includes(system)?system:os[0]||"";
 }
 function recommendationWebsite(p){
  return (p.links||[]).find(l=>l.label==="Website"||l.label==="Quick Install")||(!p.repo?{url:p.url,label:"Website"}:null);
 }
+function recommendationOfficial(p,os){return recommendationOfficialDistribution.has(p.slug)||!p.repo||os==="Web"}
 function recommendationHeader(p,actions){
  const site=recommendationWebsite(p);
- if(p.repo&&site){
-  const a=flowDownloadAction(lang==="ru"?"Веб-сайт":"Website",site.url,"web");a.classList.add("flow-website-action");actions.append(a);
+ if(p.repo&&site&&!recommendationOfficial(p,platform)&&site.label!=="Quick Install"){
+  actions.append(recommendationLink(lang==="ru"?"Веб-сайт":"Website",site.url,"web"));
  }
 }
 function recommendationPanel(title,description){
@@ -507,54 +513,102 @@ function recommendationPanel(title,description){
 function recommendationActions(box,items){
  const row=node("div","flow-manual-actions");for(const item of items)row.append(item);box.append(row);return row;
 }
-function recommendationLink(label,url,glyph="external"){return flowDownloadAction(label,url,glyph)}
+function recommendationLink(label,url,glyph="external"){
+ const a=flowDownloadAction(label,url,glyph);
+ if(glyph==="web")a.classList.add("flow-website-action");
+ if(glyph==="download")a.classList.add("recommendation-download");
+ return a;
+}
 function recommendationAsset(p,a,os){
  return typeof a.name==="string"&&typeof a.browser_download_url==="string"&&a.browser_download_url.toLowerCase().startsWith((repoUrl(p)+"/releases/download/").toLowerCase())&&assetMatches(a.name,os);
 }
+function recommendationAssetLabel(a,os,ru){
+ const name=a.name,format=(name.match(/\.(tar\.gz|appimage|apk|ipa|exe|msi|msix|dmg|pkg|deb|rpm|zip)$/i)?.[1]||"file").toUpperCase();
+ const arch=/universal|all[-_.]?arch|fat/i.test(name)?"Universal":/arm64|aarch64|arm64-v8a/i.test(name)?"ARM64":/armeabi-v7a|armv7|armhf/i.test(name)?"ARMv7":/x86[-_]?64|x64|amd64/i.test(name)?"x64":/\bx86\b|i[3-6]86|win32/i.test(name)?"x86":"";
+ const variant=/portable/i.test(name)?(ru?"Портативная":"Portable"):/setup|installer/i.test(name)?(ru?"Установщик":"Installer"):"";
+ return (ru?"Скачать ":"Download ")+format+([arch,variant].filter(Boolean).length?" · "+[arch,variant].filter(Boolean).join(" · "):"");
+}
+function recommendationDownloadLinks(p,assets,os,ru){
+ const labels=assets.map(a=>recommendationAssetLabel(a,os,ru)),seen=new Map();
+ return assets.map((a,i)=>{
+  const label=labels[i],duplicates=labels.filter(l=>l===label).length;
+  const n=(seen.get(label)||0)+1;seen.set(label,n);
+  const suffix=duplicates>1?" · "+(ru?"Вариант ":"Variant ")+n:"";
+  const link=recommendationLink(label+suffix,a.browser_download_url,"download");link.title=a.name;link.setAttribute("aria-label",label+suffix+" — "+a.name);return link;
+ });
+}
+function recommendationManager(p,base,os,ru){
+ if(!base)return null;
+ if(os==="Android"&&p.slug!=="obtainium"){
+  const box=recommendationPanel("Obtainium",ru?"Добавьте приложение в установленный Obtainium или скопируйте адрес источника.":"Add this app to your installed Obtainium or copy its source URL.");
+  box.append(copyline(base));
+  recommendationActions(box,[recommendationLink(ru?"Открыть в Obtainium":"Open in Obtainium","obtainium://add?url="+encodeURIComponent(base),"external"),recommendationLink(ru?"Получить Obtainium":"Get Obtainium","https://obtainium.imranr.dev/","download")]);return box;
+ }
+ if(recommendationDesktopOS.has(os)&&p.slug!=="updainium"&&p.slug!=="altkeeper"){
+  const box=recommendationPanel(t("manager"),t("managerText"));box.append(copyline(base));
+  recommendationActions(box,[flowUpdainiumAction(ru?"Установить через Updainium":"Install via Updainium","updainium://action/add?url="+encodeURIComponent(base),"install"),flowUpdainiumAction(ru?"Получить Updainium":"Get Updainium","https://github.com/lgg/Updainium","download")]);return box;
+ }
+ if(os==="iOS"){
+  const box=recommendationPanel(ru?"Сайдлоудинг":"Sideloading",ru?"IPA нужно подписать совместимым инструментом. Откройте руководство или установите через уже настроенный менеджер.":"Sign the IPA with a compatible tool. Open the guide or use an already configured manager.");
+  const row=recommendationActions(box,[recommendationLink(ru?"Получить AltStore":"Get AltStore","https://altstore.io/","web"),...(p.slug==="sidestore"?[]:[recommendationLink(ru?"Получить SideStore":"Get SideStore","https://sidestore.io/","web")])]);
+  row.classList.add("recommendation-sideload-guides");return box;
+ }
+ return null;
+}
 function renderRecommendation(p,root,request){
- const ru=lang==="ru",os=platform,site=recommendationWebsite(p),base=p.repo?repoUrl(p):null;
- if((p.os||[]).length){
+ const ru=lang==="ru",os=platform,site=recommendationWebsite(p),base=p.repo?repoUrl(p):null,group=$("detail").dataset.recommendationCategory;
+ const focused=recommendationFocusedGroups.has(group),mobileFocus=focused&&(os==="Android"||os==="iOS");
+ // Host tools such as scrcpy and AltServer still need a genuine desktop platform choice.
+ const platforms=focused?(p.os||[]).filter(name=>name!=="Android"&&name!=="iOS"):(p.os||[]);
+ if(platforms.length&&(!mobileFocus||platforms.length>1)&&(!focused||platforms.length>1)){
   const nav=node("div","recommendation-platforms");nav.setAttribute("role","group");nav.setAttribute("aria-label",ru?"Платформы":"Platforms");
-  for(const name of p.os){
+  for(const name of platforms){
    const b=button("",()=>{if(platform===name)return;detail(p,name);$("detail-body").scrollTop=0;root.querySelector('[data-platform="'+name+'"]')?.focus({preventScroll:true})},"secondary recommendation-platform");
    b.dataset.platform=name;b.setAttribute("aria-pressed",String(name===os));b.append(platformIcon(name),node("span","",name));nav.append(b);
   }
   root.append(nav);
  }
- const official=recommendationOfficialDistribution.has(p.slug)||!p.repo||os==="Web";
- const main=recommendationPanel(official?(ru?"Официальный источник":"Official source"):(ru?"Установка в систему":"Install on the system"),official?(ru?"Используйте официальный источник для получения приложения и инструкций.":"Use the official source for downloads and installation instructions."):undefined);
+ const official=recommendationOfficial(p,os),quick=p.slug==="youtube-transcript-mobile"&&(os==="Android"||os==="iOS");
+ const main=recommendationPanel(ru?"Установка в систему":"Install on the system");
  const links=[];
- if(site)links.push(recommendationLink(site.label==="Quick Install"?(ru?"Быстрая установка":"Quick Install"):(p.slug==="shadowrocket"?"App Store":p.slug==="wasl-bot"?"Telegram":ru?"Веб-сайт":"Website"),site.url,p.slug==="wasl-bot"?"external":"web"));
- if(base)links.push(recommendationLink("GitHub",p.url,"github"),recommendationLink("GitHub Releases",base+"/releases","github"));
- recommendationActions(main,links);root.append(main);
- if(p.slug==="youtube-transcript-mobile"){
-  const install=recommendationPanel(ru?"Установка приложения":"Mobile installation",os==="iOS"?(ru?"Используйте официальную инструкцию по подписи и установке.":"Follow the official signing and installation instructions."):(ru?"Выберите Android-сборку на странице установки.":"Choose the Android build on the installation page."));
-  recommendationActions(install,[recommendationLink(os==="iOS"?"AltStore / SideStore / Feather":"Obtainium / APK","https://lgg.github.io/youtube-transcript-mobile/#"+(os==="iOS"?"ios":"android"),"download")]);root.append(install);
- }else if(base&&!official&&os){
-  const status=node("p","recommendation-release-status",ru?"Проверяем доступные релизы…":"Checking available releases…");main.append(status);
-  // A reserved placeholder avoids rebuilding existing header and glass surfaces when metadata arrives.
-  const managerSlot=node("div","recommendation-manager-slot");root.append(managerSlot);
+ if(official&&site)links.push(recommendationLink(p.slug==="shadowrocket"?"App Store":p.slug==="wasl-bot"?"Telegram":ru?"Веб-сайт":"Website",site.url,p.slug==="wasl-bot"?"external":"web"));
+ if(quick)links.push(recommendationLink(ru?"Руководство по установке":"Installation guide",site.url+"#"+(os==="iOS"?"ios":"android"),"web"));
+ let latest=null;
+ if(base){
+  latest=recommendationLink(ru?"Последний релиз на GitHub":"Latest on GitHub",base+"/releases/latest","github");
+  links.push(latest);
+ }
+ if(!links.length&&p.url)links.push(recommendationLink(ru?"Открыть сайт":"Open website",p.url,"web"));
+ const row=recommendationActions(main,links);root.append(main);
+ if(p.notes?.[os])main.append(node("p","recommendation-note",p.notes[os][ru?1:0]));
+ const manager=(!official||quick)?recommendationManager(p,base,os,ru):null;
+ if(manager)root.append(manager);
+ if(base&&!official&&os){
   releaseData(p.repo).then(data=>{
    if(request!==token||!main.isConnected)return;
-   const hit=data?.find(r=>!r.draft&&!r.prerelease&&Array.isArray(r.assets)&&r.assets.some(a=>recommendationAsset(p,a,os)))||data?.find(r=>!r.draft&&Array.isArray(r.assets)&&r.assets.some(a=>recommendationAsset(p,a,os)));
-   if(!hit){status.textContent=data?(ru?"Подходящий файл релиза не найден. Используйте инструкции проекта.":"No matching release asset found. Follow the project instructions."):(ru?"Не удалось проверить релизы. Откройте GitHub Releases.":"Could not check releases. Open GitHub Releases.");return}
-   status.textContent=hit.tag_name+(hit.prerelease?" · "+t("preview"):"");
+   const stable=data?.filter(r=>!r.draft&&!r.prerelease)||[];
+   const hit=stable.find(r=>Array.isArray(r.assets)&&r.assets.some(a=>recommendationAsset(p,a,os)));
+   if(!hit){
+    if(data&&!stable.length){latest.href=base+"/releases";latest.querySelector("span").textContent=ru?"Релизы на GitHub":"GitHub Releases"}
+    if(data&&stable.length&&!quick)main.append(node("p","recommendation-note",ru?"Выберите подходящий файл или способ установки на GitHub.":"Choose a compatible file or installation method on GitHub."));
+    return;
+   }
    const assets=hit.assets.filter(a=>recommendationAsset(p,a,os));
-   recommendationActions(main,assets.map(a=>recommendationLink(a.name,a.browser_download_url,"download")));
-   if(recommendationDesktopOS.has(os)&&p.slug!=="updainium"&&p.slug!=="altkeeper"){
-    const manager=recommendationPanel(t("manager"),t("managerText"));manager.append(copyline(base));
-    recommendationActions(manager,[flowUpdainiumAction(ru?"Установить через Updainium":"Install via Updainium","updainium://action/add?url="+encodeURIComponent(base),"install"),flowUpdainiumAction("Get Updainium","https://github.com/lgg/Updainium","download")]);managerSlot.replaceWith(manager);
-   }else if(os==="Android"&&p.slug!=="obtainium"){
-    const manager=recommendationPanel("Obtainium",ru?"Добавьте адрес репозитория в Obtainium и выберите подходящий APK.":"Add the repository URL in Obtainium and select a compatible APK.");manager.append(copyline(base));recommendationActions(manager,[recommendationLink("Get Obtainium","https://obtainium.imranr.dev/","download")]);managerSlot.replaceWith(manager);
-   }else managerSlot.remove();
-   if(os==="iOS")main.append(node("p","",ru?"IPA может требовать личной подписи и совместимого способа установки.":"An IPA may require personal signing and a compatible installation method."));
-   initFlowLenses();
+   // Keep the latest action useful for projects publishing platform-specific releases.
+   if(hit!==stable[0]&&typeof hit.html_url==="string"&&hit.html_url.toLowerCase().startsWith((base+"/releases/tag/").toLowerCase()))latest.href=hit.html_url;
+   row.append(...recommendationDownloadLinks(p,assets,os,ru));
+   if(os==="iOS"&&manager&&assets.length===1){
+    const encoded=encodeURIComponent(assets[0].browser_download_url);
+    recommendationActions(manager,[recommendationLink(ru?"Установить через AltStore":"Install via AltStore","altstore://install?url="+encoded,"external"),...(p.slug==="sidestore"?[]:[recommendationLink(ru?"Установить через SideStore":"Install via SideStore","sidestore://install?url="+encoded,"external")])]);
+   }
   });
  }
- if(p.notes?.[os])root.append(recommendationPanel(ru?"Особенности установки":"Installation notes",p.notes[os][ru?1:0]));
  const extra=(p.links||[]).filter(l=>l.url!==p.url&&l.url!==site?.url);
- if(extra.length){const box=recommendationPanel(ru?"Дополнительные ссылки":"Additional links");recommendationActions(box,extra.map(l=>recommendationLink(l.label,l.url,l.url.includes("github.com")?"github":"external")));root.append(box)}
- if(p.screenshots?.length){
+ if(extra.length){
+  const box=focused?main:recommendationPanel(ru?"Дополнительные ссылки":"Additional links");
+  recommendationActions(box,extra.map(l=>recommendationLink(l.label,l.url,l.url.includes("github.com")?"github":"external")));if(!focused)root.append(box);
+ }
+ if(!focused&&p.screenshots?.length){
   const box=panel(t("screens"));box.classList.add("recommendation-screens");
   const sc=node("div","screens");for(const url of p.screenshots){const a=anchor("",url,""),img=node("img");img.alt=p.name+" screenshot";img.loading="lazy";img.decoding="async";img.src=url;img.onerror=()=>{a.remove();if(!sc.children.length)box.remove()};a.append(img);sc.append(a)}box.append(sc);root.append(box);
  }
@@ -563,7 +617,7 @@ function detail(p,chosen){clearFlowLenses();cancelFlowCopies();current=p;const r
 function route(){if(location.hash==="#gists-articles"&&$("community-collections")){history.replaceState(null,"",location.pathname+location.search+"#community-collections");goTo(slideIds().indexOf("community-collections"),false)}if(location.hash==="#efficiency-tools"&&$("apps-widgets")){history.replaceState(null,"",location.pathname+location.search+"#apps-widgets");goTo(slideIds().indexOf("apps-widgets"),false)}const params=new URLSearchParams(location.hash.slice(1));const slug=params.get("project"),deckId=params.get("deck")||"";const p=catalog.find(x=>x.slug===slug);const dialog=$("detail");
 if(p&&!projectDetailEnabled(p,deckId)){location.replace(projectDestination(p));return}
 
-if(p){const deckChanged=dialog.dataset.deck!==deckId;dialog.dataset.deck=deckId;if(!dialog.open){if(glassDesktopDetail()&&slideIds()[slideIndex]!==deckId)goTo(slideIds().indexOf(deckId),false);detail(p);fitFlowDialog();dialog.showModal();dialog.scrollTop=0;$("detail-body").scrollTop=0;$("back").focus({preventScroll:true})}else if(current!==p||deckChanged){clearFlowLight();detail(p);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}}else if(dialog.open){clearFlowLight();clearFlowLenses();cancelFlowCopies();dialog.close();delete dialog.dataset.deck;dialog.style.removeProperty("--flow-dialog-width");current=null;token++;previous?.focus({preventScroll:true})}}
+if(p){const group=deckId==="forks-recommendations"?recommendationCategory(p,params.get("category")||pageState.get(deckId)?.filter):"";const deckChanged=dialog.dataset.deck!==deckId||dialog.dataset.recommendationCategory!==group;dialog.dataset.deck=deckId;dialog.dataset.recommendationCategory=group;if(!dialog.open){if(glassDesktopDetail()&&slideIds()[slideIndex]!==deckId)goTo(slideIds().indexOf(deckId),false);detail(p);fitFlowDialog();dialog.showModal();dialog.scrollTop=0;$("detail-body").scrollTop=0;$("back").focus({preventScroll:true})}else if(current!==p||deckChanged){clearFlowLight();detail(p);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}}else if(dialog.open){clearFlowLight();clearFlowLenses();cancelFlowCopies();dialog.close();delete dialog.dataset.deck;delete dialog.dataset.recommendationCategory;dialog.style.removeProperty("--flow-dialog-width");current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("click",e=>{if(!glassDesktopDetail()||e.target!==$("detail"))return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
 const flowDesktopMedia=matchMedia("(min-width: 701px)");
 flowDesktopMedia.addEventListener("change",()=>{const dialog=$("detail");if(dialog.open&&glassDeck(dialog.dataset.deck)&&current){detail(current);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}});
@@ -608,7 +662,7 @@ window.addEventListener("blur",clearFlowLight);
 window.addEventListener("resize",()=>{if(flowDialog.open)fitFlowDialog();clearFlowLight()},{passive:true});
 flowReduceMotion.addEventListener("change",clearFlowLight);
 
-fetch("catalog.json?v=0.2.79").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.80").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
