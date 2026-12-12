@@ -449,15 +449,23 @@ function flowLauncherWebsite(p){
  return a;
 }
 function flowUpdainiumAction(label,url,glyph){
- const a=flowDownloadAction(label,url,glyph);
- a.classList.add("flow-updainium-action");
+ const a=flowDownloadAction(label,url,glyph==="install"?"external":"download");
+ a.classList.add("flow-updainium-action",glyph==="install"?"flow-updainium-install":"flow-updainium-get");
  const project=catalog.find(p=>p.slug==="updainium"),mark=a.querySelector("svg");
- if(project?.icon&&mark){
-  const badge=node("span","flow-updainium-mark"),image=node("img");
-  badge.setAttribute("aria-hidden","true");image.alt="";image.decoding="async";image.src=project.icon;
-  mark.replaceWith(badge);badge.append(mark,image);
-  image.onload=()=>badge.classList.add("has-image");
-  image.onerror=()=>image.remove();
+ if(mark){
+  const badge=node("span","flow-updainium-mark");
+  badge.setAttribute("aria-hidden","true");
+  const symbol=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  symbol.setAttribute("viewBox","0 0 24 24");symbol.setAttribute("fill","none");symbol.setAttribute("stroke","currentColor");symbol.setAttribute("stroke-width","1.9");symbol.setAttribute("stroke-linecap","round");symbol.setAttribute("stroke-linejoin","round");symbol.setAttribute("class","flow-updainium-symbol");
+  symbol.innerHTML=glyph==="install"?'<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8m-4-4v4m-4-11 3 3 5-6"/>':'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>';
+  mark.replaceWith(badge);
+  if(project?.icon){
+   const image=node("img");image.alt="";image.decoding="async";image.src=project.icon;
+   image.onload=()=>badge.classList.add("has-image");
+   image.onerror=()=>image.remove();
+   badge.append(image);
+  }
+  badge.append(symbol);
  }
  return a;
 }
@@ -465,11 +473,11 @@ function renderFlowLauncherInstall(p,root){
  const ru=lang==="ru",base=repoUrl(p);
  const system=panel(ru?"Установка в систему":"Install on the system");
  const systemActions=node("div","flow-manual-actions");
- systemActions.append(flowDownloadAction("GitHub Releases",base+"/releases","github"),flowDownloadAction(ru?"Скачать .exe":"Download .exe",base+"/releases/latest/download/Flow-Launcher-Setup.exe","download"));
+ systemActions.append(flowDownloadAction("GitHub Releases",base+"/releases","github"),flowDownloadAction(ru?"Скачать setup.exe":"Load setup.exe",base+"/releases/latest/download/Flow-Launcher-Setup.exe","download"));
  system.append(systemActions);
  const manager=panel(t("manager"),t("managerText")),managerActions=node("div","flow-manual-actions");
- managerActions.append(flowUpdainiumAction("Open Updainium","updainium://action/add?url="+encodeURIComponent(base),"external"),flowUpdainiumAction("Get Updainium","https://github.com/lgg/Updainium","download"));
- manager.append(managerActions,copyline(base));
+ managerActions.append(flowUpdainiumAction(ru?"Установить через Updainium":"Install via Updainium","updainium://action/add?url="+encodeURIComponent(base),"install"),flowUpdainiumAction(ru?"Получить Updainium":"Get Updainium","https://github.com/lgg/Updainium","download"));
+ manager.append(copyline(base),managerActions);
  for(const section of [system,manager])section.classList.add("flow-install-panel","flow-launcher-install");
  root.append(system,manager);
 }
@@ -523,7 +531,7 @@ window.addEventListener("blur",clearFlowLight);
 window.addEventListener("resize",()=>{if(flowDialog.open)fitFlowDialog();clearFlowLight()},{passive:true});
 flowReduceMotion.addEventListener("change",clearFlowLight);
 
-fetch("catalog.json?v=0.2.77").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.78").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */

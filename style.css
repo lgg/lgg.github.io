@@ -1276,13 +1276,15 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action .flow-star-shine{background:radial-gradient(ellipse at center,#72c7ff70,transparent 71%)}
  #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-action .flow-star-shine{background:radial-gradient(ellipse at center,#78e7bb55,transparent 71%)}
  #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark{display:grid;place-items:center;position:relative;width:22px;height:22px;flex:none;z-index:1}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark.has-image{width:34px;grid-template-columns:18px 16px;gap:0}
  #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark>svg,#detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark>img{grid-area:1/1;width:22px;height:22px;object-fit:contain;transition:filter .42s,opacity .42s,transform .42s}
  #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark>img{opacity:0;filter:grayscale(1);border-radius:5px}
- #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark.has-image>svg{opacity:0}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark.has-image>svg{grid-area:1/2;width:16px;height:16px;opacity:.85}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark.has-image>img{grid-area:1/1;width:18px;height:18px}
  #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-mark.has-image>img{opacity:.76}
  #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-action:is(:hover,:focus-visible) .flow-updainium-mark.has-image>img{opacity:1;filter:grayscale(0) drop-shadow(0 0 4px #78e7bb65);transform:scale(1.08)}
  #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-updainium-action:is(:hover,:focus-visible) .flow-updainium-mark>svg{color:#78e7bb;filter:drop-shadow(0 0 4px #78e7bb65)}
- #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-launcher-install>.copyline{margin-top:14px}
+ #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-launcher-install>.copyline{margin:8px 0 14px}
  :root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-launcher-detail .flow-website-action{background:linear-gradient(145deg,#ffffff8c,#e3e7ef30);border-color:#727e9840;box-shadow:inset 0 1px 0 #ffffffaf,0 4px 14px #212b4710}
 }
 @media(min-width:701px) and (prefers-reduced-motion:reduce){
