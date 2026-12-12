@@ -18,7 +18,7 @@ let iconSerial=0;
 function icon(name){const el=document.createElementNS("http://www.w3.org/2000/svg","svg");const key="glass-icon-"+(++iconSerial);for(const [k,v] of Object.entries({viewBox:"0 0 32 32",class:"glass-glyph","aria-hidden":"true",focusable:"false"}))el.setAttribute(k,v);el.dataset.glyph=name;el.innerHTML='<defs><linearGradient id="'+key+'-fill" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#f0f2f6" stop-opacity=".34"/><stop offset=".45" stop-color="#a4a9b5" stop-opacity=".13"/><stop offset="1" stop-color="#5a606e" stop-opacity=".19"/></linearGradient><linearGradient id="'+key+'-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f9ff" stop-opacity=".91"/><stop offset=".53" stop-color="#b5bbc8" stop-opacity=".66"/><stop offset="1" stop-color="#737b8b" stop-opacity=".72"/></linearGradient></defs>'+ (glassGlyphs[name]||glassGlyphs.external);for(const part of el.querySelectorAll(".volume")){part.setAttribute("fill","url(#"+key+"-fill)");part.setAttribute("stroke","url(#"+key+"-edge)");part.setAttribute("stroke-width","1.1")}for(const part of el.querySelectorAll(".pipe")){part.setAttribute("fill","none");part.setAttribute("stroke","url(#"+key+"-edge)");part.setAttribute("stroke-width","2.1");part.setAttribute("stroke-linecap","round");part.setAttribute("stroke-linejoin","round")}if(["featured","dev","efficiency","apps","collections","articles","flow","forks"].includes(name)){const fill=el.querySelector("#"+key+"-fill");const stops=fill.querySelectorAll("stop");stops[0].setAttribute("stop-opacity",".48");stops[1].setAttribute("stop-opacity",".13");stops[2].setAttribute("stop-opacity",".26");el.classList.add("category-glyph")}if(name==="github"){const mark=el.querySelector(".volume");mark.setAttribute("fill","currentColor");mark.setAttribute("fill-opacity",".92");mark.setAttribute("stroke","none");el.querySelector(".glint")?.remove()}return el}
 const groups={"Android Dev":"Android Dev","Efficiency":"Эффективность","Voice":"Голос","Media":"Медиа","iOS Sideloading":"Сайдлоудинг iOS","Efficiency Tools":"Инструменты эффективности","Community & Preservation":"Сообщество и сохранение","Curated Collections":"Коллекции","Apps & Widgets":"Приложения и виджеты","Developer Tools":"Инструменты разработчика","Flow Launcher Plugins":"Плагины Flow Launcher","Gists & Articles":"Статьи и Gists","Forks & Recommendations":"Форки и рекомендации","Desktop Applications":"Десктопные приложения","Mobile Applications":"Мобильные приложения","Browser Extensions":"Расширения браузера","Web Applications & Games":"Веб-приложения и игры","My Modified Forks":"Мои форки","Recommended Projects":"Рекомендации"};
 function get(k,d){try{return localStorage.getItem(k)||d}catch{return d}}function save(k,v){try{localStorage.setItem(k,v)}catch{}}
-let lang=get("lgg-lang",/^ru\b/i.test(navigator.language)?"ru":"en"),theme=get("lgg-theme","dark"),catalog=[],category="all",current=null,platform=null,previous=null,token=0;const releases=new Map();
+let lang=get("lgg-lang",/^ru\b/i.test(navigator.language)?"ru":"en"),theme=get("lgg-theme-choice","dark"),catalog=[],category="all",current=null,platform=null,previous=null,token=0;const releases=new Map();
 const t=k=>tr[k]?.[lang==="ru"?1:0]||k, label=s=>["Forks & Recommendations","Forks & My Recommendations"].includes(s)?(lang==="ru"?"Мои рекомендации":"My Recommendations"):lang==="ru"?(groups[s]||s):s, desc=p=>lang==="ru"?p.descriptionRu||p.description:p.description;
 function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function anchor(txt,url,cls="secondary",glyph){const a=node("a",cls);a.href=url;const clean=txt.replace(/\s*↗\s*$/,"");if(clean){a.append(node("span","",clean));if(glyph||txt.endsWith("↗"))a.append(icon(glyph||"external"))}return a}
@@ -38,8 +38,8 @@ const decks=[
 const deckTitle=d=>d.title[lang==="ru"?1:0];
 const deckDescription=d=>d.description[lang==="ru"?1:0];
 const pageState=new Map();let slideIndex=0,slideObserver=null,searchOpen=false;
-function setTheme(){if(theme!=="dark"&&theme!=="light"){theme=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";save("lgg-theme",theme)}document.documentElement.dataset.theme=theme;const next=theme==="dark"?"light":"dark";const name=next==="light"?(lang==="ru"?"Включить светлую тему":"Switch to light theme"):(lang==="ru"?"Включить тёмную тему":"Switch to dark theme");$("theme").replaceChildren(icon(next==="light"?"sun":"moon"));$("theme").title=name;$("theme").setAttribute("aria-label",name)}
-$("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";save("lgg-theme",theme);setTheme()};setTheme();
+function setTheme(){if(theme!=="dark"&&theme!=="light"){theme="dark"}document.documentElement.dataset.theme=theme;const next=theme==="dark"?"light":"dark";const name=next==="light"?(lang==="ru"?"Включить светлую тему":"Switch to light theme"):(lang==="ru"?"Включить тёмную тему":"Switch to dark theme");$("theme").replaceChildren(icon(next==="light"?"sun":"moon"));$("theme").title=name;$("theme").setAttribute("aria-label",name)}
+$("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";save("lgg-theme-choice",theme);setTheme()};setTheme();
 Object.assign(tr,{catalogTitle:["Project collection","Коллекция проектов"],home:["Overview","Обзор"]});
 function flag(code){const el=document.createElementNS("http://www.w3.org/2000/svg","svg");const id="flag-"+(++iconSerial);for(const [k,v] of Object.entries({viewBox:"0 0 36 28",class:"language-flag","aria-hidden":"true",focusable:"false"}))el.setAttribute(k,v);const content=code==="ru"?'<rect width="36" height="28" fill="#edf0f4"/><path d="M0 9.3h36v9.4H0Z" fill="#345db4"/><path d="M0 18.7h36V28H0Z" fill="#c94b55"/>':'<rect width="36" height="28" fill="#edf0f4"/><rect y="0.000" width="36" height="2.154" fill="#c64c58"/><rect y="4.308" width="36" height="2.154" fill="#c64c58"/><rect y="8.615" width="36" height="2.154" fill="#c64c58"/><rect y="12.923" width="36" height="2.154" fill="#c64c58"/><rect y="17.231" width="36" height="2.154" fill="#c64c58"/><rect y="21.538" width="36" height="2.154" fill="#c64c58"/><rect y="25.846" width="36" height="2.154" fill="#c64c58"/><rect width="15.3" height="15.1" fill="#3e527f"/><circle cx="1.70" cy="1.10" r=".43" fill="#f3f3f4"/><circle cx="4.05" cy="1.10" r=".43" fill="#f3f3f4"/><circle cx="6.40" cy="1.10" r=".43" fill="#f3f3f4"/><circle cx="8.75" cy="1.10" r=".43" fill="#f3f3f4"/><circle cx="11.10" cy="1.10" r=".43" fill="#f3f3f4"/><circle cx="13.45" cy="1.10" r=".43" fill="#f3f3f4"/><circle cx="2.85" cy="2.62" r=".43" fill="#f3f3f4"/><circle cx="5.20" cy="2.62" r=".43" fill="#f3f3f4"/><circle cx="7.55" cy="2.62" r=".43" fill="#f3f3f4"/><circle cx="9.90" cy="2.62" r=".43" fill="#f3f3f4"/><circle cx="12.25" cy="2.62" r=".43" fill="#f3f3f4"/><circle cx="1.70" cy="4.14" r=".43" fill="#f3f3f4"/><circle cx="4.05" cy="4.14" r=".43" fill="#f3f3f4"/><circle cx="6.40" cy="4.14" r=".43" fill="#f3f3f4"/><circle cx="8.75" cy="4.14" r=".43" fill="#f3f3f4"/><circle cx="11.10" cy="4.14" r=".43" fill="#f3f3f4"/><circle cx="13.45" cy="4.14" r=".43" fill="#f3f3f4"/><circle cx="2.85" cy="5.66" r=".43" fill="#f3f3f4"/><circle cx="5.20" cy="5.66" r=".43" fill="#f3f3f4"/><circle cx="7.55" cy="5.66" r=".43" fill="#f3f3f4"/><circle cx="9.90" cy="5.66" r=".43" fill="#f3f3f4"/><circle cx="12.25" cy="5.66" r=".43" fill="#f3f3f4"/><circle cx="1.70" cy="7.18" r=".43" fill="#f3f3f4"/><circle cx="4.05" cy="7.18" r=".43" fill="#f3f3f4"/><circle cx="6.40" cy="7.18" r=".43" fill="#f3f3f4"/><circle cx="8.75" cy="7.18" r=".43" fill="#f3f3f4"/><circle cx="11.10" cy="7.18" r=".43" fill="#f3f3f4"/><circle cx="13.45" cy="7.18" r=".43" fill="#f3f3f4"/><circle cx="2.85" cy="8.70" r=".43" fill="#f3f3f4"/><circle cx="5.20" cy="8.70" r=".43" fill="#f3f3f4"/><circle cx="7.55" cy="8.70" r=".43" fill="#f3f3f4"/><circle cx="9.90" cy="8.70" r=".43" fill="#f3f3f4"/><circle cx="12.25" cy="8.70" r=".43" fill="#f3f3f4"/><circle cx="1.70" cy="10.22" r=".43" fill="#f3f3f4"/><circle cx="4.05" cy="10.22" r=".43" fill="#f3f3f4"/><circle cx="6.40" cy="10.22" r=".43" fill="#f3f3f4"/><circle cx="8.75" cy="10.22" r=".43" fill="#f3f3f4"/><circle cx="11.10" cy="10.22" r=".43" fill="#f3f3f4"/><circle cx="13.45" cy="10.22" r=".43" fill="#f3f3f4"/><circle cx="2.85" cy="11.74" r=".43" fill="#f3f3f4"/><circle cx="5.20" cy="11.74" r=".43" fill="#f3f3f4"/><circle cx="7.55" cy="11.74" r=".43" fill="#f3f3f4"/><circle cx="9.90" cy="11.74" r=".43" fill="#f3f3f4"/><circle cx="12.25" cy="11.74" r=".43" fill="#f3f3f4"/><circle cx="1.70" cy="13.26" r=".43" fill="#f3f3f4"/><circle cx="4.05" cy="13.26" r=".43" fill="#f3f3f4"/><circle cx="6.40" cy="13.26" r=".43" fill="#f3f3f4"/><circle cx="8.75" cy="13.26" r=".43" fill="#f3f3f4"/><circle cx="11.10" cy="13.26" r=".43" fill="#f3f3f4"/><circle cx="13.45" cy="13.26" r=".43" fill="#f3f3f4"/>';el.innerHTML='<defs><clipPath id="'+id+'"><rect x="1" y="3" width="34" height="22" rx="5"/></clipPath><linearGradient id="'+id+'-shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".13"/></linearGradient></defs><g clip-path="url(#'+id+')">'+content+'<rect width="36" height="28" fill="url(#'+id+'-shine)"/></g><rect x="1.5" y="3.5" width="33" height="21" rx="4.5" stroke="#fff" stroke-opacity=".34" fill="none"/>';return el}
 function closeLanguage(focus=false){$("language-menu").hidden=true;$("lang").setAttribute("aria-expanded","false");if(focus)$("lang").focus({preventScroll:true})}
@@ -79,7 +79,7 @@ function flowCopyButton(value,label,cls){
  b.dataset.state="idle";b.title=label;b.setAttribute("aria-label",label);
  let active=null;
  b.onclick=()=>{
-  if(active||!flowDesktopDetail())return;
+  if(active||!glassDesktopDetail())return;
   const ru=lang==="ru",reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,started=performance.now();
   const alert=$("flow-copy-error");
   if(alert.dataset.owner===id){alert.hidden=true;alert.textContent="";delete alert.dataset.owner}
@@ -93,7 +93,7 @@ function flowCopyButton(value,label,cls){
    if(task.cancelled||task.settled)return;
    task.settled=true;clearTimeout(task.deadline);
    task.timer=setTimeout(()=>{
-    if(task.cancelled||!b.isConnected||!$("detail").open||!flowDesktopDetail()){task.cancel();return}
+    if(task.cancelled||!b.isConnected||!$("detail").open||!glassDesktopDetail()){task.cancel();return}
     b.dataset.state=ok?"success":"error";b.removeAttribute("aria-busy");
     status.textContent=ok?(ru?"Скопировано":"Copied"):(ru?"Ошибка копирования":"Copy failed");
     if(!ok){alert.dataset.owner=id;alert.textContent=flowCopyReason(error);alert.hidden=false}
@@ -140,7 +140,7 @@ function flowGlassAction(a){
 }
 function copyline(s){
  const el=node("div","copyline"),code=node("code","",s);
- if(flowDesktopDetail()){
+ if(glassDesktopDetail()){
   el.classList.add("flow-copy-row");
   const field=node("div","flow-command-field");field.append(code);
   el.append(flowCopyButton(()=>s,t("copy"),"icon-btn glass"),field);
@@ -149,7 +149,7 @@ function copyline(s){
 }
 // Detail dialogs are opt-in during the staged redesign. Use deck IDs, project slugs,
 // or "deck-id:project-slug" to enable one specific card without affecting cross-listings.
-const projectDetails={decks:new Set(["community-collections","flow-plugins","forks-recommendations"]),projects:new Set(),cards:new Set()};
+const projectDetails={decks:new Set(["flow-plugins","forks-recommendations"]),projects:new Set(),cards:new Set()};
 function projectDetailEnabled(p,deckId=""){return projectDetails.projects.has(p.slug)||projectDetails.decks.has(deckId)||projectDetails.cards.has(deckId+":"+p.slug)}
 function projectDestination(p){
  if(p.repo)return repoUrl(p);
@@ -403,7 +403,7 @@ function trimFlowLenses(){
 }
 function updateFlowLenses(){
  flowLensFrame=0;
- if(!flowDesktopDetail()||!$("detail").open||flowLensReduced.matches)return;
+ if(!glassDesktopDetail()||!$("detail").open||flowLensReduced.matches)return;
  // Read all geometry before writing filters to avoid layout thrashing.
  const sizes=flowLensPanels.map(p=>({p,w:Math.round(p.clientWidth),h:Math.round(p.clientHeight),r:Math.max(1,parseFloat(getComputedStyle(p).borderTopLeftRadius)||22)}));
  for(const {p,w,h,r} of sizes){
@@ -422,7 +422,7 @@ function scheduleFlowLenses(delay=0){
  flowLensTimer=setTimeout(()=>{flowLensTimer=0;flowLensFrame=requestAnimationFrame(updateFlowLenses)},wait);
 }
 function initFlowLenses(){
- clearFlowLenses();if(!flowLensSupported||!flowDesktopDetail()||flowLensReduced.matches||typeof ResizeObserver==="undefined")return;
+ clearFlowLenses();if(!flowLensSupported||!glassDesktopDetail()||flowLensReduced.matches||typeof ResizeObserver==="undefined")return;
  flowLensPanels=[...$("detail-body").querySelectorAll(".flow-install-panel")];if(!flowLensPanels.length)return;
  // Never build/attach a heavy displacement filter during the entrance transition.
  flowLensReadyAt=performance.now()+(matchMedia("(prefers-reduced-motion: reduce)").matches?0:190);
@@ -441,7 +441,7 @@ function initFlowLenses(){
  });
  for(const p of flowLensPanels)flowLensObserver.observe(p);scheduleFlowLenses();
 }
-flowLensReduced.addEventListener("change",()=>{if($("detail").open&&flowDesktopDetail())initFlowLenses()});
+flowLensReduced.addEventListener("change",()=>{if($("detail").open&&glassDesktopDetail())initFlowLenses()});
 function flowLauncherWebsite(p){
  const link=p.links.find(l=>l.label==="Website");if(!link)return null;
  const a=flowDownloadAction(lang==="ru"?"Веб-сайт":"Website",link.url,"web");
@@ -481,15 +481,92 @@ function renderFlowLauncherInstall(p,root){
  for(const section of [system,manager])section.classList.add("flow-install-panel","flow-launcher-install");
  root.append(system,manager);
 }
-function flowDesktopDetail(){return $("detail").dataset.deck==="flow-plugins"&&matchMedia("(min-width: 701px)").matches}
-function detail(p,chosen){clearFlowLenses();cancelFlowCopies();current=p;const request=++token;platform=chosen||(flowDesktopDetail()?"Windows":detect());const root=$("detail-body");root.replaceChildren();const launcherDetail=flowDesktopDetail()&&p.slug==="flow-launcher";root.classList.toggle("flow-launcher-detail",launcherDetail);const isApp=["desktop","flow","mobile","extension"].includes(p.type);const resource=isApp?null:resourceAction(p);root.classList.toggle("resource-detail",!isApp);const h=node("section","detail-hero");h.append(logo(p),node("h1","",p.name),node("p","detail-description",collectionCalls[p.slug]?.[lang==="ru"?1:0]||desc(p)));h.querySelector("h1").id="detail-title";const actions=node("div","detail-actions");const view=resource?anchor(resource.label,resource.url,"primary",resource.url.includes("github.com")?"github":"external"):anchor(t("viewRepo"),p.group.includes("Forks")&&p.repo?repoUrl(p):p.url,p.group.includes("Forks")?"primary":"secondary","github");view.classList.add("detail-view-repo");actions.append(view);if($("detail").dataset.deck==="flow-plugins"){const label=lang==="ru"?"Копировать ссылку на проект":"Copy project link";actions.append(flowDesktopDetail()?flowCopyButton(()=>location.href,label,"icon-btn glass share-link flow-copy-link"):iconButton("copy",label,()=>copy(location.href),"icon-btn glass share-link flow-copy-link"))}actions.append(flowDesktopDetail()?flowStarLink(p):starLink(p),iconButton("link",t("share"),()=>copy(location.href),"icon-btn glass share-link detail-share-link"));if(launcherDetail){const website=flowLauncherWebsite(p);if(website)actions.append(website)}h.append(actions);root.append(h);if(launcherDetail){renderFlowLauncherInstall(p,root);initFlowLenses();return}if(flowDesktopDetail()&&p.type==="flow"){renderFlowInstall(p,root,request);initFlowLenses();return}if(isApp){const nav=node("div","platforms");nav.setAttribute("aria-label","Platform");for(const os of ["Windows","macOS","Linux","Android","iOS","Web"]){const b=button("",()=>{const scroll=$("detail").scrollTop;detail(p,os);$("detail").scrollTop=scroll;root.querySelector('.platforms [aria-pressed="true"]')?.focus({preventScroll:true})});b.append(platformIcon(os));b.title=os;b.setAttribute("aria-label",os);b.setAttribute("aria-pressed",String(platform===os));if(!p.os.includes(os)){b.classList.add("not-supported");b.title=os+" — "+t("unsupported");b.setAttribute("aria-label",b.title)}nav.append(b)}root.append(nav);if(!p.os.includes(platform)){root.append(panel(platform,t("unsupported")))}else if(p.type==="flow"){const box=panel(t("flow"),t("flowText"));if(p.repo==="lgg/Flow.Launcher.Plugin.GitHubPluginManager")box.append(copyline("pm install https://github.com/lgg/Flow.Launcher.Plugin.GitHubPluginManager/releases/latest/download/Flow.Launcher.Plugin.GitHubPluginManager.zip"));else box.append(copyline("ghpm install "+p.repo),anchor("Get GitHub Plugin Manager ↗","https://github.com/lgg/Flow.Launcher.Plugin.GitHubPluginManager"));root.append(box,panel(t("store"),t("storeText")));const manual=panel(t("manual"),t("manualFlow"));manual.append(anchor(t("downloads"),repoUrl(p)+"/releases"));root.append(manual)}else if(p.type==="mobile"){if(p.repo==="lgg/youtube-transcript-mobile"){const box=panel(t("mobile"),t("mobileText"));box.append(anchor(platform==="Android"?"Obtainium / APK ↗":"AltStore / SideStore / Feather ↗","https://lgg.github.io/youtube-transcript-mobile/#"+(platform==="Android"?"android":"ios"),"primary"));root.append(box)}else{const box=panel("Obtainium",lang==="ru"?"Добавьте адрес репозитория в Obtainium и выберите совместимый APK.":"Add the repository URL in Obtainium and choose a compatible APK.");box.append(copyline(repoUrl(p)),anchor("Get Obtainium ↗","https://obtainium.imranr.dev/"));root.append(box);const downloads=panel(t("release"),t("loading"));root.append(downloads);populateDownloads(p,platform,downloads,request)}}else if(p.type==="extension"){const box=panel(t("extension"),t("extensionText"));root.append(box)}else if(platform==="Web"||platform==="iOS"||platform==="Android"){const l=p.links.find(l=>l.url.includes("github.io"));if(l){const box=panel(t("install"));box.append(anchor(l.label+" ↗",l.url,"primary"));root.append(box)}}else{if(["Windows","macOS","Linux"].includes(platform)&&p.repo!=="lgg/Updainium"&&p.repo!=="BartolomeoRusso9/altkeeper"){const box=panel(t("manager"),t("managerText"));box.append(anchor("Open Updainium ↗","updainium://action/add?url="+encodeURIComponent(repoUrl(p)),"primary"),copyline(repoUrl(p)),anchor("Get Updainium ↗","https://github.com/lgg/Updainium"));root.append(box)}const box=panel(t("release"),t("loading"));root.append(box);populateDownloads(p,platform,box,request)}}if(p.notes?.[platform]&&p.os.includes(platform)){const box=panel(t("manual"),p.notes[platform][lang==="ru"?1:0]);root.append(box)}if(p.screenshots.length){const box=panel(t("screens"));const sc=node("div","screens");for(const url of p.screenshots){const a=anchor("",url,"");const img=node("img");img.alt=p.name+" screenshot";img.loading="lazy";img.src=url;img.onerror=()=>{a.remove();if(!sc.children.length)box.remove()};a.append(img);sc.append(a)}box.append(sc);root.append(box)}const extraLinks=p.links.filter(l=>l.url!==p.url&&l.url!==resource?.url);if(extraLinks.length){const links=panel(lang==="ru"?"Ссылки":"Project links");for(const l of extraLinks)links.append(anchor(p.slug==="wasl-bot"&&l.label==="Telegram channel"&&lang==="ru"?"Telegram-канал":l.label,l.url,"secondary",l.url.includes("github.com")?"github":"external"));root.append(links)}}
+function glassDeck(id){return id==="flow-plugins"||id==="forks-recommendations"}
+function glassDesktopDetail(){return glassDeck($("detail").dataset.deck)&&matchMedia("(min-width: 701px)").matches}
+function recommendationDesktopDetail(){return $("detail").dataset.deck==="forks-recommendations"&&glassDesktopDetail()}
+// Recommendation rendering is data-driven: platform support, project links and release assets
+// are authoritative. Never manufacture a direct download or a package-manager command.
+const recommendationDesktopOS=new Set(["Windows","macOS","Linux"]);
+const recommendationOfficialDistribution=new Set(["vlc","cider","spacedesk","shadowrocket","wasl-bot","happ","altserver"]);
+function recommendationPlatform(p){
+ const os=p.os||[],system=detect();
+ return os.includes(system)?system:os[0]||"";
+}
+function recommendationWebsite(p){
+ return (p.links||[]).find(l=>l.label==="Website"||l.label==="Quick Install")||(!p.repo?{url:p.url,label:"Website"}:null);
+}
+function recommendationHeader(p,actions){
+ const site=recommendationWebsite(p);
+ if(p.repo&&site){
+  const a=flowDownloadAction(lang==="ru"?"Веб-сайт":"Website",site.url,"web");a.classList.add("flow-website-action");actions.append(a);
+ }
+}
+function recommendationPanel(title,description){
+ const box=panel(title,description);box.classList.add("flow-install-panel");return box;
+}
+function recommendationActions(box,items){
+ const row=node("div","flow-manual-actions");for(const item of items)row.append(item);box.append(row);return row;
+}
+function recommendationLink(label,url,glyph="external"){return flowDownloadAction(label,url,glyph)}
+function recommendationAsset(p,a,os){
+ return typeof a.name==="string"&&typeof a.browser_download_url==="string"&&a.browser_download_url.toLowerCase().startsWith((repoUrl(p)+"/releases/download/").toLowerCase())&&assetMatches(a.name,os);
+}
+function renderRecommendation(p,root,request){
+ const ru=lang==="ru",os=platform,site=recommendationWebsite(p),base=p.repo?repoUrl(p):null;
+ if((p.os||[]).length){
+  const nav=node("div","recommendation-platforms");nav.setAttribute("role","group");nav.setAttribute("aria-label",ru?"Платформы":"Platforms");
+  for(const name of p.os){
+   const b=button("",()=>{if(platform===name)return;detail(p,name);$("detail-body").scrollTop=0;root.querySelector('[data-platform="'+name+'"]')?.focus({preventScroll:true})},"secondary recommendation-platform");
+   b.dataset.platform=name;b.setAttribute("aria-pressed",String(name===os));b.append(platformIcon(name),node("span","",name));nav.append(b);
+  }
+  root.append(nav);
+ }
+ const official=recommendationOfficialDistribution.has(p.slug)||!p.repo||os==="Web";
+ const main=recommendationPanel(official?(ru?"Официальный источник":"Official source"):(ru?"Установка в систему":"Install on the system"),official?(ru?"Используйте официальный источник для получения приложения и инструкций.":"Use the official source for downloads and installation instructions."):undefined);
+ const links=[];
+ if(site)links.push(recommendationLink(site.label==="Quick Install"?(ru?"Быстрая установка":"Quick Install"):(p.slug==="shadowrocket"?"App Store":p.slug==="wasl-bot"?"Telegram":ru?"Веб-сайт":"Website"),site.url,p.slug==="wasl-bot"?"external":"web"));
+ if(base)links.push(recommendationLink("GitHub",p.url,"github"),recommendationLink("GitHub Releases",base+"/releases","github"));
+ recommendationActions(main,links);root.append(main);
+ if(p.slug==="youtube-transcript-mobile"){
+  const install=recommendationPanel(ru?"Установка приложения":"Mobile installation",os==="iOS"?(ru?"Используйте официальную инструкцию по подписи и установке.":"Follow the official signing and installation instructions."):(ru?"Выберите Android-сборку на странице установки.":"Choose the Android build on the installation page."));
+  recommendationActions(install,[recommendationLink(os==="iOS"?"AltStore / SideStore / Feather":"Obtainium / APK","https://lgg.github.io/youtube-transcript-mobile/#"+(os==="iOS"?"ios":"android"),"download")]);root.append(install);
+ }else if(base&&!official&&os){
+  const status=node("p","recommendation-release-status",ru?"Проверяем доступные релизы…":"Checking available releases…");main.append(status);
+  // A reserved placeholder avoids rebuilding existing header and glass surfaces when metadata arrives.
+  const managerSlot=node("div","recommendation-manager-slot");root.append(managerSlot);
+  releaseData(p.repo).then(data=>{
+   if(request!==token||!main.isConnected)return;
+   const hit=data?.find(r=>!r.draft&&!r.prerelease&&Array.isArray(r.assets)&&r.assets.some(a=>recommendationAsset(p,a,os)))||data?.find(r=>!r.draft&&Array.isArray(r.assets)&&r.assets.some(a=>recommendationAsset(p,a,os)));
+   if(!hit){status.textContent=data?(ru?"Подходящий файл релиза не найден. Используйте инструкции проекта.":"No matching release asset found. Follow the project instructions."):(ru?"Не удалось проверить релизы. Откройте GitHub Releases.":"Could not check releases. Open GitHub Releases.");return}
+   status.textContent=hit.tag_name+(hit.prerelease?" · "+t("preview"):"");
+   const assets=hit.assets.filter(a=>recommendationAsset(p,a,os));
+   recommendationActions(main,assets.map(a=>recommendationLink(a.name,a.browser_download_url,"download")));
+   if(recommendationDesktopOS.has(os)&&p.slug!=="updainium"&&p.slug!=="altkeeper"){
+    const manager=recommendationPanel(t("manager"),t("managerText"));manager.append(copyline(base));
+    recommendationActions(manager,[flowUpdainiumAction(ru?"Установить через Updainium":"Install via Updainium","updainium://action/add?url="+encodeURIComponent(base),"install"),flowUpdainiumAction("Get Updainium","https://github.com/lgg/Updainium","download")]);managerSlot.replaceWith(manager);
+   }else if(os==="Android"&&p.slug!=="obtainium"){
+    const manager=recommendationPanel("Obtainium",ru?"Добавьте адрес репозитория в Obtainium и выберите подходящий APK.":"Add the repository URL in Obtainium and select a compatible APK.");manager.append(copyline(base));recommendationActions(manager,[recommendationLink("Get Obtainium","https://obtainium.imranr.dev/","download")]);managerSlot.replaceWith(manager);
+   }else managerSlot.remove();
+   if(os==="iOS")main.append(node("p","",ru?"IPA может требовать личной подписи и совместимого способа установки.":"An IPA may require personal signing and a compatible installation method."));
+   initFlowLenses();
+  });
+ }
+ if(p.notes?.[os])root.append(recommendationPanel(ru?"Особенности установки":"Installation notes",p.notes[os][ru?1:0]));
+ const extra=(p.links||[]).filter(l=>l.url!==p.url&&l.url!==site?.url);
+ if(extra.length){const box=recommendationPanel(ru?"Дополнительные ссылки":"Additional links");recommendationActions(box,extra.map(l=>recommendationLink(l.label,l.url,l.url.includes("github.com")?"github":"external")));root.append(box)}
+ if(p.screenshots?.length){
+  const box=panel(t("screens"));box.classList.add("recommendation-screens");
+  const sc=node("div","screens");for(const url of p.screenshots){const a=anchor("",url,""),img=node("img");img.alt=p.name+" screenshot";img.loading="lazy";img.decoding="async";img.src=url;img.onerror=()=>{a.remove();if(!sc.children.length)box.remove()};a.append(img);sc.append(a)}box.append(sc);root.append(box);
+ }
+}
+function detail(p,chosen){clearFlowLenses();cancelFlowCopies();current=p;const request=++token;platform=chosen||(recommendationDesktopDetail()?recommendationPlatform(p):glassDesktopDetail()?"Windows":detect());const root=$("detail-body");root.replaceChildren();const recommendations=recommendationDesktopDetail(),launcherDetail=glassDesktopDetail()&&!recommendations&&p.slug==="flow-launcher";root.classList.toggle("flow-launcher-detail",launcherDetail);const isApp=["desktop","flow","mobile","extension"].includes(p.type);const resource=isApp?null:resourceAction(p);root.classList.toggle("resource-detail",!isApp&&!recommendations);root.classList.toggle("recommendation-detail",recommendations);const h=node("section","detail-hero");h.append(logo(p),node("h1","",p.name),node("p","detail-description",collectionCalls[p.slug]?.[lang==="ru"?1:0]||desc(p)));h.querySelector("h1").id="detail-title";const actions=node("div","detail-actions");const view=resource?anchor(resource.label,resource.url,"primary",resource.url.includes("github.com")?"github":"external"):anchor(t("viewRepo"),p.group.includes("Forks")&&p.repo?repoUrl(p):p.url,p.group.includes("Forks")?"primary":"secondary","github");view.classList.add("detail-view-repo");actions.append(view);if(glassDeck($("detail").dataset.deck)){const label=lang==="ru"?"Копировать ссылку на проект":"Copy project link";actions.append(glassDesktopDetail()?flowCopyButton(()=>location.href,label,"icon-btn glass share-link flow-copy-link"):iconButton("copy",label,()=>copy(location.href),"icon-btn glass share-link flow-copy-link"))}actions.append(glassDesktopDetail()?flowStarLink(p):starLink(p),iconButton("link",t("share"),()=>copy(location.href),"icon-btn glass share-link detail-share-link"));if(launcherDetail){const website=flowLauncherWebsite(p);if(website)actions.append(website)}if(recommendations)recommendationHeader(p,actions);h.append(actions);root.append(h);if(recommendations){renderRecommendation(p,root,request);initFlowLenses();return}if(launcherDetail){renderFlowLauncherInstall(p,root);initFlowLenses();return}if(glassDesktopDetail()&&p.type==="flow"){renderFlowInstall(p,root,request);initFlowLenses();return}if(isApp){const nav=node("div","platforms");nav.setAttribute("aria-label","Platform");for(const os of ["Windows","macOS","Linux","Android","iOS","Web"]){const b=button("",()=>{const scroll=$("detail").scrollTop;detail(p,os);$("detail").scrollTop=scroll;root.querySelector('.platforms [aria-pressed="true"]')?.focus({preventScroll:true})});b.append(platformIcon(os));b.title=os;b.setAttribute("aria-label",os);b.setAttribute("aria-pressed",String(platform===os));if(!p.os.includes(os)){b.classList.add("not-supported");b.title=os+" — "+t("unsupported");b.setAttribute("aria-label",b.title)}nav.append(b)}root.append(nav);if(!p.os.includes(platform)){root.append(panel(platform,t("unsupported")))}else if(p.type==="flow"){const box=panel(t("flow"),t("flowText"));if(p.repo==="lgg/Flow.Launcher.Plugin.GitHubPluginManager")box.append(copyline("pm install https://github.com/lgg/Flow.Launcher.Plugin.GitHubPluginManager/releases/latest/download/Flow.Launcher.Plugin.GitHubPluginManager.zip"));else box.append(copyline("ghpm install "+p.repo),anchor("Get GitHub Plugin Manager ↗","https://github.com/lgg/Flow.Launcher.Plugin.GitHubPluginManager"));root.append(box,panel(t("store"),t("storeText")));const manual=panel(t("manual"),t("manualFlow"));manual.append(anchor(t("downloads"),repoUrl(p)+"/releases"));root.append(manual)}else if(p.type==="mobile"){if(p.repo==="lgg/youtube-transcript-mobile"){const box=panel(t("mobile"),t("mobileText"));box.append(anchor(platform==="Android"?"Obtainium / APK ↗":"AltStore / SideStore / Feather ↗","https://lgg.github.io/youtube-transcript-mobile/#"+(platform==="Android"?"android":"ios"),"primary"));root.append(box)}else{const box=panel("Obtainium",lang==="ru"?"Добавьте адрес репозитория в Obtainium и выберите совместимый APK.":"Add the repository URL in Obtainium and choose a compatible APK.");box.append(copyline(repoUrl(p)),anchor("Get Obtainium ↗","https://obtainium.imranr.dev/"));root.append(box);const downloads=panel(t("release"),t("loading"));root.append(downloads);populateDownloads(p,platform,downloads,request)}}else if(p.type==="extension"){const box=panel(t("extension"),t("extensionText"));root.append(box)}else if(platform==="Web"||platform==="iOS"||platform==="Android"){const l=p.links.find(l=>l.url.includes("github.io"));if(l){const box=panel(t("install"));box.append(anchor(l.label+" ↗",l.url,"primary"));root.append(box)}}else{if(["Windows","macOS","Linux"].includes(platform)&&p.repo!=="lgg/Updainium"&&p.repo!=="BartolomeoRusso9/altkeeper"){const box=panel(t("manager"),t("managerText"));box.append(anchor("Open Updainium ↗","updainium://action/add?url="+encodeURIComponent(repoUrl(p)),"primary"),copyline(repoUrl(p)),anchor("Get Updainium ↗","https://github.com/lgg/Updainium"));root.append(box)}const box=panel(t("release"),t("loading"));root.append(box);populateDownloads(p,platform,box,request)}}if(p.notes?.[platform]&&p.os.includes(platform)){const box=panel(t("manual"),p.notes[platform][lang==="ru"?1:0]);root.append(box)}if(p.screenshots.length){const box=panel(t("screens"));const sc=node("div","screens");for(const url of p.screenshots){const a=anchor("",url,"");const img=node("img");img.alt=p.name+" screenshot";img.loading="lazy";img.src=url;img.onerror=()=>{a.remove();if(!sc.children.length)box.remove()};a.append(img);sc.append(a)}box.append(sc);root.append(box)}const extraLinks=p.links.filter(l=>l.url!==p.url&&l.url!==resource?.url);if(extraLinks.length){const links=panel(lang==="ru"?"Ссылки":"Project links");for(const l of extraLinks)links.append(anchor(p.slug==="wasl-bot"&&l.label==="Telegram channel"&&lang==="ru"?"Telegram-канал":l.label,l.url,"secondary",l.url.includes("github.com")?"github":"external"));root.append(links)}}
 function route(){if(location.hash==="#gists-articles"&&$("community-collections")){history.replaceState(null,"",location.pathname+location.search+"#community-collections");goTo(slideIds().indexOf("community-collections"),false)}if(location.hash==="#efficiency-tools"&&$("apps-widgets")){history.replaceState(null,"",location.pathname+location.search+"#apps-widgets");goTo(slideIds().indexOf("apps-widgets"),false)}const params=new URLSearchParams(location.hash.slice(1));const slug=params.get("project"),deckId=params.get("deck")||"";const p=catalog.find(x=>x.slug===slug);const dialog=$("detail");
 if(p&&!projectDetailEnabled(p,deckId)){location.replace(projectDestination(p));return}
 
-if(p){const deckChanged=dialog.dataset.deck!==deckId;dialog.dataset.deck=deckId;if(!dialog.open){if(flowDesktopDetail()&&slideIds()[slideIndex]!==deckId)goTo(slideIds().indexOf(deckId),false);detail(p);fitFlowDialog();dialog.showModal();dialog.scrollTop=0;$("detail-body").scrollTop=0;$("back").focus({preventScroll:true})}else if(current!==p||deckChanged){clearFlowLight();detail(p);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}}else if(dialog.open){clearFlowLight();clearFlowLenses();cancelFlowCopies();dialog.close();delete dialog.dataset.deck;dialog.style.removeProperty("--flow-dialog-width");current=null;token++;previous?.focus({preventScroll:true})}}
-function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("click",e=>{if(!flowDesktopDetail()||e.target!==$("detail"))return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
+if(p){const deckChanged=dialog.dataset.deck!==deckId;dialog.dataset.deck=deckId;if(!dialog.open){if(glassDesktopDetail()&&slideIds()[slideIndex]!==deckId)goTo(slideIds().indexOf(deckId),false);detail(p);fitFlowDialog();dialog.showModal();dialog.scrollTop=0;$("detail-body").scrollTop=0;$("back").focus({preventScroll:true})}else if(current!==p||deckChanged){clearFlowLight();detail(p);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}}else if(dialog.open){clearFlowLight();clearFlowLenses();cancelFlowCopies();dialog.close();delete dialog.dataset.deck;dialog.style.removeProperty("--flow-dialog-width");current=null;token++;previous?.focus({preventScroll:true})}}
+function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("click",e=>{if(!glassDesktopDetail()||e.target!==$("detail"))return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
 const flowDesktopMedia=matchMedia("(min-width: 701px)");
-flowDesktopMedia.addEventListener("change",()=>{const dialog=$("detail");if(dialog.open&&dialog.dataset.deck==="flow-plugins"&&current){detail(current);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}});
+flowDesktopMedia.addEventListener("change",()=>{const dialog=$("detail");if(dialog.open&&glassDeck(dialog.dataset.deck)&&current){detail(current);fitFlowDialog();dialog.scrollTop=0;$("detail-body").scrollTop=0}});
 // Keep the expensive backdrop static. Only the small, pre-rasterizable highlight moves.
 const flowDialog=$("detail"),flowLight=$("flow-glass-light");
 let flowLightFrame=0,flowLightPoint=null,flowLightBounds=null;
@@ -500,8 +577,8 @@ function clearFlowLight(){
  flowLight.classList.remove("visible");
 }
 function fitFlowDialog(){
- if(!flowDesktopDetail()){flowDialog.style.removeProperty("--flow-dialog-width");clearFlowLight();return}
- const grid=document.querySelector("#flow-plugins .tiles");
+ if(!glassDesktopDetail()){flowDialog.style.removeProperty("--flow-dialog-width");clearFlowLight();return}
+ const grid=document.getElementById(flowDialog.dataset.deck)?.querySelector(".tiles");
  if(grid){
   const r=grid.getBoundingClientRect(),center=innerWidth/2;
   const span=2*Math.max(center-r.left,r.right-center)+32;
@@ -511,7 +588,7 @@ function fitFlowDialog(){
 }
 function drawFlowLight(){
  flowLightFrame=0;
- if(!flowLightPoint||!flowDialog.open||!flowDesktopDetail()||flowReduceMotion.matches){clearFlowLight();return}
+ if(!flowLightPoint||!flowDialog.open||!glassDesktopDetail()||flowReduceMotion.matches){clearFlowLight();return}
  const r=flowLightBounds||(flowLightBounds=flowDialog.getBoundingClientRect());
  const x=flowLightPoint.x-r.left,y=flowLightPoint.y-r.top;
  if(x<0||x>r.width||y<0||y>r.height){clearFlowLight();return}
@@ -519,7 +596,7 @@ function drawFlowLight(){
  flowLight.classList.add("visible");
 }
 flowDialog.addEventListener("pointermove",e=>{
- if(!flowDesktopDetail()||!flowDialog.open||e.pointerType==="touch"||flowReduceMotion.matches)return;
+ if(!glassDesktopDetail()||!flowDialog.open||e.pointerType==="touch"||flowReduceMotion.matches)return;
  flowLightPoint={x:e.clientX,y:e.clientY};
  if(!flowLightFrame)flowLightFrame=requestAnimationFrame(drawFlowLight);
 },{passive:true});
@@ -531,7 +608,7 @@ window.addEventListener("blur",clearFlowLight);
 window.addEventListener("resize",()=>{if(flowDialog.open)fitFlowDialog();clearFlowLight()},{passive:true});
 flowReduceMotion.addEventListener("change",clearFlowLight);
 
-fetch("catalog.json?v=0.2.78").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.79").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
