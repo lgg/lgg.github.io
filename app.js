@@ -574,7 +574,7 @@ function renderRecommendation(p,root,request){
  if(official&&site)links.push(recommendationLink(p.slug==="shadowrocket"?"App Store":p.slug==="wasl-bot"?"Telegram":ru?"Веб-сайт":"Website",site.url,p.slug==="wasl-bot"?"external":"web"));
  if(quick)links.push(recommendationLink(ru?"Руководство по установке":"Installation guide",site.url+"#"+(os==="iOS"?"ios":"android"),"web"));
  let latest=null;
- if(base){
+ if(base&&!official){
   latest=recommendationLink(ru?"Последний релиз на GitHub":"Latest on GitHub",base+"/releases/latest","github");
   links.push(latest);
  }
@@ -583,13 +583,20 @@ function renderRecommendation(p,root,request){
  if(p.notes?.[os])main.append(node("p","recommendation-note",p.notes[os][ru?1:0]));
  const manager=(!official||quick)?recommendationManager(p,base,os,ru):null;
  if(manager)root.append(manager);
+ if(base&&official&&os&&recommendationDesktopOS.has(os)){
+  releaseData(p.repo).then(data=>{
+   if(request!==token||!main.isConnected)return;
+   const hit=data?.find(r=>!r.draft&&!r.prerelease&&r.assets?.some(a=>recommendationAsset(p,a,os)));
+   if(hit&&typeof hit.html_url==="string"&&hit.html_url.toLowerCase().startsWith((base+"/releases/tag/").toLowerCase()))row.append(recommendationLink(ru?"Последний релиз на GitHub":"Latest on GitHub",hit.html_url,"github"));
+  });
+ }
  if(base&&!official&&os){
   releaseData(p.repo).then(data=>{
    if(request!==token||!main.isConnected)return;
    const stable=data?.filter(r=>!r.draft&&!r.prerelease)||[];
    const hit=stable.find(r=>Array.isArray(r.assets)&&r.assets.some(a=>recommendationAsset(p,a,os)));
    if(!hit){
-    if(data&&!stable.length){latest.href=base+"/releases";latest.querySelector("span").textContent=ru?"Релизы на GitHub":"GitHub Releases"}
+    if(data){latest.href=base+"/releases";latest.querySelector("span").textContent=ru?"Релизы на GitHub":"GitHub Releases"}
     if(data&&stable.length&&!quick)main.append(node("p","recommendation-note",ru?"Выберите подходящий файл или способ установки на GitHub.":"Choose a compatible file or installation method on GitHub."));
     return;
    }
