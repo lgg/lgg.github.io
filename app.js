@@ -55,7 +55,7 @@ async function copy(s){try{await navigator.clipboard.writeText(s);notify(t("copi
 function copyline(s){const el=node("div","copyline");el.append(node("code","",s),iconButton("copy",t("copy"),()=>copy(s),"icon-btn glass"));return el}
 // Detail dialogs are opt-in during the staged redesign. Use deck IDs, project slugs,
 // or "deck-id:project-slug" to enable one specific card without affecting cross-listings.
-const projectDetails={decks:new Set(),projects:new Set(),cards:new Set()};
+const projectDetails={decks:new Set(["community-collections","flow-plugins","forks-recommendations"]),projects:new Set(),cards:new Set()};
 function projectDetailEnabled(p,deckId=""){return projectDetails.projects.has(p.slug)||projectDetails.decks.has(deckId)||projectDetails.cards.has(deckId+":"+p.slug)}
 function projectDestination(p){
  if(p.repo)return repoUrl(p);
@@ -188,7 +188,7 @@ if(p&&!projectDetailEnabled(p,deckId)){location.replace(projectDestination(p));r
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.67").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.68").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
