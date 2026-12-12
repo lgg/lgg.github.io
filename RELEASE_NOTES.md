@@ -1,3 +1,3 @@
-# LGG Projects v0.2.50
+# LGG Projects v0.2.51
 
-Refine desktop contact slide with single-line heading and copy, Telegram blue liquid-glass action and a filled paper-plane mark. Preserve mobile presentation and hero animation timing.
+Add a sixth synchronized Community & Collections metric and an original glass illustration of contributors connected to shared resources. Preserve the existing five scene associations and per-scene timing.

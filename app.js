@@ -168,19 +168,21 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.50").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);$("project-count").textContent=catalog.length;render();route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.51").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);$("project-count").textContent=catalog.length;render();route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
 function initIdeaCycle(){
  const art=$("idea-art"),canvas=$("idea-particles");if(!art||!canvas)return;
- const wrap=art.parentElement,scenes=[...art.querySelectorAll(".idea-scene")];if(scenes.length!==5)return;
+ const wrap=art.parentElement,scenes=[...art.querySelectorAll(".idea-scene")];if(scenes.length!==6)return;
  let ctx;try{ctx=canvas.getContext("2d",{alpha:true})}catch{}if(!ctx)return;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)"),desktop=matchMedia("(min-width:701px)");
  const hold=2700,transition=1250,chapter=hold+transition,cycle=chapter*scenes.length,N=920;
  const smooth=x=>x*x*(3-2*x),clamp=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t;
  let seed=9421;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
- const targets=scenes.map(scene=>{
+ let originalParticleSeed=seed;
+ const targets=scenes.map((scene,index)=>{
+  if(index===5)originalParticleSeed=seed;
   const paths=[...scene.querySelectorAll("[data-points]")].filter(p=>typeof p.getTotalLength==="function");
   const segments=paths.map(p=>({p,length:p.getTotalLength()})).filter(x=>x.length>0),total=segments.reduce((n,x)=>n+x.length,0);
   const pts=[];if(!total)return Array.from({length:N},()=>[160,90]);
@@ -188,6 +190,7 @@ function initIdeaCycle(){
   // Stable polar ordering gives neighboring points coherent trajectories instead of random noise.
   pts.sort((a,b)=>Math.atan2(a[1]-90,a[0]-160)-Math.atan2(b[1]-90,b[0]-160)||Math.hypot(a[0]-160,a[1]-90)-Math.hypot(b[0]-160,b[1]-90));return pts;
  });
+ seed=originalParticleSeed;
  const particles=Array.from({length:N},()=>({phase:random()*Math.PI*2,spread:random(),size:.55+random()*1.25,lag:random()*.15,tone:Math.floor(random()*4)}));
  const lines=[...art.querySelectorAll(".terminal-code [data-code]")],cursor=art.querySelector(".terminal-cursor");
  let raf=0,visible=false,last=0,elapsed=0,previous=0,w=0,h=0,scale=1,ox=0,oy=0,light=false,dialogOpen=false;
@@ -195,7 +198,7 @@ function initIdeaCycle(){
  const hero=$("home"),metric=$("project-count"),metricLabel=$("metric-label"),metricWrap=metric?.closest(".project-total"),metricCanvas=$("metric-particles"),metricWindow=metric?.parentElement;
  let lastMetric="",metricCatalog=null,metricStats=null,metricCtx=null,mask=null,maskCtx=null,metricGeometry="",metricPoints=new Map(),metricScale=1,metricW=0,metricH=0;
  try{metricCtx=metricCanvas?.getContext("2d");mask=document.createElement("canvas");maskCtx=mask.getContext("2d",{willReadFrequently:true})}catch{}
- function stats(){if(metricCatalog===catalog&&metricStats)return metricStats;metricCatalog=catalog;const own=catalog.filter(p=>["Apps & Widgets","Developer Tools","Efficiency Tools"].includes(p.group));const mobile=own.filter(p=>p.os?.some(os=>os==="Android"||os==="iOS")).length;const dev=featuredGroups[0].slugs.filter(slug=>slug==="tunnel-deck"||catalog.some(p=>p.slug===slug)).length;const apps=new Set(appsFilters.flatMap(filter=>appsWidgetEntries(filter).map(p=>p.slug))).size,flow=catalog.filter(p=>p.group==="Flow Launcher Plugins").length;const total=new Set([...catalog.map(p=>p.slug),...featuredGroups.flatMap(g=>g.slugs).filter(slug=>slug==="tunnel-deck")]).size;return metricStats=[[total,"projects"],[dev,"dev tools"],[apps,"apps & widgets"],[mobile,"mobile apps"],[flow,"Flow Launcher plugins"]]}
+ function stats(){if(metricCatalog===catalog&&metricStats)return metricStats;metricCatalog=catalog;const own=catalog.filter(p=>["Apps & Widgets","Developer Tools","Efficiency Tools"].includes(p.group));const mobile=own.filter(p=>p.os?.some(os=>os==="Android"||os==="iOS")).length;const dev=featuredGroups[0].slugs.filter(slug=>slug==="tunnel-deck"||catalog.some(p=>p.slug===slug)).length;const apps=new Set(appsFilters.flatMap(filter=>appsWidgetEntries(filter).map(p=>p.slug))).size,flow=catalog.filter(p=>p.group==="Flow Launcher Plugins").length;const total=new Set([...catalog.map(p=>p.slug),...featuredGroups.flatMap(g=>g.slugs).filter(slug=>slug==="tunnel-deck")]).size;return metricStats=[[total,"projects"],[dev,"dev tools"],[apps,"apps & widgets"],[mobile,"mobile apps"],[flow,"Flow Launcher plugins"],[catalog.filter(p=>decks.find(d=>d.id==="community-collections").groups.includes(p.group)).length,"Community & Collections"]]}
  function updateMetric(index){if(!metric||!metricLabel||!catalog.length)return;const [number,label]=stats()[index];const key=index+":"+number;if(key===lastMetric)return;lastMetric=key;metric.textContent=String(number);metricLabel.textContent=label;metricWrap.dataset.metric=String(index);metricWrap.setAttribute("aria-label",number+" "+label)}
  const metricN=1050,metricNoise=Array.from({length:metricN},(_,i)=>{const a=Math.sin((i+1)*127.1)*43758.5453,b=Math.sin((i+1)*311.7)*19341.787;return [a-Math.floor(a),b-Math.floor(b)]});
  function prepareMetric(){if(!metricCtx||!maskCtx||!metricWindow)return false;const b=metricWindow.getBoundingClientRect(),r=metric.getBoundingClientRect(),style=getComputedStyle(metric);if(b.width<2||b.height<2)return false;const font=style.fontWeight+" "+style.fontSize+" "+style.fontFamily,spacing=parseFloat(style.letterSpacing)||0,ratio=Math.min(devicePixelRatio||1,1.75);const key=[Math.round(b.width),Math.round(b.height),font,spacing,ratio,Math.round(r.top-b.top)].join("|");if(metricGeometry===key)return true;metricGeometry=key;metricPoints.clear();metricW=b.width;metricH=b.height;metricScale=ratio;metricCanvas.width=Math.round(b.width*ratio);metricCanvas.height=Math.round(b.height*ratio);mask.width=Math.ceil(b.width);mask.height=Math.ceil(b.height);return true}
