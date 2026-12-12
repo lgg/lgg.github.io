@@ -1,3 +1,3 @@
-# LGG Projects v0.2.74
+# LGG Projects v0.2.75
 
-Refine desktop Flow Launcher dialogs: move animated copy controls outside command fields to the left, use icon-first GitHub Releases and Download ZIP buttons with the shared pointer-driven glass highlight and sweep (without star illumination), and give all three installation panels a translucent layered glass surface with consistent static backdrop treatment. Preserve mobile and other deck layouts.
+Introduce an independent rounded-rectangle optical layer for desktop Flow Launcher installation panels. Generate SVG displacement maps from bevel geometry only when panel sizes change, refract the already-treated window background in Chromium, preserve crisp foreground content, and provide subtle rim highlights and a blur fallback. Keep moving cursor highlights above the static optics so they do not drive filter regeneration. Other dialogs and mobile retain existing layouts.

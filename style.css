@@ -1219,3 +1219,28 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  :root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-command-field{background:#ffffff35;border-color:#26394b22}
  :root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-copy-row>.flow-copy-control,:root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-manual-actions .flow-glass-action{background:linear-gradient(145deg,#ffffff8c,#e3e7ef30);border-color:#727e9840;box-shadow:inset 0 1px 0 #ffffffaf,0 4px 14px #212b4710}
 }
+
+/* Two optical surfaces, not two tinted fills. The window material is a sibling
+   of the content so it does not create an ancestor backdrop root for the lenses. */
+.flow-optics-svg{position:absolute;width:0;height:0;pointer-events:none}
+.flow-window-material{display:none}
+@media(min-width:701px){
+ #detail[data-deck="flow-plugins"]{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #detail[data-deck="flow-plugins"] .flow-window-material{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 12% 0%,#ffffff17,transparent 44%),radial-gradient(ellipse at 95% 100%,#b5ccff13,transparent 48%),linear-gradient(135deg,#dce7ff13,#ffffff04 46%,#dce7ff0c),rgba(15,18,24,.29);backdrop-filter:blur(8px) saturate(145%) contrast(1.06);-webkit-backdrop-filter:blur(8px) saturate(145%) contrast(1.06)}
+ #detail[data-deck="flow-plugins"] .flow-glass-layer{z-index:3}
+ #detail[data-deck="flow-plugins"] #flow-glass-light{background:radial-gradient(ellipse at center,#dceaff1e,transparent 71%)}
+ #detail[data-deck="flow-plugins"] .flow-install-panel{position:relative;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:#e5edff13;box-shadow:0 6px 15px #00000022}
+ #detail[data-deck="flow-plugins"] .flow-install-panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(135deg,#e1ebff0d,#ffffff02 48%,#c6d8ff09),rgba(17,21,29,.13);backdrop-filter:blur(2px) saturate(125%);-webkit-backdrop-filter:blur(2px) saturate(125%)}
+ #detail[data-deck="flow-plugins"] .flow-install-panel.flow-refractive::before{backdrop-filter:var(--flow-lens) saturate(125%);-webkit-backdrop-filter:var(--flow-lens) saturate(125%)}
+ #detail[data-deck="flow-plugins"] .flow-install-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;box-shadow:inset 0 1px 1px #ffffff42,inset 1px 0 2px #e5eeff24,inset 0 -2px 3px #a5b9e126,inset -1px 0 2px #e5eeff13,inset 0 5px 12px -8px #ffffff65,inset 0 -7px 12px -9px #b5cdff55}
+ #detail[data-deck="flow-plugins"] .flow-install-panel>*{position:relative;z-index:2}
+ :root[data-theme=light] #detail[data-deck="flow-plugins"]{background:transparent}
+ :root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-window-material{background:radial-gradient(ellipse at 8% 0%,#ffffff70,transparent 55%),linear-gradient(145deg,#ffffff38,#e3eaf025),rgba(246,249,255,.44)}
+ :root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-install-panel{background:transparent;border-color:#ffffff30;box-shadow:0 6px 15px #24364d12}
+ :root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-install-panel::before{background:linear-gradient(145deg,#ffffff32,#ffffff08 55%,#cbdcf41c),rgba(245,248,252,.16)}
+ :root[data-theme=light] #detail[data-deck="flow-plugins"] .flow-install-panel::after{box-shadow:inset 0 1px 2px #ffffffb0,inset 1px 0 2px #ffffff70,inset 0 -2px 3px #687eaa28,inset -1px 0 2px #687eaa16}
+}
+@media(min-width:701px) and (prefers-reduced-transparency:reduce){
+ #detail[data-deck="flow-plugins"] .flow-window-material{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+ #detail[data-deck="flow-plugins"] .flow-install-panel::before,#detail[data-deck="flow-plugins"] .flow-install-panel.flow-refractive::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+}
