@@ -1303,3 +1303,17 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-h
  #detail[data-deck="forks-recommendations"] .flow-manual-actions a{overflow-wrap:anywhere;min-width:0}
  #detail[data-deck="forks-recommendations"] .flow-manual-actions a span{min-width:0}
 }
+
+@media(min-width:701px){
+ #detail[data-deck="forks-recommendations"] .recommendation-detail .flow-install-panel>.copyline{margin:8px 0 14px}
+ #detail[data-deck="forks-recommendations"] .recommendation-detail .flow-manual-actions{align-items:center;gap:8px;margin-top:8px}
+ #detail[data-deck="forks-recommendations"] .recommendation-detail .flow-manual-actions .flow-glass-action{max-width:100%;min-height:42px}
+ #detail[data-deck="forks-recommendations"] .recommendation-detail .flow-manual-actions .flow-glass-action:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ #detail[data-deck="forks-recommendations"] .recommendation-download>svg{transition:filter .42s,color .42s,transform .42s}
+ #detail[data-deck="forks-recommendations"] .recommendation-download:is(:hover,:focus-visible)>svg{color:#78e7bb;filter:drop-shadow(0 0 4px #78e7bb85);transform:translateY(2px)}
+ #detail[data-deck="forks-recommendations"] .recommendation-download .flow-star-shine{background:radial-gradient(ellipse at center,#78e7bb55,transparent 71%)}
+ #detail[data-deck="forks-recommendations"] .recommendation-note{margin-top:12px}
+}
+@media(min-width:701px) and (prefers-reduced-motion:reduce){
+ #detail[data-deck="forks-recommendations"] .recommendation-download>svg{transition:none!important;transform:none!important}
+}
