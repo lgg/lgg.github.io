@@ -1,3 +1,3 @@
-# LGG Projects v0.2.61
+# LGG Projects v0.2.62
 
-Slow Mobile Apps to two distinct app pages with two deliberate 440 ms swipes and a readable pause. Animate skeleton text lines on the desktop, then transform the completed progress bar into an illuminated checkmark and send the existing phone notification. Preserve the notification blur and global timing.
+Keep the desktop progress bar fully filled after completion. Animate a separate spinner in the lower tile and turn it into a glowing checkmark on completion, while sending the phone notification. Start the left text panel empty and progressively draw six lines throughout the scene.

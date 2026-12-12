@@ -171,7 +171,7 @@ function route(){if(location.hash==="#gists-articles"&&$("community-collections"
 
 if(p){if(!dialog.open){detail(p);dialog.showModal();dialog.scrollTop=0;$("back").focus()}else if(current!==p){detail(p);dialog.scrollTop=0}}else if(dialog.open){dialog.close();current=null;token++;previous?.focus({preventScroll:true})}}
 function close(){if(history.state?.project)history.back();else{history.replaceState(null,"",location.pathname+location.search);route()}}$("back").onclick=close;$("detail").addEventListener("cancel",e=>{e.preventDefault();close()});addEventListener("hashchange",route);addEventListener("popstate",route);
-fetch("catalog.json?v=0.2.61").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
+fetch("catalog.json?v=0.2.62").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{catalog=data.projects.filter(p=>!p.hidden);render();document.dispatchEvent(new Event("catalog-ready"));route()}).catch(()=>{$("sections").textContent=t("unavailable");$("sections").append(anchor("GitHub ↗","https://github.com/lgg"))});
 
 /* Ideas into useful things: SVG optical surfaces + a small 2D particle engine.
    All coordinates are in the same 320x180 viewBox; transitions run only on the visible hero. */
@@ -228,10 +228,11 @@ function initIdeaCycle(){
   }else if(kind==="3"){
    const p=Object.fromEntries([...scene.querySelectorAll("[data-mobile]")].map(el=>[el.dataset.mobile,el]));
    const desktop=ease(40,200),progress=ease(120,980),complete=ease(1100,230),transfer=ease(1100,470),phone=ease(1570,270),fade=ease(2350,350);
-   p.desktopLive.setAttribute("opacity",String(desktop*(1-.2*fade)));p.progress.setAttribute("width",String(50*progress));p.progressGlow.setAttribute("cx",String(142+50*progress));p.progressGlow.setAttribute("opacity",String(.7*desktop*(1-complete)));
-   p.loadingBar.setAttribute("opacity",String(1-complete));p.loadingBar.setAttribute("transform","translate(167 60) scale("+(1-.72*complete)+" 1) translate(-167 -60)");
-   p.desktopDone.setAttribute("opacity",String(complete));p.doneCheck.setAttribute("stroke-dashoffset",String(24*(1-complete)));p.doneGlow.setAttribute("opacity",String(.5*complete+.42*Math.sin(Math.PI*complete)));
-   [26,19,24,15,23,17].forEach((width,i)=>{const amount=ease(75+i*155,190),line=p["line"+i];line.setAttribute("x2",String(91+width*amount));line.setAttribute("opacity",String(amount))});
+   p.desktopLive.setAttribute("opacity",String(desktop));p.progress.setAttribute("width",String(50*progress));p.progressGlow.setAttribute("cx",String(142+50*progress));p.progressGlow.setAttribute("opacity",String(.7*desktop*(1-complete)));
+   p.loadingBar.setAttribute("opacity","1");
+   p.spinner.setAttribute("opacity",String(1-complete));p.spinner.setAttribute("transform","rotate("+(Math.min(local,1100)*.62)+" 148.5 94)");
+   p.desktopDone.setAttribute("opacity",String(complete));p.doneCheck.setAttribute("stroke-dashoffset",String(16*(1-complete)));p.doneGlow.setAttribute("opacity",String(.48*complete+.45*Math.sin(Math.PI*complete)));
+   [26,19,24,15,23,17].forEach((width,i)=>{const amount=ease(100+i*300,270),line=p["line"+i];line.setAttribute("x2",String(91+width*amount));line.setAttribute("opacity",amount>0?"1":"0")});
    const path=p.transfer,length=path.getTotalLength(),point=path.getPointAtLength(length*transfer),packetOpacity=ease(1100,90)*(1-ease(1570,130));
    path.setAttribute("opacity",String(.27*packetOpacity));path.setAttribute("stroke-dashoffset",String(-transfer*40));
    for(const key of ["packet","packetHalo"]){p[key].setAttribute("cx",String(point.x));p[key].setAttribute("cy",String(point.y));p[key].setAttribute("opacity",String(packetOpacity))}
